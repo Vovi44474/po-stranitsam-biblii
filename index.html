@@ -16,7 +16,7 @@ body{overflow:hidden}button{font:inherit;cursor:pointer}
 #menuArt{will-change:transform}
 .hotspot{position:absolute;z-index:3;border:0;background:transparent;border-radius:50%;color:transparent}
 #goTravel{left:32%;top:68%;width:36%;height:15%;border-radius:70px;background:transparent;border:0;color:#fff;font-weight:1000;font-size:clamp(15px,2.2vw,27px);text-shadow:0 2px 3px #14531d,0 0 5px #14531d;display:flex;align-items:center;justify-content:center;gap:10px}
-#goTravel:after{content:"Отправиться в путешествие"}
+#goTravel{color:#fff}
 #goTravel:hover{filter:brightness(1.08);transform:translateY(-2px)}
 #goTravel:active{transform:translateY(2px)}
 #soundHotspot,#settingsHotspot{top:2.2%;width:5.5%;height:9%;border:3px solid #ffdc72;background:linear-gradient(#55b9ff,#1452bd);box-shadow:0 4px 0 #63330f,inset 0 2px 4px #ffffff99;color:#fff;font-size:clamp(16px,2.4vw,28px);display:grid;place-items:center}
@@ -58,7 +58,7 @@ body{overflow:hidden}button{font:inherit;cursor:pointer}
 <section id="home" class="scene active">
  <img id="menuArt" src="assets/menu-art.png" alt="Мальчик и девочка приветствуют игрока на фоне храма Соломона; название игры — По страницам Библии">
  <!-- Прозрачные активные области расположены поверх нарисованных на иллюстрации кнопок. -->
- <button class="hotspot" id="goTravel" aria-label="Отправиться в путешествие"></button>
+ <button class="hotspot" id="goTravel" aria-label="Отправиться в путешествие">Отправиться в путешествие</button>
  <button class="hotspot" id="soundHotspot" aria-label="Включить или выключить музыку"></button>
  <button class="hotspot" id="settingsHotspot" aria-label="Настройки"></button>
  <div class="star-count" aria-label="Звёзды: 0">⭐ <span>0</span></div>
