@@ -239,6 +239,7 @@ if(settings) settings.addEventListener("click", event => { if(event.target === s
 updateVolumeControl();
 setVolumeForScene("home");
 updateMusicButtons();
+if(new URLSearchParams(window.location.search).has("map")){showScene("map");setVolumeForScene("map");}
 window.addEventListener("error", event => { toast("Ошибка интерфейса: " + (event.message || "неизвестная ошибка")); });
 window.addEventListener("unhandledrejection", event => { toast("Ошибка: " + (event.reason && event.reason.message ? event.reason.message : "не удалось выполнить действие")); });
 })();
