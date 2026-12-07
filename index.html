@@ -57,17 +57,34 @@ body{overflow:hidden}button{font:inherit;cursor:pointer}
 .star-count{position:absolute;z-index:4;left:2.5%;top:2.5%;padding:8px 17px;border:3px solid #ffdf76;border-radius:18px;background:linear-gradient(#9b5a26,#60300f);box-shadow:0 4px 0 #4d260d;color:white;font-weight:1000;font-size:clamp(18px,2.5vw,29px);text-shadow:0 2px 2px #48280f}
 
 
-#map{background:radial-gradient(ellipse at 50% 25%,#b7e9a2,#62b77b 55%,#267b69);overflow:auto}
-.maphead{position:sticky;z-index:3;top:0;display:flex;align-items:center;justify-content:space-between;padding:13px 82px 13px 20px;background:linear-gradient(#123e65dd,#123e6500);color:#fff}
+#map{background:linear-gradient(180deg,#73c5ed 0%,#b4e5f4 42%,#e6f4ce 100%);overflow:auto}
+#map:before{content:"";position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at 12% 18%,#fff9 0 2px,transparent 3px),radial-gradient(ellipse at 88% 30%,#fff8 0 2px,transparent 3px);background-size:140px 120px,190px 160px}
+.maphead{position:sticky;z-index:3;top:0;display:flex;align-items:center;justify-content:space-between;padding:13px 20px;background:linear-gradient(#123e65e8,#123e65a8);color:#fff;gap:14px;box-shadow:0 4px 12px #16405a33}
 .map-title{font-size:clamp(23px,3vw,38px);font-weight:1000;text-shadow:0 3px 3px #16405a}.map-sub{font-size:14px;color:#fdf2c8}
 .wood{border:3px solid #ffd66a;border-radius:14px;background:linear-gradient(#9b5a26,#60300f);color:#fff;padding:10px 16px;font-weight:900;box-shadow:0 4px 0 #4d260d}
-.map-board{position:relative;width:min(94%,1080px);height:650px;margin:10px auto 30px;border:7px solid #f6c64d;border-radius:32px;background:linear-gradient(135deg,#c7edaa,#80cf9a 50%,#f4d58e);box-shadow:0 12px 0 #8a4e1c,inset 0 0 0 4px #fff8d9;overflow:hidden}
-.map-board:before{content:"";position:absolute;inset:0;background-image:radial-gradient(#fff7 1.5px,transparent 1.5px);background-size:26px 26px}
-.path{position:absolute;left:10%;top:20%;width:78%;height:60%;border:9px dashed #fff1b0;border-radius:48%;transform:rotate(-13deg);filter:drop-shadow(0 2px 2px #4e8249)}
-.node{position:absolute;z-index:2;width:clamp(76px,9vw,105px);height:clamp(76px,9vw,105px);border-radius:50%;border:6px solid #ffe17a;background:linear-gradient(#fff6c9,#e7a43b);box-shadow:0 7px 0 #94521b,inset 0 0 0 4px #fff9;color:#66350d;font-size:clamp(24px,3vw,34px);font-weight:1000;display:flex;flex-direction:column;align-items:center;justify-content:center}
-.node small{font-size:10px}.node.locked{filter:grayscale(.8);opacity:.75;background:linear-gradient(#d8d8d8,#8e9a9a);border-color:#eee}.node.current{box-shadow:0 7px 0 #94521b,0 0 25px #fff5a0}
-.n1{left:8%;top:18%}.n2{left:34%;top:11%}.n3{left:64%;top:20%}.n4{left:76%;top:49%}.n5{left:48%;top:60%}.n6{left:19%;top:66%}
-.map-legend{position:absolute;z-index:3;left:15px;bottom:15px;background:#fff3d9ed;border:3px solid #e6ad3e;border-radius:14px;padding:10px 14px;font-weight:800;color:#70451d;line-height:1.4}
+.map-intro{width:min(1200px,96%);margin:18px auto 14px;text-align:center;color:#fff;text-shadow:0 2px 4px #164b70aa;font-size:clamp(16px,2vw,20px);font-weight:800}
+.topic-grid{position:relative;width:min(1240px,96%);margin:0 auto 34px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px;align-items:stretch}
+.topic-card{position:relative;isolation:isolate;overflow:hidden;min-width:0;min-height:440px;height:clamp(390px,58vh,520px);border:6px solid #ffdc72;border-radius:25px;padding:18px 12px 20px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;text-align:center;color:#fff;cursor:pointer;box-shadow:0 9px 0 #75421c,0 13px 22px #16405a44,inset 0 0 0 3px #fff8;text-shadow:0 2px 4px #2c281eaa;transition:transform .18s ease,filter .18s ease}
+.topic-card:before{content:"";position:absolute;inset:0;z-index:-2}
+.topic-card:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,#102c3c44 0%,transparent 38%,#142b35aa 100%)}
+.topic-card:hover{transform:translateY(-6px);filter:brightness(1.06)}
+.topic-card:active{transform:translateY(1px)}
+.topic-name{font-size:clamp(19px,2vw,27px);font-weight:1000;line-height:1.1;padding:9px 8px;border:2px solid #ffe69a;border-radius:15px;background:#60350dbb;box-shadow:0 4px 0 #4c2b16;min-width:90%;position:relative;z-index:2}
+.topic-art{font-size:clamp(58px,6.2vw,88px);line-height:1.2;filter:drop-shadow(0 7px 5px #1c2a2a77);margin:auto 0;position:relative;z-index:2}
+.topic-detail{font-size:clamp(13px,1.25vw,16px);font-weight:800;line-height:1.35;padding:10px 9px;border-radius:14px;background:#173c48a8;border:1px solid #fff8;position:relative;z-index:2}
+.topic-people:before{background:radial-gradient(ellipse at 50% 34%,#ffdd8a 0 13%,transparent 14%),linear-gradient(180deg,#eaa45f 0%,#b85c36 45%,#6b3b32 100%)}
+.topic-animals:before{background:radial-gradient(ellipse at 50% 70%,#b5df7a 0 18%,transparent 19%),linear-gradient(180deg,#9de0c2 0%,#4baf78 48%,#22684d 100%)}
+.topic-geography:before{background:radial-gradient(ellipse at 50% 72%,#e8d39a 0 15%,transparent 16%),linear-gradient(180deg,#78d0ef 0%,#348db8 48%,#d1b879 100%)}
+.topic-events:before{background:radial-gradient(ellipse at 50% 26%,#ffe8a0 0 12%,transparent 13%),linear-gradient(180deg,#9b8bd0 0%,#d17c67 48%,#633e59 100%)}
+.topic-objects:before{background:radial-gradient(ellipse at 50% 32%,#ffe6a3 0 13%,transparent 14%),linear-gradient(180deg,#f3c66e 0%,#bd8041 48%,#714528 100%)}
+.topic-people .topic-art{filter:drop-shadow(0 6px 5px #43271999)}
+.topic-animals .topic-art{filter:drop-shadow(0 6px 5px #164c2b99)}
+.topic-geography .topic-art{filter:drop-shadow(0 6px 5px #164b6c99)}
+.topic-events .topic-art{filter:drop-shadow(0 6px 5px #422b5299)}
+.topic-objects .topic-art{filter:drop-shadow(0 6px 5px #58391c99)}
+@media(max-width:1050px){.topic-grid{grid-template-columns:repeat(3,minmax(0,1fr));max-width:900px}.topic-card{height:390px;min-height:360px}.topic-art{font-size:76px}}
+@media(max-width:650px){.maphead{padding:10px!important;gap:8px}.map-title{font-size:22px}.map-sub{font-size:12px}.map-controls{gap:8px}.map-controls .control-button{width:48px!important;height:48px!important;min-width:48px!important;min-height:48px!important;font-size:22px!important}#map.active .maphead #backBtn{height:48px!important;min-width:96px!important;padding:0 9px!important;font-size:14px!important}.map-intro{margin:12px auto;font-size:15px}.topic-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;width:94%;margin-bottom:26px}.topic-card{height:340px;min-height:320px;border-width:5px;border-radius:20px;padding:12px 8px 14px}.topic-name{font-size:19px}.topic-art{font-size:66px}.topic-detail{font-size:13px}}
+@media(max-width:380px){.topic-grid{grid-template-columns:1fr}.topic-card{height:260px;min-height:250px}.topic-art{font-size:72px}}
 #cards{background:radial-gradient(ellipse at 50% 20%,#b8e9ff,#377fb1 70%,#164b70);display:none;align-items:center;justify-content:center;padding:20px}
 #cards.active{display:flex}
 .card-coming{width:min(680px,94vw);background:linear-gradient(#fff7de,#f3d18b);border:6px solid #ffd45a;border-radius:28px;padding:28px;text-align:center;box-shadow:0 12px 0 #693a18}
@@ -95,9 +112,13 @@ body{overflow:hidden}button{font:inherit;cursor:pointer}
 <button class="hotspot control-button" id="settingsHotspot" aria-label="Настройки">⚙</button>
 <section id="map" class="scene">
  <div class="maphead"><div><div class="map-title">🗺️ Карта путешествия</div><div class="map-sub">Три разгаданные карточки открывают новую область</div></div><div class="map-controls"><button class="hotspot control-button" id="mapSettingsHotspot" aria-label="Настройки">⚙</button><button class="wood" id="backBtn">← В меню</button></div></div>
- <div class="map-board"><div class="path"></div>
-  <button class="node current n1" data-level="1">🏕️<small>Область 1</small></button><button class="node locked n2" data-level="2">🔒<small>Область 2</small></button><button class="node locked n3" data-level="3">🔒<small>Область 3</small></button><button class="node locked n4" data-level="4">🔒<small>Область 4</small></button><button class="node locked n5" data-level="5">🔒<small>Область 5</small></button><button class="node locked n6" data-level="6">🔒<small>Область 6</small></button>
-  <div class="map-legend">⭐ Разгадай 3 карточки, чтобы открыть следующую область<br>💡 За каждые 3 области — дополнительная подсказка</div>
+ <div class="map-intro">Выбери направление и отправляйся исследовать удивительный мир Библии!</div>
+ <div class="topic-grid">
+  <button class="topic-card topic-people" data-topic="Люди"><span class="topic-name">Люди</span><span class="topic-art">🧔🏻‍♂️👩🏻‍🦱</span><span class="topic-detail">Знакомься с библейскими персонажами и их историями</span></button>
+  <button class="topic-card topic-animals" data-topic="Животные"><span class="topic-name">Животные</span><span class="topic-art">🦁🐑🕊️</span><span class="topic-detail">Узнавай животных, птиц и удивительный мир природы</span></button>
+  <button class="topic-card topic-geography" data-topic="География"><span class="topic-name">География</span><span class="topic-art">🏜️⛰️🌊</span><span class="topic-detail">Открывай горы, реки, пустыни и древние земли</span></button>
+  <button class="topic-card topic-events" data-topic="События"><span class="topic-name">События</span><span class="topic-art">🌅⛵⚡</span><span class="topic-detail">Вспоминай важные события и удивительные истории</span></button>
+  <button class="topic-card topic-objects" data-topic="Предметы"><span class="topic-name">Предметы</span><span class="topic-art">📜🏺🪔</span><span class="topic-detail">Разгадывай загадки о вещах и символах библейских времён</span></button>
  </div>
 </section>
 <section id="cards" class="scene">
@@ -187,12 +208,11 @@ bind("backBtn", () => { showScene("home"); setVolumeForScene("home"); });
 bind("cardsBack", () => { showScene("map"); setVolumeForScene("map"); });
 bind("closeArea", () => $("areaModal").classList.remove("show"));
 bind("startArea", () => { $("areaModal").classList.remove("show"); showScene("cards"); setVolumeForScene("cards"); });
-document.querySelectorAll(".node").forEach(button => button.addEventListener("click", () => {
-  const number = Number(button.dataset.level);
-  if(number > unlocked){ toast("🔒 Сначала пройди предыдущую область!"); return; }
-  activeArea = number;
-  $("areaTitle").textContent = "🌿 Область " + number;
-  $("areaText").textContent = "В этой области игроку предстоит разгадать три библейские загадки.";
+document.querySelectorAll(".topic-card").forEach(button => button.addEventListener("click", () => {
+  const topic = button.dataset.topic;
+  activeArea = topic;
+  $("areaTitle").textContent = "✨ " + topic;
+  $("areaText").textContent = "Скоро здесь появятся тематические библейские загадки. Приготовься к путешествию!";
   $("areaModal").classList.add("show");
 }));
 const slider = $("musicVolume");
