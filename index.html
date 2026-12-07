@@ -84,32 +84,103 @@ body{overflow:hidden}button{font:inherit;cursor:pointer}
 <audio id="player" preload="auto"></audio>
 </div>
 <script>
-const $=id=>document.getElementById(id);
-const playlist=["assets/melody-1.mp3","assets/melody-2.mp3","assets/melody-3.mp3","assets/melody-4.mp3","assets/melody-5.mp3"];
-let musicOn=false,effectsOn=true,unlocked=1,activeArea=1,order=[],trackIndex=-1,lastTrack="",musicVolume=0.7,currentScene="home";
-const player=$("player");
-function showScene(id){document.querySelectorAll(".scene").forEach(s=>s.classList.remove("active"));$(id).classList.add("active")}
-function toast(s){$("toast").textContent=s;$("toast").style.display="block";setTimeout(()=>$("toast").style.display="none",2600)}
-function shuffleTracks(){order=[...playlist];for(let i=order.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[order[i],order[j]]=[order[j],order[i]]}if(order.length>1&&order[0]===playlist[trackIndex]){[order[0],order[1]]=[order[1],order[0]]}trackIndex=-1}
-function applyMusicVolume(){const sceneMultiplier=currentScene==="cards"?.5:1;player.volume=Math.max(0,Math.min(1,musicVolume*sceneMultiplier))}
-function setVolumeForScene(id){currentScene=id;applyMusicVolume()}
-function updateVolumeControl(){const slider=$("musicVolume"),label=$("musicVolumeValue");slider.value=String(Math.round(musicVolume*100));label.textContent=slider.value+"%"}
-$("musicVolume").addEventListener("input",()=>{musicVolume=Number($("musicVolume").value)/100;applyMusicVolume();updateVolumeControl()});
-async function playNextTrack(){if(!musicOn)return;if(order.length===0||trackIndex>=order.length-1)shuffleTracks();trackIndex++;player.src=order[trackIndex];lastTrack=order[trackIndex];try{await player.play()}catch(e){musicOn=false;updateMusicButtons();toast("Нажми на значок звука, чтобы включить музыку.")}}
-function updateMusicButtons(){const mark=musicOn?"🔊":"🔇";$("soundHotspot").setAttribute("aria-label",musicOn?"Выключить музыку":"Включить музыку");$("modalMusic").textContent=musicOn?"Вкл.":"Выкл."}
-async function toggleMusic(){if(musicOn){musicOn=false;player.pause();updateMusicButtons()}else{musicOn=true;updateMusicButtons();if(order.length===0)shuffleTracks();if(player.src&&player.paused){try{await player.play()}catch(e){await playNextTrack()}}else await playNextTrack()}}
-player.addEventListener("ended",()=>{if(musicOn)playNextTrack()});
-$("goTravel").onclick=()=>{showScene("map");setVolumeForScene("map")};
-$("soundHotspot").onclick=toggleMusic;
-$("settingsHotspot").onclick=()=>$("settingsModal").classList.add("show");
-$("closeSettings").onclick=()=>$("settingsModal").classList.remove("show");
-updateVolumeControl();applyMusicVolume();
-$("modalMusic").onclick=toggleMusic;
-$("effectsToggle").onclick=()=>{effectsOn=!effectsOn;$("effectsToggle").textContent=effectsOn?"Вкл.":"Выкл."};
-$("backBtn").onclick=()=>{showScene("home");setVolumeForScene("home")};
-$("cardsBack").onclick=()=>{showScene("map");setVolumeForScene("map")};
-$("closeArea").onclick=()=>$("areaModal").classList.remove("show");
-document.querySelectorAll(".node").forEach(btn=>btn.onclick=()=>{let n=Number(btn.dataset.level);if(n>unlocked){toast("🔒 Сначала пройди предыдущую область!");return}activeArea=n;$("areaTitle").textContent="🌿 Область "+n;$("areaText").textContent="В этой области игроку предстоит разгадать три библейские загадки.";$("areaModal").classList.add("show")});
-$("startArea").onclick=()=>{$("areaModal").classList.remove("show");showScene("cards");setVolumeForScene("cards")};
-$("settingsModal").addEventListener("click",e=>{if(e.target===$("settingsModal"))$("settingsModal").classList.remove("show")});
+(function(){
+"use strict";
+const $ = id => document.getElementById(id);
+const playlist = ["assets/melody-1.mp3","assets/melody-2.mp3","assets/melody-3.mp3","assets/melody-4.mp3","assets/melody-5.mp3"];
+let musicOn = false, effectsOn = true, unlocked = 1, activeArea = 1, order = [], trackIndex = -1, musicVolume = 0.7, currentScene = "home";
+const player = $("player");
+function showScene(id){
+  document.querySelectorAll(".scene").forEach(scene => scene.classList.remove("active"));
+  const target = $(id);
+  if(target) target.classList.add("active");
+}
+function toast(message){
+  const el = $("toast");
+  if(!el) return;
+  el.textContent = message;
+  el.style.display = "block";
+  window.clearTimeout(toast.timer);
+  toast.timer = window.setTimeout(() => { el.style.display = "none"; }, 2600);
+}
+function setVolumeForScene(id){
+  currentScene = id;
+  if(player) player.volume = Math.max(0, Math.min(1, musicVolume * (id === "cards" ? 0.5 : 1)));
+}
+function updateVolumeControl(){
+  const slider = $("musicVolume"), label = $("musicVolumeValue");
+  if(slider) slider.value = String(Math.round(musicVolume * 100));
+  if(label) label.textContent = Math.round(musicVolume * 100) + "%";
+}
+function updateMusicButtons(){
+  const sound = $("soundHotspot"), modal = $("modalMusic");
+  if(sound) sound.setAttribute("aria-label", musicOn ? "Выключить музыку" : "Включить музыку");
+  if(modal) modal.textContent = musicOn ? "Вкл." : "Выкл.";
+}
+function shuffleTracks(){
+  order = playlist.slice();
+  for(let i = order.length - 1; i > 0; i--){
+    const j = Math.floor(Math.random() * (i + 1));
+    [order[i], order[j]] = [order[j], order[i]];
+  }
+  trackIndex = -1;
+}
+async function playNextTrack(){
+  if(!musicOn || !player) return;
+  if(order.length === 0 || trackIndex >= order.length - 1) shuffleTracks();
+  trackIndex++;
+  player.src = order[trackIndex];
+  try { await player.play(); }
+  catch(error){ musicOn = false; updateMusicButtons(); toast("Не удалось включить музыку. Попробуй ещё раз."); }
+}
+async function toggleMusic(){
+  if(!player) return;
+  if(musicOn){ musicOn = false; player.pause(); updateMusicButtons(); return; }
+  musicOn = true;
+  updateMusicButtons();
+  if(order.length === 0) shuffleTracks();
+  try {
+    if(player.src && player.paused) await player.play();
+    else await playNextTrack();
+  } catch(error) {
+    await playNextTrack();
+  }
+}
+function bind(id, handler){
+  const el = $(id);
+  if(el) el.addEventListener("click", function(event){ event.preventDefault(); handler(event); });
+}
+bind("goTravel", () => { showScene("map"); setVolumeForScene("map"); });
+bind("soundHotspot", toggleMusic);
+bind("settingsHotspot", () => $("settingsModal").classList.add("show"));
+bind("closeSettings", () => $("settingsModal").classList.remove("show"));
+bind("modalMusic", toggleMusic);
+bind("effectsToggle", () => { effectsOn = !effectsOn; $("effectsToggle").textContent = effectsOn ? "Вкл." : "Выкл."; });
+bind("backBtn", () => { showScene("home"); setVolumeForScene("home"); });
+bind("cardsBack", () => { showScene("map"); setVolumeForScene("map"); });
+bind("closeArea", () => $("areaModal").classList.remove("show"));
+bind("startArea", () => { $("areaModal").classList.remove("show"); showScene("cards"); setVolumeForScene("cards"); });
+document.querySelectorAll(".node").forEach(button => button.addEventListener("click", () => {
+  const number = Number(button.dataset.level);
+  if(number > unlocked){ toast("🔒 Сначала пройди предыдущую область!"); return; }
+  activeArea = number;
+  $("areaTitle").textContent = "🌿 Область " + number;
+  $("areaText").textContent = "В этой области игроку предстоит разгадать три библейские загадки.";
+  $("areaModal").classList.add("show");
+}));
+const slider = $("musicVolume");
+if(slider) slider.addEventListener("input", () => {
+  musicVolume = Number(slider.value) / 100;
+  setVolumeForScene(currentScene);
+  updateVolumeControl();
+});
+if(player) player.addEventListener("ended", () => { if(musicOn) playNextTrack(); });
+const settings = $("settingsModal");
+if(settings) settings.addEventListener("click", event => { if(event.target === settings) settings.classList.remove("show"); });
+updateVolumeControl();
+setVolumeForScene("home");
+updateMusicButtons();
+window.addEventListener("error", event => { toast("Ошибка интерфейса: " + (event.message || "неизвестная ошибка")); });
+window.addEventListener("unhandledrejection", event => { toast("Ошибка: " + (event.reason && event.reason.message ? event.reason.message : "не удалось выполнить действие")); });
+})();
 </script></body></html>
