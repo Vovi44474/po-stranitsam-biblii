@@ -93,6 +93,22 @@ body{overflow:hidden}button{font:inherit;cursor:pointer}
 .toggle{border:0;border-radius:30px;padding:9px 17px;background:#269c4d;color:white;font-weight:900;min-width:90px}
 .toast{position:absolute;z-index:40;left:50%;bottom:18px;transform:translateX(-50%);background:#fff2c9;border:3px solid #e4a83e;padding:12px 18px;border-radius:15px;font-weight:900;display:none;box-shadow:0 5px 0 #744019;max-width:90%;text-align:center}
 @media(max-width:700px){#soundHotspot{right:calc(10.7% + 0px)!important}#menuBackground{object-fit:cover;object-position:center} .character{height:35%;max-height:300px}#boyCharacter{left:4%;height:36%}#girlCharacter{right:4%;height:36%}#goTravel{left:27%;top:67%;width:46%;height:15%;font-size:clamp(12px,3vw,18px)}.maphead{padding:10px!important;gap:10px}.map-controls{gap:8px}.map-controls .control-button{width:48px!important;height:48px!important;min-width:48px!important;min-height:48px!important;font-size:22px!important}#map.active .maphead #backBtn{height:48px!important;min-width:96px!important;padding:0 9px!important;font-size:14px!important}.map-board{height:590px;margin-top:6px}.node{border-width:4px}.n1{left:4%;top:17%}.n2{left:35%;top:10%}.n3{left:68%;top:18%}.n4{left:72%;top:48%}.n5{left:43%;top:59%}.n6{left:8%;top:66%}.map-legend{font-size:12px;max-width:80%}}
+
+/* Полноэкранная иллюстрированная карта: визуальная сцена и интерактивные зоны */
+#map{background:#164b70;overflow:hidden;isolation:isolate;display:none;place-items:center}
+#map.active{display:grid}
+.map-stage{position:relative;width:min(100vw,177.7vh);aspect-ratio:1672/941;max-height:100svh;overflow:hidden;flex:none}
+.map-scene-art{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:contain;pointer-events:none;user-select:none}
+.map-hit{position:absolute;display:block;padding:0;margin:0;border:0;background:transparent;cursor:pointer;z-index:5;border-radius:22px}
+.map-hit:focus-visible{outline:4px solid #fff;outline-offset:-6px;background:#ffffff20}
+.map-hit-people{left:2.7%;top:30.5%;width:19%;height:58%}
+.map-hit-animals{left:22.3%;top:30.5%;width:19%;height:58%}
+.map-hit-geography{left:41.9%;top:30.5%;width:19%;height:58%}
+.map-hit-events{left:61.5%;top:30.5%;width:19%;height:58%}
+.map-hit-objects{left:81.1%;top:30.5%;width:17%;height:58%}
+.map-hit-settings{left:83.8%;top:1.5%;width:5.7%;height:10.5%;border-radius:24%}
+.map-hit-back{left:90.3%;top:1.5%;width:9%;height:10.5%;border-radius:22%}
+@media(max-aspect-ratio:1/1){.map-stage{width:100vw;max-height:56.3vw}.map-hit{border-radius:12px}}
 </style></head><body>
 <div id="app">
 <section id="home" class="scene active">
@@ -105,18 +121,16 @@ body{overflow:hidden}button{font:inherit;cursor:pointer}
  <div class="star-count" aria-label="Звёзды: 0">⭐ <span>0</span></div>
 </section>
 <button class="hotspot control-button" id="settingsHotspot" aria-label="Настройки">⚙</button>
-<section id="map" class="scene">
- <div class="maphead">
-  <div class="map-heading"><div class="map-title">Карта путешествия</div><div class="map-sub">Три разгаданные карточки открывают новую область</div></div>
-  <div class="map-controls"><button class="hotspot control-button" id="mapSettingsHotspot" aria-label="Настройки">⚙</button><button class="wood" id="backBtn" aria-label="Вернуться в меню">← В меню</button></div>
- </div>
- <div class="map-intro">Выбери направление и отправляйся исследовать удивительный мир Библии!</div>
- <div class="topic-grid">
-  <button class="topic-card topic-people" data-topic="Люди"><img class="topic-illustration" src="assets/topic-people.svg" alt="Библейские персонажи"><span class="topic-name">Люди</span><span class="topic-detail">Знакомься с библейскими персонажами и их историями</span></button>
-  <button class="topic-card topic-animals" data-topic="Животные"><img class="topic-illustration" src="assets/topic-animals.svg" alt="Животные и птицы"><span class="topic-name">Животные</span><span class="topic-detail">Узнавай животных, птиц и удивительный мир природы</span></button>
-  <button class="topic-card topic-geography" data-topic="География"><img class="topic-illustration" src="assets/topic-geography.svg" alt="Горы, реки и древние земли"><span class="topic-name">География</span><span class="topic-detail">Открывай горы, реки, пустыни и древние земли</span></button>
-  <button class="topic-card topic-events" data-topic="События"><img class="topic-illustration" src="assets/topic-events.svg" alt="Библейские события"><span class="topic-name">События</span><span class="topic-detail">Вспоминай важные события и удивительные истории</span></button>
-  <button class="topic-card topic-objects" data-topic="Предметы"><img class="topic-illustration" src="assets/topic-objects.svg" alt="Предметы библейских времён"><span class="topic-name">Предметы</span><span class="topic-detail">Разгадывай загадки о вещах и символах библейских времён</span></button>
+<section id="map" class="scene" aria-label="Карта путешествия">
+ <div class="map-stage">
+  <img class="map-scene-art" src="assets/map-scene.svg?v=20261207a" alt="Карта путешествия с пятью направлениями: Люди, Животные, География, События и Предметы">
+  <button class="map-hit map-hit-people topic-card" data-topic="Люди" aria-label="Раздел Люди"></button>
+  <button class="map-hit map-hit-animals topic-card" data-topic="Животные" aria-label="Раздел Животные"></button>
+  <button class="map-hit map-hit-geography topic-card" data-topic="География" aria-label="Раздел География"></button>
+  <button class="map-hit map-hit-events topic-card" data-topic="События" aria-label="Раздел События"></button>
+  <button class="map-hit map-hit-objects topic-card" data-topic="Предметы" aria-label="Раздел Предметы"></button>
+  <button class="map-hit map-hit-settings" id="mapSettingsHotspot" aria-label="Настройки"></button>
+  <button class="map-hit map-hit-back" id="backBtn" aria-label="Вернуться в меню"></button>
  </div>
 </section>
 <section id="cards" class="scene">
