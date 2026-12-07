@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#164b70">
+<title>По страницам Библии — демоверсия</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;font-family:Georgia,"Trebuchet MS",serif;background:#164b70;color:#48280f}
+body{overflow:hidden}button{font:inherit;cursor:pointer}
+#app{height:100vh;height:100svh;min-height:540px;position:relative;overflow:hidden}
+.scene{position:absolute;inset:0;display:none}.scene.active{display:block}
+#home{background:#70c7ee;overflow:hidden}
+#menuBackground{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;z-index:0}
+.character{position:absolute;z-index:2;bottom:0;width:auto;height:43%;max-height:430px;object-fit:contain;object-position:center bottom;pointer-events:none;user-select:none;filter:drop-shadow(0 5px 5px #254a3866);transform-origin:50% 88%;animation:characterGreeting 8s ease-in-out infinite}
+#boyCharacter{left:12%;height:42%;bottom:-8px;animation-delay:0s}
+#girlCharacter{right:13%;height:42%;animation-delay:1.35s}
+@keyframes characterGreeting{
+  0%,5%,25%,100%{transform:rotate(0deg)}
+  9%{transform:rotate(-1.4deg)}
+  14%{transform:rotate(1.1deg)}
+  19%{transform:rotate(-.6deg)}
+}
+@media(prefers-reduced-motion:reduce){.character{animation:none}}
+.hotspot{position:absolute;z-index:3;border:0;background:transparent;border-radius:50%;color:transparent}
+#goTravel{left:33.5%;top:74.5%;width:35%;height:16%;border-radius:70px;background:transparent;border:0;color:transparent;font-size:0;text-shadow:none;display:block}
+#goTravel:hover,#goTravel:active{filter:none;transform:none}
+/* Верхние кнопки: единый стиль, размер и форма */
+.control-button{
+  box-sizing:border-box!important;
+  width:58px!important;height:58px!important;min-width:58px!important;min-height:58px!important;
+  display:grid!important;place-items:center!important;padding:0!important;
+  border:3px solid #ffdc72!important;border-radius:50%!important;
+  background:linear-gradient(180deg,#55b9ff,#1452bd)!important;
+  box-shadow:0 4px 0 #63330f,inset 0 2px 4px #ffffff99!important;
+  color:#fff!important;font-size:26px!important;line-height:1!important;
+}
+#soundHotspot{position:absolute;top:14px!important;right:10.7%!important}
+#settingsHotspot{
+  position:fixed!important;top:14px!important;right:14px!important;left:auto!important;bottom:auto!important;
+  z-index:9999!important;visibility:visible!important;opacity:1!important;pointer-events:auto!important;
+}
+#app.map-open > #settingsHotspot{display:none!important}
+.maphead{padding:13px 20px!important}
+.map-controls{display:flex;align-items:center;gap:14px;flex-shrink:0;position:relative;z-index:5}
+#mapSettingsHotspot{position:relative!important;inset:auto!important;z-index:5!important}
+#map.active .maphead #backBtn{
+  position:relative!important;inset:auto!important;
+  width:auto!important;min-width:112px!important;height:58px!important;
+  padding:0 14px!important;border:3px solid #ffdc72!important;border-radius:18px!important;
+  background:linear-gradient(180deg,#55b9ff,#1452bd)!important;
+  box-shadow:0 4px 0 #63330f,inset 0 2px 4px #ffffff99!important;
+  color:#fff!important;font-weight:900!important;
+}
+
+#starHotspot{left:2%;top:2%;width:18%;height:12%;border-radius:24px}
+.star-count{position:absolute;z-index:4;left:2.5%;top:2.5%;padding:8px 17px;border:3px solid #ffdf76;border-radius:18px;background:linear-gradient(#9b5a26,#60300f);box-shadow:0 4px 0 #4d260d;color:white;font-weight:1000;font-size:clamp(18px,2.5vw,29px);text-shadow:0 2px 2px #48280f}
+
+
+#map{background:linear-gradient(180deg,#73c9f0 0%,#b4e6f4 42%,#c9e8a2 72%,#6eae68 100%);overflow:auto;isolation:isolate}
+#map:before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 12% 16%,#fff9 0 5%,transparent 15%),radial-gradient(ellipse at 86% 22%,#fff8 0 4%,transparent 14%),linear-gradient(180deg,transparent 58%,#4b985344 100%)}
+.maphead{position:sticky;z-index:3;top:0;display:flex;align-items:center;justify-content:space-between;padding:13px 20px;background:linear-gradient(180deg,#174c70e8,#174c70b8);color:#fff;gap:14px;box-shadow:0 5px 12px #16405a44;border-bottom:3px solid #f6cf67}
+.map-title{display:inline-block;font-size:clamp(23px,3vw,38px);font-weight:1000;color:#fff4d2;text-shadow:0 3px 0 #713d19,0 5px 7px #1d344c;padding:4px 18px;border:3px solid #ffdc72;border-radius:16px;background:linear-gradient(180deg,#a7662e,#663515);box-shadow:0 5px 0 #47230e,inset 0 2px 4px #fff8}
+.map-sub{font-size:14px;color:#fff1c4;text-shadow:0 2px 3px #18384b;margin-top:8px;font-weight:700}
+.map-controls{display:flex;align-items:center;gap:14px;flex-shrink:0;position:relative;z-index:5}
+.wood{border:3px solid #ffd66a;border-radius:14px;background:linear-gradient(#9b5a26,#60300f);color:#fff;padding:10px 16px;font-weight:900;box-shadow:0 4px 0 #4d260d}
+.map-intro{width:min(1200px,96%);margin:20px auto 18px;text-align:center;color:#fff8df;text-shadow:0 3px 4px #285b36,0 1px 2px #285b36;font-size:clamp(17px,2vw,21px);font-weight:900}
+.topic-grid{position:relative;width:min(1320px,97%);margin:0 auto 38px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:15px;align-items:stretch}
+.topic-card{position:relative;isolation:isolate;overflow:hidden;min-width:0;height:clamp(420px,61vh,550px);border:7px solid #f7d36b;border-radius:25px;padding:13px 11px 16px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;text-align:center;color:#fff;cursor:pointer;box-shadow:0 9px 0 #77421b,0 14px 22px #183b3c55,inset 0 0 0 3px #fff9;text-shadow:0 2px 4px #292015aa;transition:transform .2s ease,filter .2s ease}
+.topic-card:before{content:"";position:absolute;inset:0;z-index:-2;background-size:cover;background-position:center}
+.topic-card:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,#163d4b44 0%,transparent 34%,#182e25a8 100%)}
+.topic-card:hover{transform:translateY(-7px);filter:brightness(1.08)}
+.topic-card:active{transform:translateY(1px)}
+.topic-name{font-size:clamp(18px,1.8vw,25px);font-weight:1000;line-height:1.1;padding:10px 7px;border:3px solid #ffe28a;border-radius:13px;background:linear-gradient(180deg,#a8662d,#653719);box-shadow:0 5px 0 #45220e,inset 0 2px 4px #fff8;min-width:94%;position:relative;z-index:2;color:#fff4d5;text-shadow:0 2px 2px #4c260e}
+.topic-art{font-size:clamp(55px,5.6vw,82px);line-height:1.25;filter:drop-shadow(0 7px 5px #1c2a2a99);margin:auto 0;position:relative;z-index:2;padding:15px 0}
+.topic-detail{font-size:clamp(12px,1.12vw,15px);font-weight:900;line-height:1.35;padding:10px 8px;border-radius:13px;background:linear-gradient(180deg,#75431bdc,#402b20e8);border:2px solid #ffe18a;box-shadow:0 4px 0 #392014;position:relative;z-index:2;color:#fff5da}
+.topic-people:before{background:radial-gradient(ellipse at 50% 33%,#ffe4a0 0 11%,transparent 12%),linear-gradient(180deg,#73c8ed 0 38%,#e4b66e 39% 57%,#9b6039 58% 100%);background-image:radial-gradient(ellipse at 50% 32%,#fff1c2 0 9%,transparent 10%),linear-gradient(180deg,#6dc5ed 0 38%,#eac77c 39% 58%,#a15e36 59% 100%)}
+.topic-animals:before{background:radial-gradient(ellipse at 50% 75%,#c3e68a 0 23%,transparent 24%),linear-gradient(180deg,#8bd4f0 0 42%,#82bd59 43% 68%,#387d45 69% 100%)}
+.topic-geography:before{background:linear-gradient(180deg,#76c8ed 0 45%,#e7d29a 46% 100%)}
+.topic-events:before{background:radial-gradient(ellipse at 50% 34%,#fff0ad 0 11%,transparent 12%),linear-gradient(180deg,#8bd4ef 0 38%,#e7a65f 39% 57%,#397f9a 58% 100%)}
+.topic-objects:before{background:radial-gradient(ellipse at 50% 30%,#ffe7a4 0 10%,transparent 11%),linear-gradient(180deg,#85cfee 0 38%,#e3bc76 39% 60%,#98613a 61% 100%)}
+.topic-people .topic-art{filter:drop-shadow(0 7px 5px #55331e)}
+.topic-animals .topic-art{filter:drop-shadow(0 7px 5px #234d25)}
+.topic-geography .topic-art{filter:drop-shadow(0 7px 5px #174967)}
+.topic-events .topic-art{filter:drop-shadow(0 7px 5px #174967)}
+.topic-objects .topic-art{filter:drop-shadow(0 7px 5px #58391c)}
+@media(max-width:1050px){.topic-grid{grid-template-columns:repeat(3,minmax(0,1fr));max-width:900px}.topic-card{height:400px}.topic-art{font-size:76px}}
+@media(max-width:650px){.maphead{padding:10px!important;gap:8px}.map-title{font-size:22px;padding:4px 10px}.map-sub{font-size:12px}.map-controls{gap:8px}.map-controls .control-button{width:48px!important;height:48px!important;min-width:48px!important;min-height:48px!important;font-size:22px!important}#map.active .maphead #backBtn{height:48px!important;min-width:96px!important;padding:0 9px!important;font-size:14px!important}.map-intro{margin:14px auto;font-size:15px}.topic-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;width:94%;margin-bottom:26px}.topic-card{height:340px;border-width:5px;border-radius:20px;padding:10px 7px 12px}.topic-name{font-size:18px}.topic-art{font-size:66px}.topic-detail{font-size:12px}}
+@media(max-width:380px){.topic-grid{grid-template-columns:1fr}.topic-card{height:270px}.topic-art{font-size:72px}}
+#cards{background:radial-gradient(ellipse at 50% 20%,#b8e9ff,#377fb1 70%,#164b70);display:none;align-items:center;justify-content:center;padding:20px}
+#cards.active{display:flex}
+.card-coming{width:min(680px,94vw);background:linear-gradient(#fff7de,#f3d18b);border:6px solid #ffd45a;border-radius:28px;padding:28px;text-align:center;box-shadow:0 12px 0 #693a18}
+.card-coming h2{font-size:clamp(25px,4vw,38px);margin:0 0 12px}.clues{display:flex;justify-content:center;gap:14px;margin:20px 0}.clue{width:clamp(75px,14vw,125px);aspect-ratio:1;border:5px solid #e4ad38;border-radius:18px;background:linear-gradient(#d7f2ff,#75b9e8);display:grid;place-items:center;font-size:clamp(34px,6vw,58px);box-shadow:0 5px 0 #94521b}
+.modalbg{position:absolute;z-index:30;inset:0;background:#071d35aa;display:none;align-items:center;justify-content:center;padding:16px}.modalbg.show{display:flex}
+.modal{width:min(440px,100%);background:linear-gradient(#fff8df,#f5d18b);border:5px solid #ffd45a;border-radius:24px;padding:24px;box-shadow:0 12px 0 #693a18;text-align:center}
+.modal h2{margin:0 0 14px;color:#66370f;font-size:28px}.setting-row{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:15px 0;font-weight:800}
+.volume-setting{display:grid;grid-template-columns:1fr auto;gap:8px 12px;text-align:left}
+.volume-setting input{grid-column:1/-1;width:100%;accent-color:#269c4d;cursor:pointer}
+.volume-value{font-variant-numeric:tabular-nums;color:#744019}
+.toggle{border:0;border-radius:30px;padding:9px 17px;background:#269c4d;color:white;font-weight:900;min-width:90px}
+.toast{position:absolute;z-index:40;left:50%;bottom:18px;transform:translateX(-50%);background:#fff2c9;border:3px solid #e4a83e;padding:12px 18px;border-radius:15px;font-weight:900;display:none;box-shadow:0 5px 0 #744019;max-width:90%;text-align:center}
+@media(max-width:700px){#soundHotspot{right:calc(10.7% + 0px)!important}#menuBackground{object-fit:cover;object-position:center} .character{height:35%;max-height:300px}#boyCharacter{left:4%;height:36%}#girlCharacter{right:4%;height:36%}#goTravel{left:27%;top:67%;width:46%;height:15%;font-size:clamp(12px,3vw,18px)}.maphead{padding:10px!important;gap:10px}.map-controls{gap:8px}.map-controls .control-button{width:48px!important;height:48px!important;min-width:48px!important;min-height:48px!important;font-size:22px!important}#map.active .maphead #backBtn{height:48px!important;min-width:96px!important;padding:0 9px!important;font-size:14px!important}.map-board{height:590px;margin-top:6px}.node{border-width:4px}.n1{left:4%;top:17%}.n2{left:35%;top:10%}.n3{left:68%;top:18%}.n4{left:72%;top:48%}.n5{left:43%;top:59%}.n6{left:8%;top:66%}.map-legend{font-size:12px;max-width:80%}}
+</style></head><body>
+<div id="app">
+<section id="home" class="scene active">
+ <img id="menuBackground" src="assets/menu-background.png" alt="Фон библейского путешествия">
+ <img id="boyCharacter" class="character boy" src="assets/boy.png" alt="">
+ <img id="girlCharacter" class="character girl" src="assets/girl.png" alt="">
+ <!-- Кнопка прозрачная: надпись и компас уже нарисованы на фоне. -->
+ <button class="hotspot" id="goTravel" aria-label="Отправиться в путешествие"></button>
+ <button class="hotspot control-button" id="soundHotspot" aria-label="Включить или выключить музыку">♫</button>
+ <div class="star-count" aria-label="Звёзды: 0">⭐ <span>0</span></div>
+</section>
+<button class="hotspot control-button" id="settingsHotspot" aria-label="Настройки">⚙</button>
+<section id="map" class="scene">
+ <div class="maphead"><div><div class="map-title">🗺️ Карта путешествия</div><div class="map-sub">Три разгаданные карточки открывают новую область</div></div><div class="map-controls"><button class="hotspot control-button" id="mapSettingsHotspot" aria-label="Настройки">⚙</button><button class="wood" id="backBtn">← В меню</button></div></div>
+ <div class="map-intro">Выбери направление и отправляйся исследовать удивительный мир Библии!</div>
+ <div class="topic-grid">
+  <button class="topic-card topic-people" data-topic="Люди"><span class="topic-name">Люди</span><span class="topic-art">🧔🏻‍♂️👩🏻‍🦱</span><span class="topic-detail">Знакомься с библейскими персонажами и их историями</span></button>
+  <button class="topic-card topic-animals" data-topic="Животные"><span class="topic-name">Животные</span><span class="topic-art">🦁🐑🕊️</span><span class="topic-detail">Узнавай животных, птиц и удивительный мир природы</span></button>
+  <button class="topic-card topic-geography" data-topic="География"><span class="topic-name">География</span><span class="topic-art">🏜️⛰️🌊</span><span class="topic-detail">Открывай горы, реки, пустыни и древние земли</span></button>
+  <button class="topic-card topic-events" data-topic="События"><span class="topic-name">События</span><span class="topic-art">🌅⛵⚡</span><span class="topic-detail">Вспоминай важные события и удивительные истории</span></button>
+  <button class="topic-card topic-objects" data-topic="Предметы"><span class="topic-name">Предметы</span><span class="topic-art">📜🏺🪔</span><span class="topic-detail">Разгадывай загадки о вещах и символах библейских времён</span></button>
+ </div>
+</section>
+<section id="cards" class="scene">
+ <div class="card-coming"><h2>Первая загадка ждёт тебя!</h2><p>Здесь появятся три иллюстрации-подсказки из твоего набора карточек.</p><div class="clues"><div class="clue">🏛️</div><div class="clue">⛵</div><div class="clue">🐋</div></div><p><b>Карточки подключим следующим этапом.</b><br>Мелодия теперь звучит в два раза тише.</p><button class="wood" id="cardsBack">← Вернуться на карту</button></div>
+</section>
+<div class="modalbg" id="settingsModal"><div class="modal"><h2>⚙ Настройки</h2><p>Настрой игру так, как тебе удобно.</p><div class="setting-row"><span>Фоновая мелодия</span><button class="toggle" id="modalMusic">Выкл.</button></div><div class="setting-row volume-setting"><label for="musicVolume">Громкость музыки</label><span class="volume-value" id="musicVolumeValue">70%</span><input id="musicVolume" type="range" min="0" max="100" step="1" value="70" aria-label="Громкость музыки"></div><div class="setting-row"><span>Звуковые эффекты</span><button class="toggle" id="effectsToggle">Вкл.</button></div><button class="wood" id="closeSettings">Готово</button></div></div>
+<div class="modalbg" id="areaModal"><div class="modal"><h2 id="areaTitle">Первая область</h2><p id="areaText">Разгадай три карточки, чтобы открыть следующую область.</p><button class="wood" id="startArea">Начать область</button> <button class="wood" id="closeArea">Позже</button></div></div>
+<div class="toast" id="toast"></div>
+<audio id="player" preload="auto"></audio>
+</div>
+<script>
+(function(){
+"use strict";
+const $ = id => document.getElementById(id);
+const playlist = ["assets/melody-1.mp3","assets/melody-2.mp3","assets/melody-3.mp3","assets/melody-4.mp3","assets/melody-5.mp3"];
+let musicOn = false, effectsOn = true, unlocked = 1, activeArea = 1, order = [], trackIndex = -1, musicVolume = 0.7, currentScene = "home";
+const player = $("player");
+function showScene(id){
+  document.querySelectorAll(".scene").forEach(scene => scene.classList.remove("active"));
+  $("app").classList.toggle("map-open", id === "map");
+  const target = $(id);
+  if(target) target.classList.add("active");
+}
+function toast(message){
+  const el = $("toast");
+  if(!el) return;
+  el.textContent = message;
+  el.style.display = "block";
+  window.clearTimeout(toast.timer);
+  toast.timer = window.setTimeout(() => { el.style.display = "none"; }, 2600);
+}
+function setVolumeForScene(id){
+  currentScene = id;
+  if(player) player.volume = Math.max(0, Math.min(1, musicVolume * (id === "cards" ? 0.5 : 1)));
+}
+function updateVolumeControl(){
+  const slider = $("musicVolume"), label = $("musicVolumeValue");
+  if(slider) slider.value = String(Math.round(musicVolume * 100));
+  if(label) label.textContent = Math.round(musicVolume * 100) + "%";
+}
+function updateMusicButtons(){
+  const sound = $("soundHotspot"), modal = $("modalMusic");
+  if(sound) sound.setAttribute("aria-label", musicOn ? "Выключить музыку" : "Включить музыку");
+  if(modal) modal.textContent = musicOn ? "Вкл." : "Выкл.";
+}
+function shuffleTracks(){
+  order = playlist.slice();
+  for(let i = order.length - 1; i > 0; i--){
+    const j = Math.floor(Math.random() * (i + 1));
+    [order[i], order[j]] = [order[j], order[i]];
+  }
+  trackIndex = -1;
+}
+async function playNextTrack(){
+  if(!musicOn || !player) return;
+  if(order.length === 0 || trackIndex >= order.length - 1) shuffleTracks();
+  trackIndex++;
+  player.src = order[trackIndex];
+  try { await player.play(); }
+  catch(error){ musicOn = false; updateMusicButtons(); toast("Не удалось включить музыку. Попробуй ещё раз."); }
+}
+async function toggleMusic(){
+  if(!player) return;
+  if(musicOn){ musicOn = false; player.pause(); updateMusicButtons(); return; }
+  musicOn = true;
+  updateMusicButtons();
+  if(order.length === 0) shuffleTracks();
+  try {
+    if(player.src && player.paused) await player.play();
+    else await playNextTrack();
+  } catch(error) {
+    await playNextTrack();
+  }
+}
+function bind(id, handler){
+  const el = $(id);
+  if(el) el.addEventListener("click", function(event){ event.preventDefault(); handler(event); });
+}
+bind("goTravel", () => { showScene("map"); setVolumeForScene("map"); });
+bind("soundHotspot", toggleMusic);
+bind("settingsHotspot", () => $("settingsModal").classList.add("show"));
+bind("mapSettingsHotspot", () => $("settingsModal").classList.add("show"));
+bind("closeSettings", () => $("settingsModal").classList.remove("show"));
+bind("modalMusic", toggleMusic);
+bind("effectsToggle", () => { effectsOn = !effectsOn; $("effectsToggle").textContent = effectsOn ? "Вкл." : "Выкл."; });
+bind("backBtn", () => { showScene("home"); setVolumeForScene("home"); });
+bind("cardsBack", () => { showScene("map"); setVolumeForScene("map"); });
+bind("closeArea", () => $("areaModal").classList.remove("show"));
+bind("startArea", () => { $("areaModal").classList.remove("show"); showScene("cards"); setVolumeForScene("cards"); });
+document.querySelectorAll(".topic-card").forEach(button => button.addEventListener("click", () => {
+  const topic = button.dataset.topic;
+  activeArea = topic;
+  $("areaTitle").textContent = "✨ " + topic;
+  $("areaText").textContent = "Скоро здесь появятся тематические библейские загадки. Приготовься к путешествию!";
+  $("areaModal").classList.add("show");
+}));
+const slider = $("musicVolume");
+if(slider) slider.addEventListener("input", () => {
+  musicVolume = Number(slider.value) / 100;
+  setVolumeForScene(currentScene);
+  updateVolumeControl();
+});
+if(player) player.addEventListener("ended", () => { if(musicOn) playNextTrack(); });
+const settings = $("settingsModal");
+if(settings) settings.addEventListener("click", event => { if(event.target === settings) settings.classList.remove("show"); });
+updateVolumeControl();
+setVolumeForScene("home");
+updateMusicButtons();
+window.addEventListener("error", event => { toast("Ошибка интерфейса: " + (event.message || "неизвестная ошибка")); });
+window.addEventListener("unhandledrejection", event => { toast("Ошибка: " + (event.reason && event.reason.message ? event.reason.message : "не удалось выполнить действие")); });
+})();
+</script></body></html>
