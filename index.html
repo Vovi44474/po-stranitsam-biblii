@@ -49,7 +49,10 @@ body{overflow:hidden}button{font:inherit;cursor:pointer}
 .card-coming h2{font-size:clamp(25px,4vw,38px);margin:0 0 12px}.clues{display:flex;justify-content:center;gap:14px;margin:20px 0}.clue{width:clamp(75px,14vw,125px);aspect-ratio:1;border:5px solid #e4ad38;border-radius:18px;background:linear-gradient(#d7f2ff,#75b9e8);display:grid;place-items:center;font-size:clamp(34px,6vw,58px);box-shadow:0 5px 0 #94521b}
 .modalbg{position:absolute;z-index:8;inset:0;background:#071d35aa;display:none;align-items:center;justify-content:center;padding:16px}.modalbg.show{display:flex}
 .modal{width:min(440px,100%);background:linear-gradient(#fff8df,#f5d18b);border:5px solid #ffd45a;border-radius:24px;padding:24px;box-shadow:0 12px 0 #693a18;text-align:center}
-.modal h2{margin:0 0 14px;color:#66370f;font-size:28px}.setting-row{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:15px 0;font-weight:800}\n.volume-setting{display:grid;grid-template-columns:1fr auto;gap:8px 12px;text-align:left}\n.volume-setting input{grid-column:1/-1;width:100%;accent-color:#269c4d;cursor:pointer}\n.volume-value{font-variant-numeric:tabular-nums;color:#744019}
+.modal h2{margin:0 0 14px;color:#66370f;font-size:28px}.setting-row{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:15px 0;font-weight:800}
+.volume-setting{display:grid;grid-template-columns:1fr auto;gap:8px 12px;text-align:left}
+.volume-setting input{grid-column:1/-1;width:100%;accent-color:#269c4d;cursor:pointer}
+.volume-value{font-variant-numeric:tabular-nums;color:#744019}
 .toggle{border:0;border-radius:30px;padding:9px 17px;background:#269c4d;color:white;font-weight:900;min-width:90px}
 .toast{position:absolute;z-index:12;left:50%;bottom:18px;transform:translateX(-50%);background:#fff2c9;border:3px solid #e4a83e;padding:12px 18px;border-radius:15px;font-weight:900;display:none;box-shadow:0 5px 0 #744019;max-width:90%;text-align:center}
 @media(max-width:700px){#menuBackground{object-fit:cover;object-position:center} .character{height:35%;max-height:300px}#boyCharacter{left:4%;height:36%}#girlCharacter{right:4%;height:36%}#goTravel{left:27%;top:67%;width:46%;height:15%;font-size:clamp(12px,3vw,18px)}#soundHotspot,#settingsHotspot{width:8%;height:8%;font-size:18px}.maphead{padding:10px}.map-board{height:590px;margin-top:6px}.node{border-width:4px}.n1{left:4%;top:17%}.n2{left:35%;top:10%}.n3{left:68%;top:18%}.n4{left:72%;top:48%}.n5{left:43%;top:59%}.n6{left:8%;top:66%}.map-legend{font-size:12px;max-width:80%}}
@@ -88,7 +91,10 @@ const player=$("player");
 function showScene(id){document.querySelectorAll(".scene").forEach(s=>s.classList.remove("active"));$(id).classList.add("active")}
 function toast(s){$("toast").textContent=s;$("toast").style.display="block";setTimeout(()=>$("toast").style.display="none",2600)}
 function shuffleTracks(){order=[...playlist];for(let i=order.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[order[i],order[j]]=[order[j],order[i]]}if(order.length>1&&order[0]===playlist[trackIndex]){[order[0],order[1]]=[order[1],order[0]]}trackIndex=-1}
-function applyMusicVolume(){const sceneMultiplier=currentScene==="cards"?.5:1;player.volume=Math.max(0,Math.min(1,musicVolume*sceneMultiplier))}\nfunction setVolumeForScene(id){currentScene=id;applyMusicVolume()}\nfunction updateVolumeControl(){const slider=$("musicVolume"),label=$("musicVolumeValue");slider.value=String(Math.round(musicVolume*100));label.textContent=slider.value+"%"}\n$("musicVolume").addEventListener("input",()=>{musicVolume=Number($("musicVolume").value)/100;applyMusicVolume();updateVolumeControl()});
+function applyMusicVolume(){const sceneMultiplier=currentScene==="cards"?.5:1;player.volume=Math.max(0,Math.min(1,musicVolume*sceneMultiplier))}
+function setVolumeForScene(id){currentScene=id;applyMusicVolume()}
+function updateVolumeControl(){const slider=$("musicVolume"),label=$("musicVolumeValue");slider.value=String(Math.round(musicVolume*100));label.textContent=slider.value+"%"}
+$("musicVolume").addEventListener("input",()=>{musicVolume=Number($("musicVolume").value)/100;applyMusicVolume();updateVolumeControl()});
 async function playNextTrack(){if(!musicOn)return;if(order.length===0||trackIndex>=order.length-1)shuffleTracks();trackIndex++;player.src=order[trackIndex];lastTrack=order[trackIndex];try{await player.play()}catch(e){musicOn=false;updateMusicButtons();toast("Нажми на значок звука, чтобы включить музыку.")}}
 function updateMusicButtons(){const mark=musicOn?"🔊":"🔇";$("soundHotspot").setAttribute("aria-label",musicOn?"Выключить музыку":"Включить музыку");$("modalMusic").textContent=musicOn?"Вкл.":"Выкл."}
 async function toggleMusic(){if(musicOn){musicOn=false;player.pause();updateMusicButtons()}else{musicOn=true;updateMusicButtons();if(order.length===0)shuffleTracks();if(player.src&&player.paused){try{await player.play()}catch(e){await playNextTrack()}}else await playNextTrack()}}
@@ -96,7 +102,8 @@ player.addEventListener("ended",()=>{if(musicOn)playNextTrack()});
 $("goTravel").onclick=()=>{showScene("map");setVolumeForScene("map")};
 $("soundHotspot").onclick=toggleMusic;
 $("settingsHotspot").onclick=()=>$("settingsModal").classList.add("show");
-$("closeSettings").onclick=()=>$("settingsModal").classList.remove("show");\nupdateVolumeControl();applyMusicVolume();
+$("closeSettings").onclick=()=>$("settingsModal").classList.remove("show");
+updateVolumeControl();applyMusicVolume();
 $("modalMusic").onclick=toggleMusic;
 $("effectsToggle").onclick=()=>{effectsOn=!effectsOn;$("effectsToggle").textContent=effectsOn?"Вкл.":"Выкл."};
 $("backBtn").onclick=()=>{showScene("home");setVolumeForScene("home")};
