@@ -199,6 +199,18 @@ body{overflow:hidden}button{font:inherit;cursor:pointer}
 #map .map-stage > button#backBtn:hover,
 #map .map-stage > button#backBtn:active{background:transparent!important;box-shadow:none!important}
 
+/* Активные области тем: явные размеры и приоритет обработки касаний */
+#map .map-stage{pointer-events:auto!important}
+#map .map-stage > button.map-topic-hit{
+ pointer-events:auto!important;touch-action:manipulation!important;
+ z-index:100!important;cursor:pointer!important;
+}
+#map .map-stage > button.map-hit-people{left:2.8%!important;top:30.8%!important;width:19.1%!important;height:59%!important}
+#map .map-stage > button.map-hit-animals{left:22.5%!important;top:30.8%!important;width:18.7%!important;height:59%!important}
+#map .map-stage > button.map-hit-geography{left:42%!important;top:30.8%!important;width:17.9%!important;height:59%!important}
+#map .map-stage > button.map-hit-events{left:61.5%!important;top:30.8%!important;width:17.9%!important;height:59%!important}
+#map .map-stage > button.map-hit-objects{left:81%!important;top:30.8%!important;width:17.7%!important;height:59%!important}
+
 </style></head><body>
 <div id="app">
 <section id="home" class="scene active">
@@ -310,13 +322,21 @@ bind("backBtn", () => { showScene("home"); setVolumeForScene("home"); });
 bind("cardsBack", () => { showScene("map"); setVolumeForScene("map"); });
 bind("closeArea", () => $("areaModal").classList.remove("show"));
 bind("startArea", () => { $("areaModal").classList.remove("show"); showScene("cards"); setVolumeForScene("cards"); });
-document.querySelectorAll(".map-topic-hit").forEach(button => button.addEventListener("click", () => {
-  const topic = button.dataset.topic;
-  activeArea = topic;
-  $("areaTitle").textContent = "✨ " + topic;
-  $("areaText").textContent = "Скоро здесь появятся тематические библейские загадки. Приготовься к путешествию!";
-  $("areaModal").classList.add("show");
-}));
+// Обработчик на общей сцене: надёжно ловит нажатия на все пять прозрачных областей.
+const mapStage = document.querySelector("#map .map-stage");
+if(mapStage){
+  mapStage.addEventListener("click", event => {
+    const button = event.target.closest(".map-topic-hit");
+    if(!button) return;
+    event.preventDefault();
+    event.stopPropagation();
+    const topic = button.dataset.topic;
+    activeArea = topic;
+    $("areaTitle").textContent = "✨ " + topic;
+    $("areaText").textContent = "Скоро здесь появятся тематические библейские загадки. Приготовься к путешествию!";
+    $("areaModal").classList.add("show");
+  }, true);
+}
 const slider = $("musicVolume");
 if(slider) slider.addEventListener("input", () => {
   musicVolume = Number(slider.value) / 100;
