@@ -109,6 +109,55 @@ body{overflow:hidden}button{font:inherit;cursor:pointer}
 .map-hit-settings{left:83.8%;top:1.5%;width:5.7%;height:10.5%;border-radius:24%}
 .map-hit-back{left:90.3%;top:1.5%;width:9%;height:10.5%;border-radius:22%}
 @media(max-aspect-ratio:1/1){.map-stage{width:100vw;max-height:56.3vw}.map-hit{border-radius:12px}}
+
+/* Финальная настройка прозрачных зон поверх иллюстрированной карты */
+#map .map-hit.topic-card{
+  position:absolute!important;
+  display:block!important;
+  min-width:0!important;
+  width:auto;
+  height:auto;
+  margin:0!important;
+  padding:0!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  box-shadow:none!important;
+  color:transparent!important;
+  text-shadow:none!important;
+  overflow:hidden!important;
+  isolation:auto!important;
+  transform:none!important;
+  filter:none!important;
+  transition:none!important;
+  appearance:none!important;
+  -webkit-appearance:none!important;
+}
+#map .map-hit.topic-card:before,
+#map .map-hit.topic-card:after{display:none!important;content:none!important}
+#map .map-hit.topic-card:hover,
+#map .map-hit.topic-card:active{
+  background:transparent!important;
+  box-shadow:none!important;
+  transform:none!important;
+  filter:none!important;
+}
+#map .map-hit.topic-card:focus{outline:none!important}
+#map .map-hit.topic-card:focus-visible{outline:3px solid #fff!important;outline-offset:-5px;background:#ffffff12!important}
+#map #mapSettingsHotspot{
+  position:absolute!important;
+  inset:auto!important;
+  left:83.8%!important;
+  top:1.5%!important;
+  width:5.7%!important;
+  height:10.5%!important;
+  z-index:8!important;
+  display:block!important;
+  cursor:pointer!important;
+  border-radius:24%!important;
+}
+#map #backBtn{position:absolute!important;inset:auto!important;left:90.3%!important;top:1.5%!important;width:9%!important;height:10.5%!important;z-index:8!important}
+
 </style></head><body>
 <div id="app">
 <section id="home" class="scene active">
