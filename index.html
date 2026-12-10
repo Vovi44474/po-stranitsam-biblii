@@ -158,6 +158,47 @@ body{overflow:hidden}button{font:inherit;cursor:pointer}
 }
 #map #backBtn{position:absolute!important;inset:auto!important;left:90.3%!important;top:1.5%!important;width:9%!important;height:10.5%!important;z-index:8!important}
 
+
+/* Clean interactive hit areas: no inherited topic-card decoration */
+#map .map-stage > button.map-topic-hit{
+ position:absolute!important;display:block!important;box-sizing:border-box!important;
+ margin:0!important;padding:0!important;border:0!important;border-radius:0!important;
+ background:transparent!important;box-shadow:none!important;color:transparent!important;
+ text-shadow:none!important;min-width:0!important;min-height:0!important;
+ transform:none!important;filter:none!important;appearance:none!important;
+ -webkit-appearance:none!important;outline:none!important;overflow:hidden!important;
+ z-index:20!important;cursor:pointer!important;pointer-events:auto!important;
+}
+#map .map-stage > button.map-topic-hit:hover,
+#map .map-stage > button.map-topic-hit:active,
+#map .map-stage > button.map-topic-hit:focus{
+ border:0!important;background:transparent!important;box-shadow:none!important;
+ transform:none!important;filter:none!important;outline:none!important;
+}
+#map .map-stage > button.map-hit-people{left:2.8%!important;top:30.8%!important;width:19.1%!important;height:59%!important}
+#map .map-stage > button.map-hit-animals{left:22.5%!important;top:30.8%!important;width:18.7%!important;height:59%!important}
+#map .map-stage > button.map-hit-geography{left:42.0%!important;top:30.8%!important;width:17.9%!important;height:59%!important}
+#map .map-stage > button.map-hit-events{left:61.5%!important;top:30.8%!important;width:17.9%!important;height:59%!important}
+#map .map-stage > button.map-hit-objects{left:81.0%!important;top:30.8%!important;width:17.7%!important;height:59%!important}
+#map .map-stage > button#mapSettingsHotspot{
+ position:absolute!important;left:83.7%!important;top:1.6%!important;
+ width:5.7%!important;height:10.4%!important;min-width:0!important;min-height:0!important;
+ padding:0!important;margin:0!important;border:0!important;border-radius:24%!important;
+ background:transparent!important;box-shadow:none!important;z-index:30!important;
+ display:block!important;pointer-events:auto!important;cursor:pointer!important;
+}
+#map .map-stage > button#backBtn{
+ position:absolute!important;left:90.2%!important;top:1.6%!important;
+ width:9.2%!important;height:10.4%!important;min-width:0!important;min-height:0!important;
+ padding:0!important;margin:0!important;border:0!important;border-radius:22%!important;
+ background:transparent!important;box-shadow:none!important;z-index:30!important;
+ display:block!important;pointer-events:auto!important;
+}
+#map .map-stage > button#mapSettingsHotspot:hover,
+#map .map-stage > button#mapSettingsHotspot:active,
+#map .map-stage > button#backBtn:hover,
+#map .map-stage > button#backBtn:active{background:transparent!important;box-shadow:none!important}
+
 </style></head><body>
 <div id="app">
 <section id="home" class="scene active">
@@ -173,11 +214,11 @@ body{overflow:hidden}button{font:inherit;cursor:pointer}
 <section id="map" class="scene" aria-label="Карта путешествия">
  <div class="map-stage">
   <img class="map-scene-art" src="assets/travel-map.webp..png?v=20261210a" alt="Карта путешествия с пятью направлениями: Люди, Животные, География, События и Предметы">
-  <button class="map-hit map-hit-people topic-card" data-topic="Люди" aria-label="Раздел Люди"></button>
-  <button class="map-hit map-hit-animals topic-card" data-topic="Животные" aria-label="Раздел Животные"></button>
-  <button class="map-hit map-hit-geography topic-card" data-topic="География" aria-label="Раздел География"></button>
-  <button class="map-hit map-hit-events topic-card" data-topic="События" aria-label="Раздел События"></button>
-  <button class="map-hit map-hit-objects topic-card" data-topic="Предметы" aria-label="Раздел Предметы"></button>
+  <button class="map-hit map-topic-hit map-hit-people" data-topic="Люди" aria-label="Раздел Люди"></button>
+  <button class="map-hit map-topic-hit map-hit-animals" data-topic="Животные" aria-label="Раздел Животные"></button>
+  <button class="map-hit map-topic-hit map-hit-geography" data-topic="География" aria-label="Раздел География"></button>
+  <button class="map-hit map-topic-hit map-hit-events" data-topic="События" aria-label="Раздел События"></button>
+  <button class="map-hit map-topic-hit map-hit-objects" data-topic="Предметы" aria-label="Раздел Предметы"></button>
   <button class="map-hit map-hit-settings" id="mapSettingsHotspot" aria-label="Настройки"></button>
   <button class="map-hit map-hit-back" id="backBtn" aria-label="Вернуться в меню"></button>
  </div>
@@ -269,7 +310,7 @@ bind("backBtn", () => { showScene("home"); setVolumeForScene("home"); });
 bind("cardsBack", () => { showScene("map"); setVolumeForScene("map"); });
 bind("closeArea", () => $("areaModal").classList.remove("show"));
 bind("startArea", () => { $("areaModal").classList.remove("show"); showScene("cards"); setVolumeForScene("cards"); });
-document.querySelectorAll(".topic-card").forEach(button => button.addEventListener("click", () => {
+document.querySelectorAll(".map-topic-hit").forEach(button => button.addEventListener("click", () => {
   const topic = button.dataset.topic;
   activeArea = topic;
   $("areaTitle").textContent = "✨ " + topic;
