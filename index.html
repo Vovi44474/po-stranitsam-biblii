@@ -211,6 +211,18 @@ body{overflow:hidden}button{font:inherit;cursor:pointer}
 #map .map-stage > button.map-hit-events{left:61.5%!important;top:30.8%!important;width:17.9%!important;height:59%!important}
 #map .map-stage > button.map-hit-objects{left:81%!important;top:30.8%!important;width:17.7%!important;height:59%!important}
 
+/* Указатель и интерактивность тематических кнопок */
+#map .map-stage > button.map-topic-hit{
+ display:block!important;visibility:visible!important;opacity:1!important;
+ pointer-events:auto!important;cursor:pointer!important;touch-action:manipulation!important;
+}
+#map .map-stage > button.map-topic-hit:hover{
+ background:rgba(255,235,150,.10)!important;
+}
+#map .map-stage > button.map-topic-hit:active{
+ background:rgba(255,235,150,.18)!important;
+}
+
 </style></head><body>
 <div id="app">
 <section id="home" class="scene active">
@@ -226,11 +238,11 @@ body{overflow:hidden}button{font:inherit;cursor:pointer}
 <section id="map" class="scene" aria-label="Карта путешествия">
  <div class="map-stage">
   <img class="map-scene-art" src="assets/travel-map.webp..png?v=20261210a" alt="Карта путешествия с пятью направлениями: Люди, Животные, География, События и Предметы">
-  <button class="map-hit map-topic-hit map-hit-people" data-topic="Люди" aria-label="Раздел Люди"></button>
-  <button class="map-hit map-topic-hit map-hit-animals" data-topic="Животные" aria-label="Раздел Животные"></button>
-  <button class="map-hit map-topic-hit map-hit-geography" data-topic="География" aria-label="Раздел География"></button>
-  <button class="map-hit map-topic-hit map-hit-events" data-topic="События" aria-label="Раздел События"></button>
-  <button class="map-hit map-topic-hit map-hit-objects" data-topic="Предметы" aria-label="Раздел Предметы"></button>
+  <button id="topicPeople" class="map-hit map-topic-hit map-hit-people" data-topic="Люди" aria-label="Раздел Люди"></button>
+  <button id="topicAnimals" class="map-hit map-topic-hit map-hit-animals" data-topic="Животные" aria-label="Раздел Животные"></button>
+  <button id="topicGeography" class="map-hit map-topic-hit map-hit-geography" data-topic="География" aria-label="Раздел География"></button>
+  <button id="topicEvents" class="map-hit map-topic-hit map-hit-events" data-topic="События" aria-label="Раздел События"></button>
+  <button id="topicObjects" class="map-hit map-topic-hit map-hit-objects" data-topic="Предметы" aria-label="Раздел Предметы"></button>
   <button class="map-hit map-hit-settings" id="mapSettingsHotspot" aria-label="Настройки"></button>
   <button class="map-hit map-hit-back" id="backBtn" aria-label="Вернуться в меню"></button>
  </div>
@@ -322,21 +334,19 @@ bind("backBtn", () => { showScene("home"); setVolumeForScene("home"); });
 bind("cardsBack", () => { showScene("map"); setVolumeForScene("map"); });
 bind("closeArea", () => $("areaModal").classList.remove("show"));
 bind("startArea", () => { $("areaModal").classList.remove("show"); showScene("cards"); setVolumeForScene("cards"); });
-// Обработчик на общей сцене: надёжно ловит нажатия на все пять прозрачных областей.
-const mapStage = document.querySelector("#map .map-stage");
-if(mapStage){
-  mapStage.addEventListener("click", event => {
-    const button = event.target.closest(".map-topic-hit");
-    if(!button) return;
-    event.preventDefault();
-    event.stopPropagation();
-    const topic = button.dataset.topic;
-    activeArea = topic;
-    $("areaTitle").textContent = "✨ " + topic;
-    $("areaText").textContent = "Скоро здесь появятся тематические библейские загадки. Приготовься к путешествию!";
-    $("areaModal").classList.add("show");
-  }, true);
+// Прямые обработчики на каждой теме — не зависят от всплытия событий.
+function openTopic(topic){
+  activeArea = topic;
+  $("areaTitle").textContent = "✨ " + topic;
+  $("areaText").textContent = "Скоро здесь появятся тематические библейские загадки. Приготовься к путешествию!";
+  $("areaModal").classList.add("show");
 }
+bind("topicPeople", () => openTopic("Люди"));
+bind("topicAnimals", () => openTopic("Животные"));
+bind("topicGeography", () => openTopic("География"));
+bind("topicEvents", () => openTopic("События"));
+bind("topicObjects", () => openTopic("Предметы"));
+
 const slider = $("musicVolume");
 if(slider) slider.addEventListener("input", () => {
   musicVolume = Number(slider.value) / 100;
