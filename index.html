@@ -247,6 +247,32 @@ body{overflow:hidden}button{font:inherit;cursor:pointer}
  pointer-events:none!important;
 }
 
+
+/* Игровая карточка: крупная иллюстрированная зона на переднем плане */
+#cards{overflow:auto;align-items:stretch;justify-content:center;padding:clamp(10px,2.5vw,28px)}
+.people-game{width:min(1040px,100%);min-height:100%;margin:auto;display:flex;flex-direction:column;gap:14px}
+.game-top{display:flex;align-items:center;justify-content:space-between;gap:12px;color:#fff4d5;text-shadow:0 2px 4px #18384b}
+.game-title{font-size:clamp(22px,3vw,34px);font-weight:1000;text-align:center}
+.card-progress{font-weight:900;font-size:clamp(13px,1.7vw,18px);white-space:nowrap}
+.question-card{position:relative;flex:1;min-height:0;width:100%;padding:clamp(18px,3vw,34px);border:7px solid #ffd66a;border-radius:28px;background:linear-gradient(155deg,#fff9e8,#f3d28f);box-shadow:0 10px 0 #633817,0 18px 35px #092c4d66,inset 0 0 0 3px #fff;display:flex;flex-direction:column;align-items:center;text-align:center;color:#55300f}
+.question-kicker{padding:7px 22px;border-radius:30px;background:linear-gradient(#a8662d,#653719);border:2px solid #ffdf82;color:#fff3d2;font-weight:1000;letter-spacing:2px;box-shadow:0 4px 0 #54290f}
+.question-card h2{font-size:clamp(24px,3.5vw,38px);margin:12px 0 5px}
+.question-instruction{font-size:clamp(14px,1.8vw,18px);margin:0 0 16px;font-weight:700}
+.clue-gallery{width:100%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(8px,2vw,18px);margin:4px 0 20px}
+.picture-clue{min-height:clamp(130px,25vh,230px);border:5px solid #e3ae48;border-radius:20px;background:linear-gradient(145deg,#dff4ff,#8ac5e5 55%,#5c9bc5);box-shadow:0 6px 0 #986022,inset 0 0 0 2px #fff9;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:10px}
+.picture-clue span{font-size:clamp(54px,10vw,104px);line-height:1.1;filter:drop-shadow(0 4px 2px #25465a55)}
+.picture-clue small{font-size:clamp(12px,1.6vw,17px);font-weight:900;color:#3d2a18;background:#fff0c9d9;padding:6px 9px;border-radius:10px}
+.answer-form{width:min(620px,100%);display:flex;flex-direction:column;gap:9px;text-align:left}
+.answer-form label{font-weight:1000;font-size:18px}
+.answer-line{display:flex;gap:10px}
+.answer-line input{min-width:0;flex:1;border:3px solid #c68a35;border-radius:14px;padding:13px 15px;font:700 18px Georgia,serif;color:#48280f;background:#fffdf5;outline:none;box-shadow:inset 0 2px 5px #00000012}
+.answer-line input:focus{border-color:#287bb4;box-shadow:0 0 0 3px #4ca7df44}
+.answer-submit,.next-card{border:3px solid #ffdc72;border-radius:14px;padding:12px 20px;background:linear-gradient(#55b9ff,#1452bd);box-shadow:0 4px 0 #63330f;color:white;font-weight:1000;font-size:17px;white-space:nowrap}
+.answer-feedback{min-height:34px;margin-top:13px;font-size:clamp(17px,2.3vw,23px);font-weight:1000;color:#176b36}
+.answer-feedback.wrong{color:#a13d20}
+.next-card{margin-top:8px}
+.next-card[hidden]{display:none}
+@media(max-width:620px){#cards{padding:9px}.people-game{gap:9px}.game-top{gap:7px}.game-title{font-size:20px}.game-top .wood{padding:8px 10px;font-size:13px}.card-progress{font-size:12px}.question-card{padding:16px 11px;border-width:5px;border-radius:20px}.clue-gallery{gap:6px;margin-bottom:15px}.picture-clue{min-height:clamp(112px,20vh,170px);padding:5px;border-width:3px;border-radius:13px}.picture-clue span{font-size:clamp(42px,13vw,70px)}.picture-clue small{font-size:10px;padding:5px 4px}.answer-line{flex-direction:column}.answer-submit{width:100%}}
 </style></head><body>
 <div id="app">
 <section id="home" class="scene active">
@@ -272,7 +298,21 @@ body{overflow:hidden}button{font:inherit;cursor:pointer}
  </div>
 </section>
 <section id="cards" class="scene">
- <div class="card-coming"><h2>Первая загадка ждёт тебя!</h2><p>Здесь появятся три иллюстрации-подсказки из твоего набора карточек.</p><div class="clues"><div class="clue">🏛️</div><div class="clue">⛵</div><div class="clue">🐋</div></div><p><b>Карточки подключим следующим этапом.</b><br>Мелодия теперь звучит в два раза тише.</p><button class="wood" id="cardsBack">← Вернуться на карту</button></div>
+ <div class="people-game">
+  <header class="game-top"><button class="wood" id="cardsBack">← Карта</button><div class="game-title">Люди Библии</div><div class="card-progress" id="cardProgress">Карточка 1 из 3</div></header>
+  <main class="question-card" id="questionCard">
+   <div class="question-kicker">КТО ЭТО?</div><h2 id="questionHeading">Узнай библейского персонажа</h2>
+   <p class="question-instruction">Внимательно рассмотри три подсказки и напиши имя человека.</p>
+   <div class="clue-gallery" id="clueGallery">
+    <div class="picture-clue"><span>🛶</span><small>Большой ковчег</small></div>
+    <div class="picture-clue"><span>🕊️</span><small>Голубь с веточкой</small></div>
+    <div class="picture-clue"><span>🌈</span><small>Радуга после потопа</small></div>
+   </div>
+   <form class="answer-form" id="answerForm" autocomplete="off"><label for="answerInput">Твой ответ:</label><div class="answer-line"><input id="answerInput" type="text" placeholder="Напиши имя..." spellcheck="false" autocomplete="off"><button class="answer-submit" type="submit">Ответить</button></div></form>
+   <div class="answer-feedback" id="answerFeedback" role="status" aria-live="polite"></div>
+   <button class="next-card" id="nextCard" hidden>Следующая карточка →</button>
+  </main>
+ </div>
 </section>
 <div class="modalbg" id="settingsModal"><div class="modal"><h2>⚙ Настройки</h2><p>Настрой игру так, как тебе удобно.</p><div class="setting-row"><span>Фоновая мелодия</span><button class="toggle" id="modalMusic">Выкл.</button></div><div class="setting-row volume-setting"><label for="musicVolume">Громкость музыки</label><span class="volume-value" id="musicVolumeValue">70%</span><input id="musicVolume" type="range" min="0" max="100" step="1" value="70" aria-label="Громкость музыки"></div><div class="setting-row"><span>Звуковые эффекты</span><button class="toggle" id="effectsToggle">Вкл.</button></div><button class="wood" id="closeSettings">Готово</button></div></div>
 <div class="modalbg" id="areaModal"><div class="modal"><h2 id="areaTitle">Первая область</h2><p id="areaText">Разгадай три карточки, чтобы открыть следующую область.</p><button class="wood" id="startArea">Начать область</button> <button class="wood" id="closeArea">Позже</button></div></div>
@@ -357,7 +397,51 @@ bind("effectsToggle", () => { effectsOn = !effectsOn; $("effectsToggle").textCon
 bind("backBtn", () => { showScene("home"); setVolumeForScene("home"); });
 bind("cardsBack", () => { showScene("map"); setVolumeForScene("map"); });
 bind("closeArea", () => $("areaModal").classList.remove("show"));
-bind("startArea", () => { $("areaModal").classList.remove("show"); showScene("cards"); setVolumeForScene("cards"); });
+bind("startArea", () => { $("areaModal").classList.remove("show"); showScene("cards"); setVolumeForScene("cards"); if(activeArea === "Люди") startPeopleCards(); });
+
+const peopleCards = [
+ {clues:[["🛶","Большой ковчег"],["🕊️","Голубь с веточкой"],["🌈","Радуга после потопа"]],answers:["ноя","ное"],explain:"Он построил ковчег и пережил потоп вместе со своей семьёй."},
+ {clues:[["👶","Младенец в корзине"],["🌊","Расступившееся море"],["📜","Десять заповедей"]],answers:["моисей","моше"],explain:"Он вывел израильтян из Египта и получил Десять заповедей."},
+ {clues:[["🐑","Пастух овец"],["🎯","Праща и камень"],["👑","Царь Израиля"]],answers:["давид","давид"],explain:"Будучи юношей, он победил Голиафа, а позже стал царём."}
+];
+const wrongPhrases = ["Попробуй ещё раз","Подумай ещё немного"];
+const rightPhrases = ["Молодец","Ты хорошо знаешь Библию","Так держать","Ты настоящий исследователь"];
+let peopleIndex = 0, wrongIndex = 0, rightIndex = 0, peopleSolved = false;
+function startPeopleCards(){peopleIndex=0;wrongIndex=0;rightIndex=0;renderPeopleCard();}
+function renderPeopleCard(){
+ const card=peopleCards[peopleIndex]; if(!card)return;
+ $("cardProgress").textContent="Карточка "+(peopleIndex+1)+" из "+peopleCards.length;
+ $("questionHeading").textContent="Узнай библейского персонажа";
+ $("clueGallery").innerHTML=card.clues.map(([pic,caption])=>'<div class="picture-clue"><span>'+pic+'</span><small>'+caption+'</small></div>').join("");
+ $("answerInput").value=""; $("answerInput").disabled=false;
+ $("answerFeedback").textContent=""; $("answerFeedback").className="answer-feedback";
+ $("nextCard").hidden=true; peopleSolved=false;
+ $("answerInput").focus({preventScroll:true});
+}
+function checkPeopleAnswer(event){
+ event.preventDefault(); if(peopleSolved)return;
+ const value=$("answerInput").value.trim().toLocaleLowerCase("ru").replace(/ё/g,"е").replace(/[.!?,]/g,"").replace(/\s+/g," ");
+ const card=peopleCards[peopleIndex];
+ if(card.answers.some(answer=>answer.replace(/ё/g,"е")===value)){
+  peopleSolved=true; $("answerInput").disabled=true;
+  $("answerFeedback").className="answer-feedback";
+  $("answerFeedback").textContent=rightPhrases[rightIndex%rightPhrases.length]+"! "+card.explain;
+  rightIndex++; $("nextCard").hidden=false;
+  $("nextCard").textContent=peopleIndex===peopleCards.length-1?"Завершить раздел ✓":"Следующая карточка →";
+ }else{
+  $("answerFeedback").className="answer-feedback wrong";
+  $("answerFeedback").textContent=wrongPhrases[wrongIndex%wrongPhrases.length];
+  wrongIndex++; $("answerInput").focus();
+ }
+}
+bind("answerForm",()=>{}); 
+const answerForm=$("answerForm"); if(answerForm)answerForm.addEventListener("submit",checkPeopleAnswer);
+bind("nextCard",()=>{
+ if(!peopleSolved)return;
+ if(peopleIndex<peopleCards.length-1){peopleIndex++;renderPeopleCard();}
+ else{$("questionHeading").textContent="Ты прошёл первые карточки!";$("clueGallery").innerHTML='<div class="picture-clue"><span>⭐</span><small>Отличная работа!</small></div>'; $("answerForm").style.display="none"; $("answerFeedback").textContent="Ты открыл первые загадки раздела «Люди»."; $("nextCard").hidden=true; $("cardProgress").textContent="Раздел пройден";}
+});
+
 // Прямые обработчики на каждой теме — не зависят от всплытия событий.
 function openTopic(topic){
   activeArea = topic;
