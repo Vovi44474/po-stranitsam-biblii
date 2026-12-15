@@ -273,6 +273,12 @@ body{overflow:hidden}button{font:inherit;cursor:pointer}
 .next-card{margin-top:8px}
 .next-card[hidden]{display:none}
 @media(max-width:620px){#cards{padding:9px}.people-game{gap:9px}.game-top{gap:7px}.game-title{font-size:20px}.game-top .wood{padding:8px 10px;font-size:13px}.card-progress{font-size:12px}.question-card{padding:16px 11px;border-width:5px;border-radius:20px}.clue-gallery{gap:6px;margin-bottom:15px}.picture-clue{min-height:clamp(112px,20vh,170px);padding:5px;border-width:3px;border-radius:13px}.picture-clue span{font-size:clamp(42px,13vw,70px)}.picture-clue small{font-size:10px;padding:5px 4px}.answer-line{flex-direction:column}.answer-submit{width:100%}}
+
+/* Карточки персонажей: крупный портрет на первом плане */
+.clue-gallery{display:flex!important;flex:1 1 auto;min-height:0;width:100%;align-items:center;justify-content:center;margin:8px 0 16px!important}
+.person-portrait{display:block;width:100%;height:100%;max-height:48vh;min-height:230px;object-fit:contain;object-position:center;border:5px solid #e3ae48;border-radius:20px;background:linear-gradient(145deg,#e8f6ff,#a8d2e8 58%,#6fa9ce);box-shadow:0 7px 0 #986022,inset 0 0 0 3px #fff9}
+@media(max-width:620px){.clue-gallery{flex:0 1 auto;min-height:0;margin:3px 0 10px!important}.person-portrait{height:38vh;min-height:190px;max-height:38vh;border-width:4px;border-radius:15px}}
+
 </style></head><body>
 <div id="app">
 <section id="home" class="scene active">
@@ -302,7 +308,7 @@ body{overflow:hidden}button{font:inherit;cursor:pointer}
   <header class="game-top"><button class="wood" id="cardsBack">← Карта</button><div class="game-title">Люди Библии</div><div class="card-progress" id="cardProgress">Карточка 1 из 3</div></header>
   <main class="question-card" id="questionCard">
    <div class="question-kicker">КТО ЭТО?</div><h2 id="questionHeading">Узнай библейского персонажа</h2>
-   <p class="question-instruction">Внимательно рассмотри три подсказки и напиши имя человека.</p>
+   <p class="question-instruction">Внимательно рассмотри иллюстрацию и напиши имя библейского персонажа.</p>
    <div class="clue-gallery" id="clueGallery">
     <div class="picture-clue"><span>🛶</span><small>Большой ковчег</small></div>
     <div class="picture-clue"><span>🕊️</span><small>Голубь с веточкой</small></div>
@@ -400,19 +406,32 @@ bind("closeArea", () => $("areaModal").classList.remove("show"));
 bind("startArea", () => { $("areaModal").classList.remove("show"); showScene("cards"); setVolumeForScene("cards"); if(activeArea === "Люди") startPeopleCards(); });
 
 const peopleCards = [
- {clues:[["🛶","Большой ковчег"],["🕊️","Голубь с веточкой"],["🌈","Радуга после потопа"]],answers:["ноя","ное"],explain:"Он построил ковчег и пережил потоп вместе со своей семьёй."},
- {clues:[["👶","Младенец в корзине"],["🌊","Расступившееся море"],["📜","Десять заповедей"]],answers:["моисей","моше"],explain:"Он вывел израильтян из Египта и получил Десять заповедей."},
- {clues:[["🐑","Пастух овец"],["🎯","Праща и камень"],["👑","Царь Израиля"]],answers:["давид","давид"],explain:"Будучи юношей, он победил Голиафа, а позже стал царём."}
+ {file:"Авраам.png",answers:["авраам","абраам"],explain:"Авраам проявил веру и стал прародителем народа Израиль."},
+ {file:"Давид.jpg",answers:["давид"],explain:"Давид победил Голиафа и позже стал царём Израиля."},
+ {file:"Даниил.jpg",answers:["даниил","даниэл"],explain:"Даниил сохранил верность Богу, даже оказавшись во львином рву."},
+ {file:"Енох.png",answers:["еноx","енох"],explain:"Енох ходил с истинным Богом и радовал его."},
+ {file:"Иисус.jpg",answers:["иисус","иисус христос","христос"],explain:"Иисус — Сын Бога, который учил людей о Царстве Бога."},
+ {file:"Илья.png",answers:["илия","илья","пророк илия"],explain:"Пророк Илия смело защищал поклонение истинному Богу."},
+ {file:"Иоанн Креститель.jpg",answers:["иоанн креститель","иоанн"],explain:"Иоанн Креститель подготовил людей к приходу Иисуса."},
+ {file:"Иодай.png",answers:["иодай","иодай священник"],explain:"Иодай был священником, который помог сохранить жизнь юному Иоасу."},
+ {file:"Иона.jpg",answers:["иона"],explain:"Иона получил от Бога поручение проповедовать в Ниневии."},
+ {file:"Иосиф.jpg",answers:["иосиф"],explain:"Иосиф простил своих братьев и заботился о своей семье."},
+ {file:"Моисей.jpg",answers:["моисей","моше"],explain:"Моисей вывел израильтян из Египта и получил Десять заповедей."},
+ {file:"Ной.jpg",answers:["ной","ноя"],explain:"Ной построил ковчег и пережил потоп вместе со своей семьёй."},
+ {file:"Раав.jpg",answers:["раав","раавь"],explain:"Раав проявила веру и помогла израильским разведчикам."},
+ {file:"Самсон.jpg",answers:["самсон"],explain:"Самсон был судьёй Израиля и получил от Бога необыкновенную силу."}
 ];
 const wrongPhrases = ["Попробуй ещё раз","Подумай ещё немного"];
 const rightPhrases = ["Молодец","Ты хорошо знаешь Библию","Так держать","Ты настоящий исследователь"];
 let peopleIndex = 0, wrongIndex = 0, rightIndex = 0, peopleSolved = false;
-function startPeopleCards(){peopleIndex=0;wrongIndex=0;rightIndex=0;renderPeopleCard();}
+function startPeopleCards(){peopleIndex=0;wrongIndex=0;rightIndex=0;$("answerForm").style.display="flex";renderPeopleCard();}
 function renderPeopleCard(){
  const card=peopleCards[peopleIndex]; if(!card)return;
  $("cardProgress").textContent="Карточка "+(peopleIndex+1)+" из "+peopleCards.length;
- $("questionHeading").textContent="Узнай библейского персонажа";
- $("clueGallery").innerHTML=card.clues.map(([pic,caption])=>'<div class="picture-clue"><span>'+pic+'</span><small>'+caption+'</small></div>').join("");
+ $("questionHeading").textContent="Кто это?";
+ const imageUrl="https://raw.githubusercontent.com/Vovi44474/po-stranitsam-biblii/main/assets/"+encodeURIComponent(card.file);
+ $("clueGallery").innerHTML='<img class="person-portrait" src="'+imageUrl+'" alt="Иллюстрация библейского персонажа" draggable="false">';
+ $("answerForm").style.display="flex";
  $("answerInput").value=""; $("answerInput").disabled=false;
  $("answerFeedback").textContent=""; $("answerFeedback").className="answer-feedback";
  $("nextCard").hidden=true; peopleSolved=false;
@@ -446,7 +465,7 @@ bind("nextCard",()=>{
 function openTopic(topic){
   activeArea = topic;
   $("areaTitle").textContent = "✨ " + topic;
-  $("areaText").textContent = "Скоро здесь появятся тематические библейские загадки. Приготовься к путешествию!";
+  $("areaText").textContent = topic === "Люди" ? "Разгадай карточки с изображениями библейских персонажей. Введи имя и проверь свои знания!" : "Скоро здесь появятся тематические библейские загадки. Приготовься к путешествию!";
   $("areaModal").classList.add("show");
 }
 bind("topicPeople", () => openTopic("Люди"));
