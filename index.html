@@ -409,7 +409,7 @@ const peopleCards = [
  {file:"Авраам.png",answers:["авраам","абраам"],explain:"Авраам проявил веру и стал прародителем народа Израиль."},
  {file:"Давид.jpg",answers:["давид"],explain:"Давид победил Голиафа и позже стал царём Израиля."},
  {file:"Даниил.jpg",answers:["даниил","даниэл"],explain:"Даниил сохранил верность Богу, даже оказавшись во львином рву."},
- {file:"Енох.png",answers:["еноx","енох"],explain:"Енох ходил с истинным Богом и радовал его."},
+ {file:"Енох.png",answers:["енох"],explain:"Енох ходил с истинным Богом и радовал его."},
  {file:"Иисус.jpg",answers:["иисус","иисус христос","христос"],explain:"Иисус — Сын Бога, который учил людей о Царстве Бога."},
  {file:"Илья.png",answers:["илия","илья","пророк илия"],explain:"Пророк Илия смело защищал поклонение истинному Богу."},
  {file:"Иоанн Креститель.jpg",answers:["иоанн креститель","иоанн"],explain:"Иоанн Креститель подготовил людей к приходу Иисуса."},
@@ -453,7 +453,6 @@ function checkPeopleAnswer(event){
   wrongIndex++; $("answerInput").focus();
  }
 }
-bind("answerForm",()=>{}); 
 const answerForm=$("answerForm"); if(answerForm)answerForm.addEventListener("submit",checkPeopleAnswer);
 bind("nextCard",()=>{
  if(!peopleSolved)return;
