@@ -279,6 +279,30 @@ body{overflow:hidden}button{font:inherit;cursor:pointer}
 .person-portrait{display:block;width:100%;height:100%;max-height:48vh;min-height:230px;object-fit:contain;object-position:center;border:5px solid #e3ae48;border-radius:20px;background:linear-gradient(145deg,#e8f6ff,#a8d2e8 58%,#6fa9ce);box-shadow:0 7px 0 #986022,inset 0 0 0 3px #fff9}
 @media(max-width:620px){.clue-gallery{flex:0 1 auto;min-height:0;margin:3px 0 10px!important}.person-portrait{height:38vh;min-height:190px;max-height:38vh;border-width:4px;border-radius:15px}}
 
+
+/* Новый экран раздела «Люди»: фон и игровые элементы расположены отдельными слоями */
+#cards{padding:0!important;overflow:hidden!important;background:#164b70!important;display:none!important;align-items:center!important;justify-content:center!important}
+#cards.active{display:flex!important}
+.people-stage{position:relative;width:min(100vw,177.68vh);aspect-ratio:1672/941;max-height:100svh;overflow:hidden;flex:none;background:#164b70}
+.people-background{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;display:block;pointer-events:none;user-select:none}
+.people-portrait{position:absolute;z-index:4;display:block;left:28.3%;top:28.3%;width:43.3%;height:38.6%;max-height:none;min-height:0;object-fit:contain;object-position:center;border:0;border-radius:0;background:transparent;box-shadow:none}
+.people-back{position:absolute;z-index:12;left:2%;top:18%;padding:7px 12px;border:2px solid #ffdc72;border-radius:14px;background:linear-gradient(180deg,#55b9ff,#1452bd);box-shadow:0 4px 0 #63330f,inset 0 2px 4px #ffffff88;color:#fff;font-size:clamp(12px,1vw,17px);font-weight:900;cursor:pointer}
+.people-progress{position:absolute;z-index:5;left:28.6%;top:23.8%;min-width:15%;padding:5px 10px;text-align:center;border:2px solid #ffdf82;border-radius:12px;background:linear-gradient(#9b5a26,#60300f);box-shadow:0 3px 0 #63330f;color:#fff4d5;font-weight:900;font-size:clamp(11px,.9vw,15px);text-shadow:0 1px 2px #2c1508}
+.people-answer-form{position:absolute;z-index:7;left:17.5%;top:82.5%;width:48.7%;height:10.8%;margin:0;padding:0;display:flex;align-items:center;background:transparent}
+.people-answer-form input{width:100%;height:100%;min-width:0;padding:0 8% 0 12%;border:0;outline:0;box-shadow:none;border-radius:0;background:transparent;color:#563719;font:700 clamp(17px,1.7vw,29px) Georgia,"Times New Roman",serif}
+.people-answer-form input::placeholder{color:transparent;opacity:0}
+.people-answer-form input:focus{border:0;outline:0;box-shadow:none}
+.people-answer-submit{position:absolute;left:100.8%;top:0;width:35.4%;height:100%;padding:0;border:0;border-radius:26px;background:transparent;box-shadow:none;color:transparent;cursor:pointer}
+.people-answer-submit:focus-visible{outline:4px solid #fff;outline-offset:-6px}
+.people-feedback{position:absolute;z-index:8;left:20%;top:74.2%;width:58%;height:7%;display:flex;align-items:center;justify-content:center;padding:4px 12px;text-align:center;font-size:clamp(13px,1.15vw,19px);font-weight:1000;line-height:1.15;color:#155b2e;text-shadow:0 1px 0 #fff;pointer-events:none;overflow:hidden}
+.people-feedback.wrong{color:#a13d20}
+.people-next{position:absolute;z-index:10;left:66.3%;top:82.5%;width:17%;height:10.8%;padding:4px 9px;border:3px solid #ffdf72;border-radius:28px;background:linear-gradient(180deg,#63df34,#13a915 75%,#07800b);box-shadow:0 4px 0 #61320f,inset 0 2px 5px #ffffff99;color:#fff;font-size:clamp(12px,1vw,18px);font-weight:1000;text-shadow:0 2px 2px #23651a;cursor:pointer}
+.people-next[hidden]{display:none!important}
+.people-answer-form.answered{visibility:hidden;pointer-events:none}
+.sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+@media(max-aspect-ratio:1/1){.people-stage{width:100vw;max-height:56.3vw}}
+@media(max-width:620px){.people-back{top:18%;left:1.4%;padding:5px 8px;font-size:11px}.people-progress{font-size:10px;padding:3px 6px}.people-feedback{font-size:12px}}
+
 </style></head><body>
 <div id="app">
 <section id="home" class="scene active">
@@ -303,21 +327,19 @@ body{overflow:hidden}button{font:inherit;cursor:pointer}
   <button class="map-hit map-hit-back" id="backBtn" aria-label="Вернуться в меню"></button>
  </div>
 </section>
-<section id="cards" class="scene">
- <div class="people-game">
-  <header class="game-top"><button class="wood" id="cardsBack">← Карта</button><div class="game-title">Люди Библии</div><div class="card-progress" id="cardProgress">Карточка 1 из 3</div></header>
-  <main class="question-card" id="questionCard">
-   <div class="question-kicker">КТО ЭТО?</div><h2 id="questionHeading">Узнай библейского персонажа</h2>
-   <p class="question-instruction">Внимательно рассмотри иллюстрацию и напиши имя библейского персонажа.</p>
-   <div class="clue-gallery" id="clueGallery">
-    <div class="picture-clue"><span>🛶</span><small>Большой ковчег</small></div>
-    <div class="picture-clue"><span>🕊️</span><small>Голубь с веточкой</small></div>
-    <div class="picture-clue"><span>🌈</span><small>Радуга после потопа</small></div>
-   </div>
-   <form class="answer-form" id="answerForm" autocomplete="off"><label for="answerInput">Твой ответ:</label><div class="answer-line"><input id="answerInput" type="text" placeholder="Напиши имя..." spellcheck="false" autocomplete="off"><button class="answer-submit" type="submit">Ответить</button></div></form>
-   <div class="answer-feedback" id="answerFeedback" role="status" aria-live="polite"></div>
-   <button class="next-card" id="nextCard" hidden>Следующая карточка →</button>
-  </main>
+<section id="cards" class="scene people-scene">
+ <div class="people-stage">
+  <img class="people-background" id="peopleBackground" alt="Библейская деревня — раздел Люди">
+  <button class="people-back" id="cardsBack" type="button" aria-label="Вернуться к карте">← Карта</button>
+  <div class="people-progress" id="cardProgress">Карточка 1 из 14</div>
+  <img class="people-portrait" id="personPortrait" alt="Карточка библейского персонажа" draggable="false">
+  <div class="answer-feedback people-feedback" id="answerFeedback" role="status" aria-live="polite"></div>
+  <form class="people-answer-form" id="answerForm" autocomplete="off">
+   <label class="sr-only" for="answerInput">Имя библейского персонажа</label>
+   <input id="answerInput" type="text" placeholder="Введите ответ..." spellcheck="false" autocomplete="off">
+   <button class="people-answer-submit" type="submit" aria-label="Ответить"><span class="sr-only">Ответить</span></button>
+  </form>
+  <button class="people-next" id="nextCard" hidden>Следующая карточка →</button>
  </div>
 </section>
 <div class="modalbg" id="settingsModal"><div class="modal"><h2>⚙ Настройки</h2><p>Настрой игру так, как тебе удобно.</p><div class="setting-row"><span>Фоновая мелодия</span><button class="toggle" id="modalMusic">Выкл.</button></div><div class="setting-row volume-setting"><label for="musicVolume">Громкость музыки</label><span class="volume-value" id="musicVolumeValue">70%</span><input id="musicVolume" type="range" min="0" max="100" step="1" value="70" aria-label="Громкость музыки"></div><div class="setting-row"><span>Звуковые эффекты</span><button class="toggle" id="effectsToggle">Вкл.</button></div><button class="wood" id="closeSettings">Готово</button></div></div>
@@ -346,6 +368,27 @@ function toast(message){
   window.clearTimeout(toast.timer);
   toast.timer = window.setTimeout(() => { el.style.display = "none"; }, 2600);
 }
+function loadPeopleBackground(){
+ const image=$("peopleBackground");
+ if(!image)return;
+ const root="https://raw.githubusercontent.com/Vovi44474/po-stranitsam-biblii/preview/character-animation/assets/";
+ const files=["people-bg-hires-0.txt","people-bg-hires-1.txt","people-bg-hires-2.txt","people-bg-hires-3-correct.txt","people-bg-hires-4-correct.txt"];
+ Promise.all(files.map(file=>fetch(root+file+"?v=20261217").then(response=>{
+  if(!response.ok)throw new Error("Не удалось загрузить файл фона: "+file);
+  return response.text();
+ }))).then(parts=>{
+  const binary=atob(parts.join("").replace(/\\s/g,""));
+  const bytes=new Uint8Array(binary.length);
+  for(let i=0;i<binary.length;i++)bytes[i]=binary.charCodeAt(i);
+  const url=URL.createObjectURL(new Blob([bytes],{type:"image/webp"}));
+  image.src=url;
+ }).catch(error=>{
+  console.error("People background:",error);
+  image.style.display="none";
+  $("cards").style.background="linear-gradient(140deg,#8bd3e8,#f4d58c 55%,#78b66b)";
+ });
+}
+
 function setVolumeForScene(id){
   currentScene = id;
   if(player) player.volume = Math.max(0, Math.min(1, musicVolume * (id === "cards" ? 0.5 : 1)));
@@ -428,12 +471,14 @@ function startPeopleCards(){peopleIndex=0;wrongIndex=0;rightIndex=0;$("answerFor
 function renderPeopleCard(){
  const card=peopleCards[peopleIndex]; if(!card)return;
  $("cardProgress").textContent="Карточка "+(peopleIndex+1)+" из "+peopleCards.length;
- $("questionHeading").textContent="Кто это?";
- const imageUrl="https://raw.githubusercontent.com/Vovi44474/po-stranitsam-biblii/main/assets/"+encodeURIComponent(card.file);
- $("clueGallery").innerHTML='<img class="person-portrait" src="'+imageUrl+'" alt="Иллюстрация библейского персонажа" draggable="false">';
+ const imageUrl="https://raw.githubusercontent.com/Vovi44474/po-stranitsam-biblii/main/assets/"+encodeURIComponent(card.file)+"?v=20261217";
+ $("personPortrait").src=imageUrl;
+ $("personPortrait").alt="Карточка "+(peopleIndex+1)+": библейский персонаж";
+ $("personPortrait").style.display="block";
  $("answerForm").style.display="flex";
+ $("answerForm").classList.remove("answered");
  $("answerInput").value=""; $("answerInput").disabled=false;
- $("answerFeedback").textContent=""; $("answerFeedback").className="answer-feedback";
+ $("answerFeedback").textContent=""; $("answerFeedback").className="answer-feedback people-feedback";
  $("nextCard").hidden=true; peopleSolved=false;
  $("answerInput").focus({preventScroll:true});
 }
@@ -443,12 +488,13 @@ function checkPeopleAnswer(event){
  const card=peopleCards[peopleIndex];
  if(card.answers.some(answer=>answer.replace(/ё/g,"е")===value)){
   peopleSolved=true; $("answerInput").disabled=true;
-  $("answerFeedback").className="answer-feedback";
+  $("answerForm").classList.add("answered");
+  $("answerFeedback").className="answer-feedback people-feedback";
   $("answerFeedback").textContent=rightPhrases[rightIndex%rightPhrases.length]+"! "+card.explain;
   rightIndex++; $("nextCard").hidden=false;
   $("nextCard").textContent=peopleIndex===peopleCards.length-1?"Завершить раздел ✓":"Следующая карточка →";
  }else{
-  $("answerFeedback").className="answer-feedback wrong";
+  $("answerFeedback").className="answer-feedback people-feedback wrong";
   $("answerFeedback").textContent=wrongPhrases[wrongIndex%wrongPhrases.length];
   wrongIndex++; $("answerInput").focus();
  }
@@ -457,7 +503,7 @@ const answerForm=$("answerForm"); if(answerForm)answerForm.addEventListener("sub
 bind("nextCard",()=>{
  if(!peopleSolved)return;
  if(peopleIndex<peopleCards.length-1){peopleIndex++;renderPeopleCard();}
- else{$("questionHeading").textContent="Ты прошёл первые карточки!";$("clueGallery").innerHTML='<div class="picture-clue"><span>⭐</span><small>Отличная работа!</small></div>'; $("answerForm").style.display="none"; $("answerFeedback").textContent="Ты открыл первые загадки раздела «Люди»."; $("nextCard").hidden=true; $("cardProgress").textContent="Раздел пройден";}
+ else{$("personPortrait").style.display="none";$("answerForm").style.display="none";$("answerFeedback").textContent="Отлично! Ты разгадал все "+peopleCards.length+" карточек раздела «Люди»."; $("nextCard").hidden=true; $("cardProgress").textContent="Раздел пройден";}
 });
 
 // Прямые обработчики на каждой теме — не зависят от всплытия событий.
@@ -482,6 +528,7 @@ if(slider) slider.addEventListener("input", () => {
 if(player) player.addEventListener("ended", () => { if(musicOn) playNextTrack(); });
 const settings = $("settingsModal");
 if(settings) settings.addEventListener("click", event => { if(event.target === settings) settings.classList.remove("show"); });
+loadPeopleBackground();
 updateVolumeControl();
 setVolumeForScene("home");
 updateMusicButtons();
