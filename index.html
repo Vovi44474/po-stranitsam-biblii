@@ -285,8 +285,8 @@ body{overflow:hidden}button{font:inherit;cursor:pointer}
 #cards.active{display:flex!important}
 .people-stage{position:relative;width:min(100vw,177.68vh);aspect-ratio:1672/941;max-height:100svh;overflow:hidden;flex:none;background:#164b70}
 .people-background{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;display:block;pointer-events:none;user-select:none}
-.people-sign-title{position:absolute;z-index:5;left:13.4%;top:4.8%;width:15.5%;height:6.8%;display:flex;align-items:center;justify-content:center;color:#60320f;font-family:Georgia,"Times New Roman",serif;font-size:clamp(18px,2.15vw,38px);font-weight:1000;line-height:1;text-shadow:0 1px 0 #ffe1a4,0 2px 2px #8a4b1e55;pointer-events:none}
-.people-sign-question{position:absolute;z-index:5;left:70.6%;top:3.8%;width:23.8%;height:9.4%;display:flex;align-items:center;justify-content:center;text-align:center;color:#60320f;font-family:Georgia,"Times New Roman",serif;font-size:clamp(15px,1.5vw,26px);font-weight:1000;line-height:1.12;text-shadow:0 1px 0 #fff0ce;pointer-events:none}
+.people-sign-title{position:absolute;z-index:5;left:13.4%;top:4.8%;width:15.5%;height:6.8%;display:flex;align-items:center;justify-content:center;color:#60320f;font-family:"Palatino Linotype","Book Antiqua",Georgia,serif;font-size:clamp(18px,2.15vw,38px);font-weight:900;letter-spacing:.025em;-webkit-text-stroke:.35px #845022;line-height:1;text-shadow:0 1px 0 #ffe8ba,0 2px 2px #75401866;pointer-events:none}
+.people-sign-question{position:absolute;z-index:5;left:70.6%;top:3.8%;width:23.8%;height:9.4%;display:flex;align-items:center;justify-content:center;text-align:center;color:#60320f;font-family:"Palatino Linotype","Book Antiqua",Georgia,serif;font-size:clamp(15px,1.5vw,26px);font-weight:900;letter-spacing:.012em;-webkit-text-stroke:.25px #845022;line-height:1.12;text-shadow:0 1px 0 #fff0ce,0 1px 2px #75401855;pointer-events:none}
 .people-portrait{position:absolute;z-index:4;display:block;left:28.35%;top:30.39%;width:41.87%;height:37.19%;max-height:none;min-height:0;object-fit:contain;object-position:center;border:0;border-radius:0;background:transparent;box-shadow:none}
 .people-back{position:absolute;z-index:12;left:1.5%;top:18%;padding:7px 12px;border:2px solid #ffdc72;border-radius:14px;background:linear-gradient(180deg,#55b9ff,#1452bd);box-shadow:0 4px 0 #63330f,inset 0 2px 4px #ffffff88;color:#fff;font-size:clamp(12px,1vw,17px);font-weight:900;cursor:pointer}
 .people-progress{position:absolute;z-index:5;left:42%;top:21.4%;width:16%;padding:5px 10px;text-align:center;border:2px solid #ffdf82;border-radius:12px;background:linear-gradient(#9b5a26,#60300f);box-shadow:0 3px 0 #63330f;color:#fff4d5;font-weight:900;font-size:clamp(11px,.9vw,15px);text-shadow:0 1px 2px #2c1508}
@@ -375,7 +375,7 @@ function toast(message){
 function loadPeopleBackground(){
  const image=$("peopleBackground");
  if(!image)return;
- image.src="https://raw.githubusercontent.com/Vovi44474/po-stranitsam-biblii/3d220403bd23ab724fc754f57707f5780187d054/assets/people-background-wide.webp?v=3d220403";
+ image.src="https://raw.githubusercontent.com/Vovi44474/po-stranitsam-biblii/1849a3338f5c8717e8229dc1b1a37677fc8af4da/assets/people-background-clean.webp?v=20261217-clean";
  image.addEventListener("error",()=>{
   image.style.display="none";
   $("cards").style.background="linear-gradient(140deg,#8bd3e8,#f4d58c 55%,#78b66b)";
