@@ -371,22 +371,12 @@ function toast(message){
 function loadPeopleBackground(){
  const image=$("peopleBackground");
  if(!image)return;
- const root="https://raw.githubusercontent.com/Vovi44474/po-stranitsam-biblii/preview/character-animation/assets/";
- const files=["people-bg-hires-0.txt","people-bg-hires-1.txt","people-bg-hires-2.txt","people-bg-hires-3-correct.txt","people-bg-hires-4-correct.txt"];
- Promise.all(files.map(file=>fetch(root+file+"?v=20261217").then(response=>{
-  if(!response.ok)throw new Error("Не удалось загрузить файл фона: "+file);
-  return response.text();
- }))).then(parts=>{
-  const binary=atob(parts.join("").replace(/\s/g,""));
-  const bytes=new Uint8Array(binary.length);
-  for(let i=0;i<binary.length;i++)bytes[i]=binary.charCodeAt(i);
-  const url=URL.createObjectURL(new Blob([bytes],{type:"image/webp"}));
-  image.src=url;
- }).catch(error=>{
-  console.error("People background:",error);
+ image.src="https://raw.githubusercontent.com/Vovi44474/po-stranitsam-biblii/preview/character-animation/assets/people-section-background.webp?v=20261217";
+ image.addEventListener("error",()=>{
   image.style.display="none";
   $("cards").style.background="linear-gradient(140deg,#8bd3e8,#f4d58c 55%,#78b66b)";
- });
+  toast("Не удалось загрузить фон раздела «Люди». Обнови страницу чуть позже.");
+ },{once:true});
 }
 
 function setVolumeForScene(id){
