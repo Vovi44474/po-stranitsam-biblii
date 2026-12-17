@@ -377,7 +377,7 @@ function loadPeopleBackground(){
   if(!response.ok)throw new Error("Не удалось загрузить файл фона: "+file);
   return response.text();
  }))).then(parts=>{
-  const binary=atob(parts.join("").replace(/\\s/g,""));
+  const binary=atob(parts.join("").replace(/\s/g,""));
   const bytes=new Uint8Array(binary.length);
   for(let i=0;i<binary.length;i++)bytes[i]=binary.charCodeAt(i);
   const url=URL.createObjectURL(new Blob([bytes],{type:"image/webp"}));
