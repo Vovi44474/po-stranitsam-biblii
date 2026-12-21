@@ -336,6 +336,23 @@ body{overflow:hidden}button{font:inherit;cursor:pointer}
 .people-feedback{z-index:8!important}
 .people-next{z-index:9!important}
 
+
+/* Solid inner-frame cover: fully hides the sample picture printed in the background. */
+.people-inner-cleanup{
+ position:absolute!important;
+ z-index:3!important;
+ pointer-events:none!important;
+ left:27.35%!important;
+ top:27.65%!important;
+ width:45.15%!important;
+ height:44.65%!important;
+ border-radius:2.2%!important;
+ background:
+  radial-gradient(ellipse at 50% 12%,rgba(255,255,255,.30),transparent 42%),
+  linear-gradient(180deg,#83c9f3 0%,#a6d9f3 54%,#d7eaf0 100%)!important;
+}
+.people-portrait{z-index:4!important}
+
 /* Exact source dimensions and explicit stacking for the artwork and live controls. */
 .people-stage{
  width:min(100vw,177.68vh)!important;
@@ -389,6 +406,7 @@ body{overflow:hidden}button{font:inherit;cursor:pointer}
 <section id="cards" class="scene people-scene">
  <div class="people-stage">
   <img class="people-background" id="peopleBackground" alt="Библейская деревня — раздел Люди">
+  <div class="people-inner-cleanup" aria-hidden="true"></div>
   <div class="people-sign-title">Люди</div>
   <div class="people-sign-question">Кто этот человек<br>из Библии?</div>
   <button class="people-back" id="cardsBack" type="button" aria-label="Вернуться к карте">← Карта</button>
