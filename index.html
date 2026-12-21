@@ -307,86 +307,7 @@ body{overflow:hidden}button{font:inherit;cursor:pointer}
 @media(max-width:620px){.people-back{top:18%;left:1.4%;padding:5px 8px;font-size:11px}.people-progress{font-size:10px;padding:3px 6px}.people-feedback{font-size:12px}.people-sign-title{font-size:clamp(15px,3vw,22px)}.people-sign-question{font-size:clamp(12px,2.5vw,17px)}.people-answer-form{border-width:3px}.people-answer-submit{border-width:2px}}
 
 
-/* Remove the illustration's baked-in sample picture and mock answer controls.
-   The real portrait and form remain interactive above these clean cover layers. */
-.people-stage::before{
- content:"";
- position:absolute;z-index:3;pointer-events:none;
- left:27.75%;top:27.85%;width:44.8%;height:44.2%;
- border-radius:2.5%;
- background:
-  radial-gradient(ellipse at 50% 30%,rgba(255,255,225,.72) 0%,rgba(255,255,255,.18) 28%,transparent 53%),
-  linear-gradient(180deg,#80c9f4 0%,#9bd8f6 48%,#d2eaf5 100%);
-}
-.people-stage::after{
- content:"";
- position:absolute;z-index:6;pointer-events:none;
- left:16.5%;top:81.4%;width:69.5%;height:15.2%;
- border-radius:22px;
- background-color:#c9a56d;
- background-image:
-  radial-gradient(ellipse at 12% 25%,rgba(255,239,196,.65) 0 7%,transparent 20%),
-  radial-gradient(ellipse at 78% 72%,rgba(128,91,47,.18) 0 8%,transparent 22%),
-  repeating-linear-gradient(3deg,transparent 0 17px,rgba(132,94,52,.12) 18px 20px,transparent 21px 35px),
-  linear-gradient(180deg,#d9bd8b 0%,#c9a36b 55%,#b88d55 100%);
- box-shadow:inset 0 2px 7px rgba(255,245,210,.35);
-}
-.people-portrait{z-index:21!important}
-.people-answer-form{z-index:22!important}
-.people-feedback{z-index:8!important}
-.people-next{z-index:9!important}
-
-
-/* Solid inner-frame cover: fully hides the sample picture printed in the background. */
-/* Keep the cleanup strictly inside the gold frame's inner opening. */
-.people-stage::before{display:none!important;content:none!important}
-.people-inner-cleanup{
- display:block!important;
- position:absolute!important;
- z-index:20!important;
- pointer-events:none!important;
- left:27.5%!important;
- top:27.8%!important;
- width:43.8%!important;
- height:44.3%!important;
- border-radius:4%!important;
- background:
-  radial-gradient(ellipse at 50% 12%,rgba(255,255,255,.16) 0%,transparent 48%),
-  linear-gradient(180deg,#75c3ef 0%,#8bcdf0 52%,#a9d8f1 100%)!important;
-}
-.people-portrait{z-index:21!important}
-
-
-/* Replace the original wavy frame baked into the background with a straight card frame. */
-.people-inner-cleanup{display:none!important}
-.people-frame-erasure{
- display:block!important;position:absolute!important;z-index:19!important;
- pointer-events:none!important;box-sizing:border-box!important;
- left:23.2%!important;top:22.8%!important;width:53.4%!important;height:55.5%!important;
- background:
-  radial-gradient(ellipse at 50% 20%,rgba(255,255,255,.28),transparent 52%),
-  linear-gradient(180deg,#7cc5f1 0%,#8bcdf0 45%,#acd9f1 100%)!important;
-}
-.people-card-frame{
- display:block!important;position:absolute!important;z-index:20!important;
- pointer-events:none!important;box-sizing:border-box!important;
- left:26.8%!important;top:26.9%!important;width:46.2%!important;height:47.2%!important;
- border:clamp(6px,.78vw,13px) solid #e7ad35!important;
- border-radius:0!important;
- background:linear-gradient(180deg,#83c9f3 0%,#9bd5f3 55%,#b5def1 100%)!important;
- box-shadow:
-  inset 0 0 0 2px #fff0a8,
-  inset 0 0 0 5px #bd771e,
-  0 3px 8px rgba(80,43,9,.35)!important;
-}
-.people-portrait{
- z-index:21!important;
- left:27.75%!important;top:27.85%!important;
- width:44.3%!important;height:45.1%!important;
- object-fit:contain!important;object-position:center!important;
-}
-
-/* Exact source dimensions and explicit stacking for the artwork and live controls. */
+/* People screen: subtle sky blend, clean straight-corner golden frame, real card above it. */
 .people-stage{
  width:min(100vw,177.68vh)!important;
  aspect-ratio:1672/941!important;
@@ -394,23 +315,47 @@ body{overflow:hidden}button{font:inherit;cursor:pointer}
  isolation:isolate!important;
 }
 .people-background{
- position:absolute!important;inset:0!important;
- z-index:0!important;
- width:100%!important;height:100%!important;
- object-fit:fill!important;image-rendering:auto!important;
+ position:absolute!important;inset:0!important;z-index:0!important;
+ width:100%!important;height:100%!important;object-fit:fill!important;
+ image-rendering:auto!important;
 }
-.people-stage::before{z-index:2!important}
-.people-portrait{z-index:21!important}
-.people-stage::after{z-index:6!important}
-.people-answer-form{z-index:7!important}
-.people-feedback{z-index:8!important}
-.people-next{z-index:9!important}
-.people-sign-title,.people-sign-question{display:none!important}
-.people-progress{display:none!important}
+/* Cover only the old wavy frame area; soft sky tones blend into the existing scene. */
+.people-frame-erasure{
+ display:block!important;position:absolute!important;z-index:18!important;
+ pointer-events:none!important;box-sizing:border-box!important;
+ left:23.5%!important;top:23.2%!important;width:52.8%!important;height:54.8%!important;
+ background:
+  radial-gradient(ellipse at 50% 12%,rgba(255,255,255,.30) 0%,rgba(255,255,255,.12) 48%,transparent 78%),
+  linear-gradient(180deg,#7fc7f1 0%,#8dcef1 45%,#acd9f1 100%)!important;
+}
+/* A refined frame with straight corners and restrained gold detailing. */
+.people-card-frame{
+ display:block!important;position:absolute!important;z-index:20!important;
+ pointer-events:none!important;box-sizing:border-box!important;
+ left:26.8%!important;top:26.9%!important;width:46.2%!important;height:47.2%!important;
+ border:clamp(5px,.55vw,9px) solid #d99a2e!important;
+ border-radius:3px!important;
+ background:linear-gradient(180deg,#83c9f3 0%,#9bd5f3 55%,#b5def1 100%)!important;
+ box-shadow:
+  inset 0 0 0 1px #fff0b0,
+  inset 0 0 0 3px #b97820,
+  0 2px 5px rgba(80,43,9,.24)!important;
+}
+.people-inner-cleanup{display:none!important}
+.people-stage::before{display:none!important;content:none!important}
 .people-portrait{
+ position:absolute!important;z-index:21!important;
  left:27.45%!important;top:27.75%!important;width:44%!important;height:44.4%!important;
  object-fit:contain!important;object-position:center!important;
 }
+.people-stage::after{
+ z-index:6!important;
+}
+.people-answer-form{z-index:22!important}
+.people-feedback{z-index:23!important}
+.people-next{z-index:24!important}
+.people-sign-title,.people-sign-question{display:none!important}
+.people-progress{display:none!important}
 
 </style></head><body>
 <div id="app">
