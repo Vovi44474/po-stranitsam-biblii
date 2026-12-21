@@ -336,16 +336,25 @@ body{overflow:hidden}button{font:inherit;cursor:pointer}
 .people-feedback{z-index:8!important}
 .people-next{z-index:9!important}
 
-/* Exact dimensions of the selected PNG; show its printed lettering without HTML font overlays. */
+/* Exact source dimensions and explicit stacking for the artwork and live controls. */
 .people-stage{
- width:min(100vw,174.28vh)!important;
- aspect-ratio:1640/941!important;
+ width:min(100vw,177.68vh)!important;
+ aspect-ratio:1672/941!important;
  max-height:100svh!important;
+ isolation:isolate!important;
 }
 .people-background{
+ position:absolute!important;inset:0!important;
+ z-index:0!important;
  width:100%!important;height:100%!important;
  object-fit:fill!important;image-rendering:auto!important;
 }
+.people-stage::before{z-index:2!important}
+.people-portrait{z-index:4!important}
+.people-stage::after{z-index:6!important}
+.people-answer-form{z-index:7!important}
+.people-feedback{z-index:8!important}
+.people-next{z-index:9!important}
 .people-sign-title,.people-sign-question{display:none!important}
 .people-progress{display:none!important}
 .people-portrait{
