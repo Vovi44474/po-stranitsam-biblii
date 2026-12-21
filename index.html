@@ -305,6 +305,16 @@ body{overflow:hidden}button{font:inherit;cursor:pointer}
 .sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 @media(max-aspect-ratio:1/1){.people-stage{width:100vw;max-height:56.3vw}}
 @media(max-width:620px){.people-back{top:18%;left:1.4%;padding:5px 8px;font-size:11px}.people-progress{font-size:10px;padding:3px 6px}.people-feedback{font-size:12px}.people-sign-title{font-size:clamp(15px,3vw,22px)}.people-sign-question{font-size:clamp(12px,2.5vw,17px)}.people-answer-form{border-width:3px}.people-answer-submit{border-width:2px}}
+
+/* Selected full-screen artwork: keep its printed title and question; interactive layers sit above it. */
+.people-stage{aspect-ratio:1640/929}
+.people-sign-title,.people-sign-question{display:none!important}
+.people-progress{display:none!important}
+.people-portrait{
+ left:27.45%!important;top:27.75%!important;width:44%!important;height:44.4%!important;
+ object-fit:contain!important;object-position:center!important;
+}
+
 </style></head><body>
 <div id="app">
 <section id="home" class="scene active">
@@ -375,7 +385,7 @@ function toast(message){
 function loadPeopleBackground(){
  const image=$("peopleBackground");
  if(!image)return;
- image.src="https://raw.githubusercontent.com/Vovi44474/po-stranitsam-biblii/preview/character-animation/assets/people-background-clean.webp?v=20261219-hq";
+ image.src="https://raw.githubusercontent.com/Vovi44474/po-stranitsam-biblii/preview/character-animation/assets/people-screen.png?v=20261221";
  image.addEventListener("error",()=>{
   image.style.display="none";
   $("cards").style.background="linear-gradient(140deg,#8bd3e8,#f4d58c 55%,#78b66b)";
