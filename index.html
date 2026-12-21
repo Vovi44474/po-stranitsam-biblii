@@ -306,8 +306,16 @@ body{overflow:hidden}button{font:inherit;cursor:pointer}
 @media(max-aspect-ratio:1/1){.people-stage{width:100vw;max-height:56.3vw}}
 @media(max-width:620px){.people-back{top:18%;left:1.4%;padding:5px 8px;font-size:11px}.people-progress{font-size:10px;padding:3px 6px}.people-feedback{font-size:12px}.people-sign-title{font-size:clamp(15px,3vw,22px)}.people-sign-question{font-size:clamp(12px,2.5vw,17px)}.people-answer-form{border-width:3px}.people-answer-submit{border-width:2px}}
 
-/* Selected full-screen artwork: keep its printed title and question; interactive layers sit above it. */
-.people-stage{aspect-ratio:1640/929}
+/* Exact dimensions of the selected PNG; show its printed lettering without HTML font overlays. */
+.people-stage{
+ width:min(100vw,174.28vh)!important;
+ aspect-ratio:1640/941!important;
+ max-height:100svh!important;
+}
+.people-background{
+ width:100%!important;height:100%!important;
+ object-fit:fill!important;image-rendering:auto!important;
+}
 .people-sign-title,.people-sign-question{display:none!important}
 .people-progress{display:none!important}
 .people-portrait{
@@ -385,7 +393,7 @@ function toast(message){
 function loadPeopleBackground(){
  const image=$("peopleBackground");
  if(!image)return;
- image.src="https://raw.githubusercontent.com/Vovi44474/po-stranitsam-biblii/preview/character-animation/assets/people-screen.png?v=20261221";
+ image.src="https://raw.githubusercontent.com/Vovi44474/po-stranitsam-biblii/f6f82712494fe04a12e751c4d6098f0ee6797d4a/assets/people-screen.png";
  image.addEventListener("error",()=>{
   image.style.display="none";
   $("cards").style.background="linear-gradient(140deg,#8bd3e8,#f4d58c 55%,#78b66b)";
