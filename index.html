@@ -461,7 +461,28 @@ const peopleCards = [
 const wrongPhrases = ["Попробуй ещё раз","Подумай ещё немного"];
 const rightPhrases = ["Молодец","Ты хорошо знаешь Библию","Так держать","Ты настоящий исследователь"];
 let peopleIndex = 0, wrongIndex = 0, rightIndex = 0, peopleSolved = false;
-function startPeopleCards(){peopleIndex=0;wrongIndex=0;rightIndex=0;$("answerForm").style.display="flex";renderPeopleCard();}
+const PEOPLE_PROGRESS_KEY = "poStranitsamBiblii.people.progress.v1";
+function getSavedPeopleIndex(){
+ try{
+  const value=Number(localStorage.getItem(PEOPLE_PROGRESS_KEY)||0);
+  return Number.isInteger(value)&&value>=0&&value<=peopleCards.length?value:0;
+ }catch(error){return 0;}
+}
+function savePeopleIndex(value){
+ try{localStorage.setItem(PEOPLE_PROGRESS_KEY,String(value));}catch(error){}
+}
+function showPeopleComplete(){
+ $("personPortrait").style.display="none";
+ $("answerForm").style.display="none";
+ $("answerFeedback").textContent="Отлично! Ты разгадал все "+peopleCards.length+" карточек раздела «Люди».";
+ $("nextCard").hidden=true;
+ $("cardProgress").textContent="Раздел пройден";
+}
+function startPeopleCards(){
+ peopleIndex=getSavedPeopleIndex();wrongIndex=0;rightIndex=0;
+ if(peopleIndex>=peopleCards.length){showPeopleComplete();return;}
+ $("answerForm").style.display="flex";renderPeopleCard();
+}
 function renderPeopleCard(){
  const card=peopleCards[peopleIndex]; if(!card)return;
  $("cardProgress").textContent="Карточка "+(peopleIndex+1)+" из "+peopleCards.length;
@@ -481,7 +502,7 @@ function checkPeopleAnswer(event){
  const value=$("answerInput").value.trim().toLocaleLowerCase("ru").replace(/ё/g,"е").replace(/[.!?,]/g,"").replace(/\s+/g," ");
  const card=peopleCards[peopleIndex];
  if(card.answers.some(answer=>answer.replace(/ё/g,"е")===value)){
-  peopleSolved=true; $("answerInput").disabled=true;
+  peopleSolved=true; savePeopleIndex(peopleIndex+1); $("answerInput").disabled=true;
   $("answerForm").classList.add("answered");
   $("answerFeedback").className="answer-feedback people-feedback";
   $("answerFeedback").textContent=rightPhrases[rightIndex%rightPhrases.length]+"! "+card.explain;
@@ -497,7 +518,7 @@ const answerForm=$("answerForm"); if(answerForm)answerForm.addEventListener("sub
 bind("nextCard",()=>{
  if(!peopleSolved)return;
  if(peopleIndex<peopleCards.length-1){peopleIndex++;renderPeopleCard();}
- else{$("personPortrait").style.display="none";$("answerForm").style.display="none";$("answerFeedback").textContent="Отлично! Ты разгадал все "+peopleCards.length+" карточек раздела «Люди»."; $("nextCard").hidden=true; $("cardProgress").textContent="Раздел пройден";}
+ else{showPeopleComplete();}
 });
 
 // Прямые обработчики на каждой теме — не зависят от всплытия событий.
