@@ -702,7 +702,7 @@ body{overflow:hidden}button{font:inherit;cursor:pointer}
   white-space:nowrap!important;
   overflow:hidden!important;
   font-family:"Palatino Linotype","Book Antiqua",Georgia,serif!important;
-  font-size:clamp(15px,1.7vw,27px)!important;
+  font-size:clamp(17px,1.9vw,29px);
   font-weight:900!important;
   letter-spacing:.015em!important;
   line-height:1!important;
@@ -717,7 +717,7 @@ body{overflow:hidden}button{font:inherit;cursor:pointer}
   text-shadow:0 2px 2px rgba(48,28,12,.82),0 0 6px rgba(255,193,140,.55)!important;
 }
 @media(max-width:620px){
-  .people-feedback{left:16.5%!important;width:48.5%!important;font-size:clamp(11px,2.7vw,17px)!important;padding:1px 3px!important}
+  .people-feedback{left:16.5%!important;width:48.5%!important;font-size:clamp(12px,2.9vw,18px);padding:1px 3px!important}
 }
 
 </style></head><body>
@@ -921,10 +921,15 @@ function renderPeopleCard(){
 
 function fitPeopleFeedback(){
  const el=$("answerFeedback"); if(!el||!el.textContent)return;
+ const range=document.createRange();
+ range.selectNodeContents(el);
  el.style.fontSize="";
- let size=27;
+ let size=Math.max(17,Math.round(parseFloat(getComputedStyle(el).fontSize)||27));
  const minSize=10;
- while(size>minSize && el.scrollWidth>el.clientWidth+1){size-=1;el.style.fontSize=size+"px";}
+ while(size>minSize && range.getBoundingClientRect().width>el.clientWidth-8){
+  size-=1;
+  el.style.fontSize=size+"px";
+ }
 }
 function checkPeopleAnswer(event){
  event.preventDefault(); if(peopleSolved)return;
