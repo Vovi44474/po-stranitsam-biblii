@@ -833,6 +833,7 @@ body{overflow:hidden}button{font:inherit;cursor:pointer}
 <div class="modalbg" id="areaModal"><div class="modal"><h2 id="areaTitle">Первая область</h2><p id="areaText">Разгадай три карточки, чтобы открыть следующую область.</p><button class="wood" id="startArea">Начать область</button> <button class="wood" id="closeArea">Позже</button></div></div>
 <div class="toast" id="toast"></div>
 <audio id="player" preload="auto"></audio>
+<audio id="peopleCorrectSound" src="assets/people-sparkle.mp3" preload="auto"></audio>
 </div>
 <script>
 (function(){
@@ -841,39 +842,14 @@ const $ = id => document.getElementById(id);
 const playlist = ["assets/melody-1.mp3","assets/melody-2.mp3","assets/melody-3.mp3","assets/melody-4.mp3","assets/melody-5.mp3"];
 let musicOn = false, effectsOn = true, unlocked = 1, activeArea = 1, order = [], trackIndex = -1, musicVolume = 0.7, currentScene = "home";
 const player = $("player");
-let peopleChimeContext = null;
+const peopleCorrectSound = $("peopleCorrectSound");
 function playPeopleCorrectChime(){
- if(!effectsOn)return;
+ if(!effectsOn||!peopleCorrectSound)return;
  try{
-  const AudioCtx=window.AudioContext||window.webkitAudioContext;
-  if(!AudioCtx)return;
-  if(!peopleChimeContext)peopleChimeContext=new AudioCtx();
-  const ctx=peopleChimeContext;
-  if(ctx.state==="suspended")ctx.resume();
-  const now=ctx.currentTime;
-  // A longer, delicate glass-like shimmer: several bright tones bloom and fade softly.
-  [659.25,987.77,1318.51,1760].forEach((frequency,index)=>{
-   const start=now+index*0.095;
-   const osc=ctx.createOscillator();
-   const gain=ctx.createGain();
-   const shimmer=ctx.createOscillator();
-   const shimmerGain=ctx.createGain();
-   osc.type="sine";
-   osc.frequency.setValueAtTime(frequency,start);
-   osc.frequency.exponentialRampToValueAtTime(frequency*1.006,start+0.22);
-   gain.gain.setValueAtTime(0.0001,start);
-   gain.gain.exponentialRampToValueAtTime(index===3?0.026:0.042,start+0.045);
-   gain.gain.exponentialRampToValueAtTime(0.0001,start+1.12);
-   shimmer.type="sine";
-   shimmer.frequency.setValueAtTime(frequency*2.01,start);
-   shimmerGain.gain.setValueAtTime(0.0001,start);
-   shimmerGain.gain.exponentialRampToValueAtTime(0.009,start+0.035);
-   shimmerGain.gain.exponentialRampToValueAtTime(0.0001,start+0.62);
-   osc.connect(gain);gain.connect(ctx.destination);
-   shimmer.connect(shimmerGain);shimmerGain.connect(ctx.destination);
-   osc.start(start);osc.stop(start+1.15);
-   shimmer.start(start);shimmer.stop(start+0.65);
-  });
+  peopleCorrectSound.pause();
+  peopleCorrectSound.currentTime=0;
+  const playback=peopleCorrectSound.play();
+  if(playback&&typeof playback.catch==="function")playback.catch(()=>{});
  }catch(error){}
 }
 function showScene(id){
@@ -976,8 +952,8 @@ const peopleCards = [
  {file:"Раав.jpg",answers:["раав","раавь"],explain:"Раав проявила веру и помогла израильским разведчикам."},
  {file:"Самсон.jpg",answers:["самсон"],explain:"Самсон был судьёй Израиля и получил от Бога необыкновенную силу."}
 ];
-const wrongPhrases = ["Попробуй ещё раз","Подумай ещё немного"];
-const rightPhrases = ["Молодец","Ты хорошо знаешь Библию","Так держать","Ты настоящий исследователь"];
+const wrongPhrases = ["Попробуй ещё раз","Подумай ещё","Будь внимателен"];
+const rightPhrases = ["Молодец","Отлично","Так держать","Ты настоящий исследователь","Ты хорошо знаешь Библию"];
 let peopleIndex = 0, wrongIndex = 0, rightIndex = 0, peopleSolved = false;
 const PEOPLE_PROGRESS_KEY = "poStranitsamBiblii.people.progress.v1";
 function getSavedPeopleIndex(){
@@ -992,7 +968,7 @@ function savePeopleIndex(value){
 function showPeopleComplete(){
  $("personPortrait").style.display="none";
  $("answerForm").style.display="none";
- $("answerFeedback").textContent="Отлично! Ты разгадал все "+peopleCards.length+" карточек раздела «Люди».";
+ $("answerFeedback").textContent="Молодец!";
  $("nextCard").hidden=true;
  $("cardProgress").textContent="Раздел пройден";
 }
@@ -1050,7 +1026,7 @@ function checkPeopleAnswer(event){
    playPeopleCorrectChime();
   $("answerForm").classList.add("answered");
   $("answerFeedback").className="answer-feedback people-feedback";
-  $("answerFeedback").textContent=rightPhrases[rightIndex%rightPhrases.length]+"! "+card.explain;
+  $("answerFeedback").textContent=rightPhrases[rightIndex%rightPhrases.length]+"!";
    requestAnimationFrame(fitPeopleFeedback);
   rightIndex++; $("nextCard").hidden=false;
   $("nextCard").textContent=peopleIndex===peopleCards.length-1?"Завершить раздел ✓":"Следующая карточка →";
