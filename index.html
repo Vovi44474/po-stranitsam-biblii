@@ -511,6 +511,60 @@ body{overflow:hidden}button{font:inherit;cursor:pointer}
  .people-back{top:23.2%!important;left:1.5%!important;padding:5px 8px!important;font-size:11px!important}
  .people-feedback{font-size:12px!important;padding:4px 8px!important;border-width:2px!important}
 }
+
+/* Feedback is text on the existing lower answer mask, not a separate plaque.
+   Place it immediately to the left of the Next Card button. */
+.people-feedback{
+ position:absolute!important;
+ z-index:26!important;
+ left:34.5%!important;
+ top:82.25%!important;
+ width:30.5%!important;
+ height:9.5%!important;
+ display:flex!important;
+ align-items:center!important;
+ justify-content:center!important;
+ box-sizing:border-box!important;
+ padding:2px 8px!important;
+ border:0!important;
+ border-radius:0!important;
+ background:transparent!important;
+ box-shadow:none!important;
+ color:#f4d45f!important;
+ font-family:"Trebuchet MS","Palatino Linotype",Georgia,serif!important;
+ font-size:clamp(14px,1.35vw,23px)!important;
+ font-weight:1000!important;
+ line-height:1.12!important;
+ text-align:center!important;
+ text-shadow:
+  -1px -1px 0 #74451b,
+  1px -1px 0 #74451b,
+  -1px 1px 0 #74451b,
+  1px 1px 0 #74451b,
+  0 2px 0 #fff1b7,
+  0 3px 6px rgba(48,30,10,.65)!important;
+ pointer-events:none!important;
+ overflow:visible!important;
+}
+.people-feedback.wrong{
+ color:#ffb08d!important;
+ text-shadow:
+  -1px -1px 0 #71331f,
+  1px -1px 0 #71331f,
+  -1px 1px 0 #71331f,
+  1px 1px 0 #71331f,
+  0 2px 0 #fff0d6,
+  0 3px 6px rgba(48,30,10,.65)!important;
+ background:transparent!important;
+ border:0!important;
+ box-shadow:none!important;
+}
+@media(max-width:620px){
+ .people-feedback{
+  left:32%!important;width:33%!important;top:82.1%!important;
+  font-size:clamp(11px,2.4vw,15px)!important;padding:2px 4px!important;
+ }
+}
 </style></head><body>
 <div id="app">
 <section id="home" class="scene active">
