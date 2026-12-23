@@ -854,62 +854,75 @@ body{overflow:hidden}button{font:inherit;cursor:pointer}
 }
 
 
-/* Компактная золотая шкала прогресса над карточкой. */
+/* Уточнённая мини-шкала: компактная, с делениями отдельных карточек. */
 .people-progress{
  display:flex!important;
  position:absolute!important;
  z-index:18!important;
- left:32%!important;
- top:19.2%!important;
- width:36%!important;
- height:6.5%!important;
+ left:37%!important;
+ top:19.5%!important;
+ width:26%!important;
+ height:5.7%!important;
  box-sizing:border-box!important;
  flex-direction:column!important;
  justify-content:center!important;
- gap:clamp(2px,.35vw,6px)!important;
- padding:clamp(4px,.55vw,9px) clamp(9px,1vw,17px)!important;
- border:2px solid rgba(111,70,30,.94)!important;
- border-radius:14px!important;
- background:linear-gradient(180deg,rgba(255,246,218,.97),rgba(226,197,143,.97))!important;
- box-shadow:0 3px 0 rgba(68,39,16,.48),inset 0 0 0 2px rgba(255,255,255,.7),inset 0 0 9px rgba(120,76,29,.16)!important;
+ gap:clamp(2px,.25vw,4px)!important;
+ padding:clamp(3px,.38vw,6px) clamp(7px,.7vw,11px)!important;
+ border:1.5px solid rgba(112,70,30,.96)!important;
+ border-radius:11px!important;
+ background:
+  linear-gradient(145deg,rgba(255,250,231,.98),rgba(226,201,155,.98))!important;
+ box-shadow:
+  0 2px 0 rgba(68,39,16,.42),
+  inset 0 0 0 1px rgba(255,255,255,.82),
+  inset 0 0 7px rgba(120,76,29,.13)!important;
  color:#70451e!important;
  text-shadow:none!important;
  font-family:"Palatino Linotype",Georgia,serif!important;
 }
 .people-progress-heading{
  display:flex;align-items:center;justify-content:space-between;
- gap:8px;line-height:1;font-size:clamp(10px,.82vw,14px);
- font-weight:900;letter-spacing:.07em;color:#70451e;
+ gap:6px;line-height:1;font-size:clamp(9px,.68vw,11px);
+ font-weight:900;letter-spacing:.065em;color:#70451e;
 }
 .people-progress-heading strong{
- color:#8b581e;font-size:clamp(12px,1.05vw,18px);
+ color:#8b581e;font-size:clamp(11px,.88vw,14px);
  font-variant-numeric:tabular-nums;letter-spacing:0;
 }
 .people-progress-track{
- display:block;width:100%;height:clamp(5px,.58vw,9px);
- overflow:hidden;border:1px solid #875a2b;border-radius:20px;
- background:linear-gradient(180deg,#775333,#52391f);
- box-shadow:inset 0 1px 3px #24170d99,0 1px 0 #fff8;
+ position:relative;display:block;width:100%;
+ height:clamp(6px,.52vw,8px);overflow:hidden;
+ border:1px solid #79502a;border-radius:20px;
+ background:linear-gradient(180deg,#65482e,#3f2b1c);
+ box-shadow:inset 0 1px 2px #24170d99,0 1px 0 #fff8;
 }
 .people-progress-track span{
- display:block;height:100%;border-radius:20px;
- background:linear-gradient(180deg,#fff0a2 0%,#e7b84e 48%,#b97925 100%);
- box-shadow:inset 0 1px 1px #fff9,0 0 6px #f4d276aa;
+ position:relative;z-index:1;display:block;height:100%;
+ border-radius:20px 0 0 20px;
+ background:linear-gradient(180deg,#fff3b4 0%,#edc45f 42%,#c1842d 100%);
+ box-shadow:inset 0 1px 1px #fff9,0 0 5px #f4d276aa;
  transition:width .55s cubic-bezier(.2,.8,.2,1);
 }
+.people-progress-track:after{
+ content:"";position:absolute;z-index:2;inset:0;pointer-events:none;
+ background:repeating-linear-gradient(90deg,
+  transparent 0,transparent calc(7.142857% - 1px),
+  rgba(255,239,195,.88) calc(7.142857% - 1px),
+  rgba(255,239,195,.88) 7.142857%);
+}
 .people-progress-count{
- text-align:right;font-size:clamp(9px,.68vw,12px);
+ text-align:right;font-size:clamp(8px,.58vw,10px);
  line-height:1;color:#76502b;font-weight:800;
 }
 @media(max-width:620px){
  .people-progress{
-  left:29%!important;top:18.9%!important;width:42%!important;height:7.1%!important;
-  padding:3px 6px!important;gap:2px!important;border-width:1.5px!important;border-radius:9px!important;
+  left:36%!important;top:19.3%!important;width:28%!important;height:6.1%!important;
+  padding:3px 5px!important;gap:2px!important;border-width:1px!important;border-radius:8px!important;
  }
- .people-progress-heading{font-size:clamp(8px,1.8vw,11px)!important}
- .people-progress-heading strong{font-size:clamp(10px,2.1vw,13px)!important}
+ .people-progress-heading{font-size:clamp(7px,1.55vw,9px)!important}
+ .people-progress-heading strong{font-size:clamp(9px,1.85vw,11px)!important}
  .people-progress-track{height:5px!important}
- .people-progress-count{font-size:clamp(7px,1.5vw,9px)!important}
+ .people-progress-count{font-size:clamp(7px,1.3vw,8px)!important}
 }
 
 </style></head><body>
