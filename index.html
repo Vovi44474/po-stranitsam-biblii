@@ -720,6 +720,12 @@ body{overflow:hidden}button{font:inherit;cursor:pointer}
   .people-feedback{left:16.5%!important;width:48.5%!important;font-size:clamp(12px,2.9vw,18px);padding:1px 3px!important}
 }
 
+
+/* Ensure the active People screen always keeps the portrait and answer controls above decorative layers. */
+#cards.active .people-stage{position:relative!important;}
+#cards.active .people-portrait{display:block!important;visibility:visible!important;opacity:1!important;z-index:21!important;}
+#cards.active .people-answer-form{display:flex!important;visibility:visible!important;opacity:1!important;z-index:22!important;}
+#cards.active .people-answer-submit{display:block!important;visibility:visible!important;opacity:1!important;z-index:23!important;}
 </style></head><body>
 <div id="app">
 <section id="home" class="scene active">
@@ -899,8 +905,14 @@ function showPeopleComplete(){
 }
 function startPeopleCards(){
  peopleIndex=getSavedPeopleIndex();wrongIndex=0;rightIndex=0;
- if(peopleIndex>=peopleCards.length){showPeopleComplete();return;}
- $("answerForm").style.display="flex";renderPeopleCard();
+ // Если игрок уже прошёл весь раздел, новый вход начинает путешествие заново.
+ // Иначе сохранённый прогресс продолжает игру с нужной карточки.
+ if(peopleIndex>=peopleCards.length){peopleIndex=0;savePeopleIndex(0);}
+ $("personPortrait").style.display="block";
+ $("answerForm").style.display="flex";
+ $("answerForm").classList.remove("answered");
+ $("nextCard").hidden=true;
+ renderPeopleCard();
 }
 function renderPeopleCard(){
  const card=peopleCards[peopleIndex]; if(!card)return;
