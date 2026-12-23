@@ -688,6 +688,22 @@ body{overflow:hidden}button{font:inherit;cursor:pointer}
   45%{opacity:1;transform:translate(var(--dx),var(--dy)) scale(1.15) rotate(65deg)}
   100%{opacity:.35;transform:translate(0,-3px) scale(.65) rotate(125deg)}
 }
+/* Extra tiny stars spread around the card edge for a richer magical shimmer. */
+.people-sparkles.active i{animation-duration:1.65s!important}
+.people-sparkles i:nth-child(11){left:7%;top:5%;--dx:-7px;--dy:-12px;animation-delay:.12s}
+.people-sparkles i:nth-child(12){left:31%;top:1%;--dx:5px;--dy:-16px;animation-delay:.42s}
+.people-sparkles i:nth-child(13){left:68%;top:4%;--dx:8px;--dy:-13px;animation-delay:.22s}
+.people-sparkles i:nth-child(14){left:91%;top:18%;--dx:12px;--dy:-7px;animation-delay:.55s}
+.people-sparkles i:nth-child(15){left:96%;top:57%;--dx:13px;--dy:5px;animation-delay:.18s}
+.people-sparkles i:nth-child(16){left:79%;top:91%;--dx:8px;--dy:13px;animation-delay:.62s}
+.people-sparkles i:nth-child(17){left:57%;top:96%;--dx:2px;--dy:16px;animation-delay:.32s}
+.people-sparkles i:nth-child(18){left:18%;top:94%;--dx:-8px;--dy:13px;animation-delay:.72s}
+.people-sparkles i:nth-child(19){left:1%;top:71%;--dx:-13px;--dy:6px;animation-delay:.28s}
+.people-sparkles i:nth-child(20){left:3%;top:39%;--dx:-14px;--dy:-5px;animation-delay:.5s}
+.people-sparkles i:nth-child(21){left:15%;top:24%;--dx:-9px;--dy:-9px;animation-delay:.8s}
+.people-sparkles i:nth-child(22){left:43%;top:13%;--dx:2px;--dy:-15px;animation-delay:.38s}
+.people-sparkles i:nth-child(23){left:73%;top:72%;--dx:10px;--dy:9px;animation-delay:.68s}
+.people-sparkles i:nth-child(24){left:36%;top:78%;--dx:-4px;--dy:12px;animation-delay:.92s}
 /* A single horizontal storybook line, kept entirely inside the lower stone panel. */
 .people-feedback{
   left:18.5%!important;
@@ -702,7 +718,7 @@ body{overflow:hidden}button{font:inherit;cursor:pointer}
   white-space:nowrap!important;
   overflow:hidden!important;
   font-family:"Palatino Linotype","Book Antiqua",Georgia,serif!important;
-  font-size:clamp(17px,1.9vw,29px);
+  font-size:clamp(14px,1.25vw,19px)!important;
   font-weight:900!important;
   letter-spacing:.015em!important;
   line-height:1!important;
@@ -756,7 +772,7 @@ body{overflow:hidden}button{font:inherit;cursor:pointer}
   <button class="people-back" id="cardsBack" type="button" aria-label="Вернуться к карте">← Карта</button>
   <div class="people-progress" id="cardProgress">Карточка 1 из 14</div>
   <img class="people-portrait" id="personPortrait" alt="Карточка библейского персонажа" draggable="false">
-  <div class="people-sparkles" id="peopleSparkles" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="people-sparkles" id="peopleSparkles" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
   <div class="answer-feedback people-feedback" id="answerFeedback" role="status" aria-live="polite"></div>
   <form class="people-answer-form" id="answerForm" autocomplete="off">
    <label class="sr-only" for="answerInput">Имя библейского персонажа</label>
@@ -778,6 +794,32 @@ const $ = id => document.getElementById(id);
 const playlist = ["assets/melody-1.mp3","assets/melody-2.mp3","assets/melody-3.mp3","assets/melody-4.mp3","assets/melody-5.mp3"];
 let musicOn = false, effectsOn = true, unlocked = 1, activeArea = 1, order = [], trackIndex = -1, musicVolume = 0.7, currentScene = "home";
 const player = $("player");
+let peopleChimeContext = null;
+function playPeopleCorrectChime(){
+ if(!effectsOn)return;
+ try{
+  const AudioCtx=window.AudioContext||window.webkitAudioContext;
+  if(!AudioCtx)return;
+  if(!peopleChimeContext)peopleChimeContext=new AudioCtx();
+  const ctx=peopleChimeContext;
+  if(ctx.state==="suspended")ctx.resume();
+  const now=ctx.currentTime;
+  // A soft, ascending three-note bell: a little magical sparkle for a correct answer.
+  [784,988,1175].forEach((frequency,index)=>{
+   const start=now+index*0.115;
+   const osc=ctx.createOscillator();
+   const gain=ctx.createGain();
+   osc.type="sine";
+   osc.frequency.setValueAtTime(frequency,start);
+   osc.frequency.exponentialRampToValueAtTime(frequency*1.012,start+0.12);
+   gain.gain.setValueAtTime(0.0001,start);
+   gain.gain.exponentialRampToValueAtTime(index===2?0.075:0.055,start+0.025);
+   gain.gain.exponentialRampToValueAtTime(0.0001,start+0.72);
+   osc.connect(gain);gain.connect(ctx.destination);
+   osc.start(start);osc.stop(start+0.74);
+  });
+ }catch(error){}
+}
 function showScene(id){
   document.querySelectorAll(".scene").forEach(scene => scene.classList.remove("active"));
   $("app").classList.toggle("map-open", id === "map");
@@ -930,12 +972,12 @@ function fitPeopleFeedback(){
  const el=$("answerFeedback"); if(!el||!el.textContent)return;
  const range=document.createRange();
  range.selectNodeContents(el);
- el.style.fontSize="";
- let size=Math.max(17,Math.round(parseFloat(getComputedStyle(el).fontSize)||27));
- const minSize=10;
- while(size>minSize && range.getBoundingClientRect().width>el.clientWidth-8){
+ let size=18;
+ const minSize=12;
+ el.style.setProperty("font-size",size+"px","important");
+ while(size>minSize && range.getBoundingClientRect().width>el.clientWidth-14){
   size-=1;
-  el.style.fontSize=size+"px";
+  el.style.setProperty("font-size",size+"px","important");
  }
 }
 function checkPeopleAnswer(event){
@@ -945,6 +987,7 @@ function checkPeopleAnswer(event){
  if(card.answers.some(answer=>answer.replace(/ё/g,"е")===value)){
   peopleSolved=true; savePeopleIndex(peopleIndex+1); $("answerInput").disabled=true;
    const sparkles=$("peopleSparkles"); if(sparkles){sparkles.classList.remove("active"); void sparkles.offsetWidth; sparkles.classList.add("active");}
+   playPeopleCorrectChime();
   $("answerForm").classList.add("answered");
   $("answerFeedback").className="answer-feedback people-feedback";
   $("answerFeedback").textContent=rightPhrases[rightIndex%rightPhrases.length]+"! "+card.explain;
