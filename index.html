@@ -467,6 +467,50 @@ body{overflow:hidden}button{font:inherit;cursor:pointer}
 .people-portrait{
  z-index:21!important;
 }
+
+/* Move the map-return button below the wooden People sign. */
+.people-back{
+ top:23.2%!important;
+ left:1.5%!important;
+ z-index:30!important;
+}
+/* Storybook-style feedback plaque on the lower decorative panel. */
+.people-feedback{
+ left:19.5%!important;
+ top:73.25%!important;
+ width:61%!important;
+ height:8.1%!important;
+ box-sizing:border-box!important;
+ display:flex!important;
+ align-items:center!important;
+ justify-content:center!important;
+ padding:5px 16px!important;
+ border:3px solid #c58a37!important;
+ border-radius:17px!important;
+ background:
+  linear-gradient(180deg,rgba(255,250,231,.98),rgba(245,220,174,.98))!important;
+ box-shadow:
+  0 3px 0 rgba(112,67,25,.48),
+  inset 0 0 0 2px rgba(255,255,255,.82),
+  inset 0 0 10px rgba(167,112,42,.16)!important;
+ color:#276b3a!important;
+ font-family:Georgia,"Times New Roman",serif!important;
+ font-size:clamp(12px,1.15vw,19px)!important;
+ font-weight:800!important;
+ line-height:1.15!important;
+ text-align:center!important;
+ text-shadow:0 1px 0 #fff!important;
+ overflow:hidden!important;
+}
+.people-feedback.wrong{
+ color:#963c24!important;
+ background:linear-gradient(180deg,rgba(255,247,226,.99),rgba(241,207,166,.99))!important;
+ border-color:#b87535!important;
+}
+@media(max-width:620px){
+ .people-back{top:23.2%!important;left:1.5%!important;padding:5px 8px!important;font-size:11px!important}
+ .people-feedback{font-size:12px!important;padding:4px 8px!important;border-width:2px!important}
+}
 </style></head><body>
 <div id="app">
 <section id="home" class="scene active">
