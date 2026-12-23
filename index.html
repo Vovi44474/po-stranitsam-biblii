@@ -603,6 +603,20 @@ body{overflow:hidden}button{font:inherit;cursor:pointer}
   line-height:1.05!important;padding:2px 4px!important;
  }
 }
+
+/* Increase feedback text for easier reading while keeping it inside the lower mask. */
+.people-feedback{
+ font-size:clamp(16px,1.55vw,25px)!important;
+ line-height:1.12!important;
+ padding:3px 6px!important;
+}
+@media(max-width:620px){
+ .people-feedback{
+  font-size:clamp(13px,2.8vw,17px)!important;
+  line-height:1.08!important;
+  padding:2px 3px!important;
+ }
+}
 </style></head><body>
 <div id="app">
 <section id="home" class="scene active">
