@@ -737,6 +737,27 @@ body{overflow:hidden}button{font:inherit;cursor:pointer}
 }
 
 
+
+/* Final feedback sizing: start noticeably larger, then shrink only as much as the mask requires. */
+.people-feedback{
+ left:18.5%!important;
+ width:47.5%!important;
+ height:9.6%!important;
+ font-size:clamp(18px,1.65vw,25px)!important;
+ line-height:1.04!important;
+ padding:1px 4px!important;
+ white-space:nowrap!important;
+ overflow:hidden!important;
+}
+@media(max-width:620px){
+ .people-feedback{
+  left:16.5%!important;
+  width:49%!important;
+  font-size:clamp(16px,3.2vw,21px)!important;
+  line-height:1.02!important;
+  padding:1px 2px!important;
+ }
+}
 </style></head><body>
 <div id="app">
 <section id="home" class="scene active">
@@ -804,19 +825,28 @@ function playPeopleCorrectChime(){
   const ctx=peopleChimeContext;
   if(ctx.state==="suspended")ctx.resume();
   const now=ctx.currentTime;
-  // A soft, ascending three-note bell: a little magical sparkle for a correct answer.
-  [784,988,1175].forEach((frequency,index)=>{
-   const start=now+index*0.115;
+  // A longer, delicate glass-like shimmer: several bright tones bloom and fade softly.
+  [659.25,987.77,1318.51,1760].forEach((frequency,index)=>{
+   const start=now+index*0.095;
    const osc=ctx.createOscillator();
    const gain=ctx.createGain();
+   const shimmer=ctx.createOscillator();
+   const shimmerGain=ctx.createGain();
    osc.type="sine";
    osc.frequency.setValueAtTime(frequency,start);
-   osc.frequency.exponentialRampToValueAtTime(frequency*1.012,start+0.12);
+   osc.frequency.exponentialRampToValueAtTime(frequency*1.006,start+0.22);
    gain.gain.setValueAtTime(0.0001,start);
-   gain.gain.exponentialRampToValueAtTime(index===2?0.075:0.055,start+0.025);
-   gain.gain.exponentialRampToValueAtTime(0.0001,start+0.72);
+   gain.gain.exponentialRampToValueAtTime(index===3?0.026:0.042,start+0.045);
+   gain.gain.exponentialRampToValueAtTime(0.0001,start+1.12);
+   shimmer.type="sine";
+   shimmer.frequency.setValueAtTime(frequency*2.01,start);
+   shimmerGain.gain.setValueAtTime(0.0001,start);
+   shimmerGain.gain.exponentialRampToValueAtTime(0.009,start+0.035);
+   shimmerGain.gain.exponentialRampToValueAtTime(0.0001,start+0.62);
    osc.connect(gain);gain.connect(ctx.destination);
-   osc.start(start);osc.stop(start+0.74);
+   shimmer.connect(shimmerGain);shimmerGain.connect(ctx.destination);
+   osc.start(start);osc.stop(start+1.15);
+   shimmer.start(start);shimmer.stop(start+0.65);
   });
  }catch(error){}
 }
@@ -972,10 +1002,14 @@ function fitPeopleFeedback(){
  const el=$("answerFeedback"); if(!el||!el.textContent)return;
  const range=document.createRange();
  range.selectNodeContents(el);
- let size=18;
- const minSize=12;
+ let size=25;
+ const minSize=16;
+ const fits=()=>{
+  const rect=range.getBoundingClientRect();
+  return rect.width<=el.clientWidth-12 && rect.height<=el.clientHeight-4;
+ };
  el.style.setProperty("font-size",size+"px","important");
- while(size>minSize && range.getBoundingClientRect().width>el.clientWidth-14){
+ while(size>minSize && !fits()){
   size-=1;
   el.style.setProperty("font-size",size+"px","important");
  }
