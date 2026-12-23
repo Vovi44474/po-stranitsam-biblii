@@ -906,11 +906,16 @@ body{overflow:hidden}button{font:inherit;cursor:pointer}
 }
 
 
-/* Keep the hint counter in the clear blue corner, away from the title,
-   return button, card frame, and answer controls. */
-.hint-count{
- left:1.5%!important;
- top:13.2%!important;
+/* Pin the hint counter to the viewport's upper-left blue area.
+   Fixed positioning avoids shifts caused by the scaled people-stage. */
+#peopleHintCount{
+ position:fixed!important;
+ inset:auto!important;
+ left:clamp(10px,1.5vw,24px)!important;
+ top:clamp(92px,13vh,132px)!important;
+ right:auto!important;
+ bottom:auto!important;
+ z-index:100!important;
  min-width:64px!important;
  padding:6px 10px!important;
  gap:6px!important;
@@ -919,9 +924,9 @@ body{overflow:hidden}button{font:inherit;cursor:pointer}
  font-size:clamp(16px,2vw,24px)!important;
 }
 @media(max-width:620px){
- .hint-count{
-  left:1.5%!important;
-  top:13.2%!important;
+ #peopleHintCount{
+  left:10px!important;
+  top:clamp(82px,12vh,112px)!important;
   min-width:48px!important;
   padding:4px 7px!important;
   gap:4px!important;
