@@ -54,7 +54,7 @@ body{overflow:hidden}button{font:inherit;cursor:pointer}
 }
 
 #starHotspot{left:2%;top:2%;width:18%;height:12%;border-radius:24px}
-.star-count{position:absolute;z-index:4;left:2.5%;top:2.5%;padding:8px 17px;border:3px solid #ffdf76;border-radius:18px;background:linear-gradient(#9b5a26,#60300f);box-shadow:0 4px 0 #4d260d;color:white;font-weight:1000;font-size:clamp(18px,2.5vw,29px);text-shadow:0 2px 2px #48280f}
+.hint-count{position:absolute;z-index:30;left:2.5%;top:2.5%;display:flex;align-items:center;gap:8px;min-width:76px;padding:7px 13px;border:3px solid #ffdf76;border-radius:18px;background:linear-gradient(180deg,#9b5a26,#60300f);box-shadow:0 4px 0 #4d260d,inset 0 2px 4px #ffffff35;color:#fff;font-weight:1000;font-size:clamp(18px,2.5vw,29px);line-height:1;text-shadow:0 2px 2px #48280f;pointer-events:none}.hint-count .hint-icon{font-size:1.05em;filter:drop-shadow(0 1px 1px #48280f)}.hint-count .hint-value{font-variant-numeric:tabular-nums;min-width:1ch;text-align:center}
 
 
 #map{background:linear-gradient(180deg,#73c9f0 0%,#bce8f4 42%,#d9efb2 74%,#76b86c 100%);overflow:auto;isolation:isolate;scrollbar-width:thin}
@@ -914,7 +914,6 @@ body{overflow:hidden}button{font:inherit;cursor:pointer}
  <!-- Кнопка прозрачная: надпись и компас уже нарисованы на фоне. -->
  <button class="hotspot" id="goTravel" aria-label="Отправиться в путешествие"></button>
  <button class="hotspot control-button" id="soundHotspot" aria-label="Включить или выключить музыку">♫</button>
- <div class="star-count" aria-label="Звёзды: 0">⭐ <span>0</span></div>
 </section>
 <button class="hotspot control-button" id="settingsHotspot" aria-label="Настройки">⚙</button>
 <section id="map" class="scene" aria-label="Карта путешествия">
@@ -938,6 +937,7 @@ body{overflow:hidden}button{font:inherit;cursor:pointer}
   <div class="people-sign-title">Люди</div>
   <div class="people-sign-question">Кто этот человек<br>из Библии?</div>
   <button class="people-back" id="cardsBack" type="button" aria-label="Вернуться к карте">← Карта</button>
+  <div class="hint-count" id="peopleHintCount" aria-label="Подсказки: 0" title="Подсказки этого раздела"><span class="hint-icon" aria-hidden="true">💡</span><span class="hint-value">0</span></div>
   <div class="people-progress" id="cardProgress" aria-label="Прогресс раздела"></div>
   <img class="people-portrait" id="personPortrait" alt="Карточка библейского персонажа" draggable="false">
   <div class="people-sparkles" id="peopleSparkles" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
@@ -1077,6 +1077,16 @@ const wrongPhrases = ["Попробуй ещё раз","Подумай ещё","
 const rightPhrases = ["Молодец","Отлично","Так держать","Ты настоящий исследователь","Ты хорошо знаешь Библию"];
 let peopleIndex = 0, wrongIndex = 0, rightIndex = 0, peopleSolved = false;
 const PEOPLE_PROGRESS_KEY = "poStranitsamBiblii.people.progress.v1";
+const PEOPLE_HINTS_KEY = "poStranitsamBiblii.hints.people.v1";
+function getPeopleHintCount(){
+ try{const value=Number(localStorage.getItem(PEOPLE_HINTS_KEY)||0);return Number.isInteger(value)&&value>=0?value:0;}catch(error){return 0;}
+}
+function updatePeopleHintCount(){
+ const el=$("peopleHintCount");if(!el)return;
+ const count=getPeopleHintCount();
+ const value=el.querySelector(".hint-value");if(value)value.textContent=String(count);
+ el.setAttribute("aria-label","Подсказки раздела «Люди»: "+count);
+}
 function getSavedPeopleIndex(){
  try{
   const value=Number(localStorage.getItem(PEOPLE_PROGRESS_KEY)||0);
@@ -1103,6 +1113,7 @@ function showPeopleComplete(){
 }
 function startPeopleCards(){
  peopleIndex=getSavedPeopleIndex();wrongIndex=0;rightIndex=0;
+ updatePeopleHintCount();
  // Если игрок уже прошёл весь раздел, новый вход начинает путешествие заново.
  // Иначе сохранённый прогресс продолжает игру с нужной карточки.
  if(peopleIndex>=peopleCards.length){peopleIndex=0;savePeopleIndex(0);}
