@@ -618,8 +618,45 @@ body{overflow:hidden}button{font:inherit;cursor:pointer}
  }
 }
 
-/* Dark, restrained edging around the card; the card itself never moves. */
-.people-portrait{border:2px solid #49301d!important;box-sizing:border-box!important;box-shadow:0 0 0 1px rgba(255,224,153,.82),0 2px 7px rgba(35,22,12,.42)!important}
+/* Keep the card image clean: no extra CSS border or shadow. */
+.people-portrait{border:0!important;box-shadow:none!important}
+
+/* Sparkle overlay: opacity must be overridden with !important so the effect can show. */
+.people-sparkles{opacity:0!important}
+.people-sparkles.active{opacity:1!important}
+.people-sparkles i{width:13px!important;height:13px!important}
+.people-sparkles.active i{animation:sparkleBurst 1.45s ease-out both!important}
+@keyframes sparkleBurst{
+  0%{opacity:0;transform:translate(0,0) scale(.1) rotate(0deg)}
+  15%{opacity:1;transform:translate(0,0) scale(1.35) rotate(35deg)}
+  100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(.2) rotate(145deg)}
+}
+
+/* Larger feedback text with a distinct dark outline around each letter. */
+.people-feedback{
+  font-size:clamp(18px,1.8vw,29px)!important;
+  line-height:1.12!important;
+  -webkit-text-stroke:.85px #3b2818!important;
+  paint-order:stroke fill!important;
+  text-shadow:
+    -1px -1px 0 #3b2818,
+    1px -1px 0 #3b2818,
+    -1px 1px 0 #3b2818,
+    1px 1px 0 #3b2818,
+    0 2px 3px rgba(38,23,12,.72)!important;
+}
+.people-feedback.wrong{
+  -webkit-text-stroke:.85px #4a2418!important;
+  text-shadow:
+    -1px -1px 0 #4a2418,
+    1px -1px 0 #4a2418,
+    -1px 1px 0 #4a2418,
+    1px 1px 0 #4a2418,
+    0 2px 3px rgba(38,23,12,.72)!important;
+}
+@media(max-width:620px){
+  .people-feedback{font-size:clamp(14px,3vw,19px)!important;line-height:1.08!important}
+}
 .people-sparkles{position:absolute!important;z-index:22!important;left:27.75%!important;top:27.9%!important;width:44.5%!important;height:45.2%!important;pointer-events:none!important;overflow:visible!important;opacity:0!important}
 .people-sparkles i{position:absolute;display:block;width:8px;height:8px;background:#ffe79a;clip-path:polygon(50% 0,62% 37%,100% 50%,62% 63%,50% 100%,38% 63%,0 50%,38% 37%);filter:drop-shadow(0 0 3px #ffd45e) drop-shadow(0 0 6px rgba(255,213,94,.85));opacity:0;transform:scale(.15) rotate(0deg)}
 .people-sparkles i:nth-child(1){left:-2%;top:12%;--dx:-8px;--dy:-18px;animation-delay:0s}
