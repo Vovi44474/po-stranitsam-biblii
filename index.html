@@ -905,6 +905,32 @@ body{overflow:hidden}button{font:inherit;cursor:pointer}
  .people-progress-count{font-size:clamp(7px,1.3vw,8px)!important}
 }
 
+
+/* Keep the hint counter in the clear blue corner, away from the title,
+   return button, card frame, and answer controls. */
+.hint-count{
+ left:1.5%!important;
+ top:13.2%!important;
+ min-width:64px!important;
+ padding:6px 10px!important;
+ gap:6px!important;
+ border-width:2px!important;
+ border-radius:15px!important;
+ font-size:clamp(16px,2vw,24px)!important;
+}
+@media(max-width:620px){
+ .hint-count{
+  left:1.5%!important;
+  top:13.2%!important;
+  min-width:48px!important;
+  padding:4px 7px!important;
+  gap:4px!important;
+  border-width:2px!important;
+  border-radius:11px!important;
+  font-size:clamp(13px,3vw,18px)!important;
+ }
+}
+
 </style></head><body>
 <div id="app">
 <section id="home" class="scene active">
