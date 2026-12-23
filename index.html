@@ -319,25 +319,29 @@ body{overflow:hidden}button{font:inherit;cursor:pointer}
  width:100%!important;height:100%!important;object-fit:fill!important;
  image-rendering:auto!important;
 }
-/* Cover the baked-in sample frame with a crop of the same original sky.
-   The crop is aligned to the clean sky directly above the old panel; the new frame
-   covers its perimeter, so no rectangular patch edge remains visible. */
+/* Erase only the thin exposed strips of the old illustration.
+   The new frame covers the old side edges; only sky above and greenery below need blending. */
 .people-frame-erasure{
  display:block!important;position:absolute!important;z-index:18!important;
  pointer-events:none!important;box-sizing:border-box!important;
  left:24.0%!important;top:23.6%!important;width:51.8%!important;height:53.2%!important;
- background-image:
-  linear-gradient(180deg,rgba(110,190,239,.035),rgba(135,202,240,.055)),
-  url("https://raw.githubusercontent.com/Vovi44474/po-stranitsam-biblii/preview/character-animation/assets/people-screen.png")!important;
- background-size:100% 100%,440% 428%!important;
- background-position:center,60% 0!important;
- background-repeat:no-repeat!important;
+ background:
+  linear-gradient(180deg,
+   #78c4ef 0%,
+   #8bcdf1 3.5%,
+   #9bd6f1 6.4%,
+   transparent 6.6%,
+   transparent 93.4%,
+   #a8d98b 94.2%,
+   #83c875 97%,
+   #75b96b 100%)!important;
+ clip-path:polygon(0 0,100% 0,100% 6.6%,0 6.6%,0 93.4%,100% 93.4%,100% 100%,0 100%)!important;
 }
-/* Card art is 2:1. Both the frame opening and card now use that same true ratio. */
+/* The frame now spans the old frame's full width, with a true 2:1 opening for the cards. */
 .people-card-frame{
  display:block!important;position:absolute!important;z-index:20!important;
  pointer-events:none!important;box-sizing:border-box!important;
- left:26.0%!important;top:29.2%!important;width:48.0%!important;height:42.7%!important;
+ left:24.0%!important;top:27.1%!important;width:51.8%!important;height:46.2%!important;
  border:clamp(7px,.68vw,11px) solid transparent!important;
  border-radius:5px!important;
  background:
@@ -352,7 +356,7 @@ body{overflow:hidden}button{font:inherit;cursor:pointer}
 .people-stage::before{display:none!important;content:none!important}
 .people-portrait{
  position:absolute!important;z-index:21!important;
- left:27.0%!important;top:30.2%!important;width:46.0%!important;height:40.7%!important;
+ left:25.0%!important;top:28.1%!important;width:49.8%!important;height:44.2%!important;
  object-fit:contain!important;object-position:center!important;
 }
 /* Restored lower mask. Its feathered edges and stone-like joints blend into the path. */
