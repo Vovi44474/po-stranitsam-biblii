@@ -420,6 +420,29 @@ body{overflow:hidden}button{font:inherit;cursor:pointer}
  background:transparent!important;
  box-shadow:none!important;
 }
+
+/* Align the user's triptych card directly with the picture's built-in central frame.
+   Remove the additional CSS gold frame so the artwork has only one outer border. */
+.people-card-frame{
+ display:none!important;
+}
+.people-portrait{
+ display:block!important;
+ position:absolute!important;
+ z-index:21!important;
+ left:27.75%!important;
+ top:27.9%!important;
+ width:44.5%!important;
+ height:45.2%!important;
+ max-width:none!important;
+ max-height:none!important;
+ object-fit:fill!important;
+ object-position:center!important;
+ border:0!important;
+ border-radius:0!important;
+ background:transparent!important;
+ box-shadow:none!important;
+}
 </style></head><body>
 <div id="app">
 <section id="home" class="scene active">
