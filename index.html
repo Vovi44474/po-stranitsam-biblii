@@ -439,7 +439,10 @@ body{overflow:hidden}button{font:inherit;cursor:pointer}
  object-fit:fill!important;
  object-position:center!important;
  border:0!important;
- border-radius:0!important;
+ /* Clip only the tiny white corner wedges while preserving the card artwork. */
+ border-radius:2.2%!important;
+ clip-path:inset(0 round 2.2%)!important;
+ overflow:hidden!important;
  background:transparent!important;
  box-shadow:none!important;
 }
