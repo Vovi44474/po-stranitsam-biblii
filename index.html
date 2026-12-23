@@ -617,6 +617,25 @@ body{overflow:hidden}button{font:inherit;cursor:pointer}
   padding:2px 3px!important;
  }
 }
+
+/* Dark, restrained edging around the card; the card itself never moves. */
+.people-portrait{border:2px solid #49301d!important;box-sizing:border-box!important;box-shadow:0 0 0 1px rgba(255,224,153,.82),0 2px 7px rgba(35,22,12,.42)!important}
+.people-sparkles{position:absolute!important;z-index:22!important;left:27.75%!important;top:27.9%!important;width:44.5%!important;height:45.2%!important;pointer-events:none!important;overflow:visible!important;opacity:0!important}
+.people-sparkles i{position:absolute;display:block;width:8px;height:8px;background:#ffe79a;clip-path:polygon(50% 0,62% 37%,100% 50%,62% 63%,50% 100%,38% 63%,0 50%,38% 37%);filter:drop-shadow(0 0 3px #ffd45e) drop-shadow(0 0 6px rgba(255,213,94,.85));opacity:0;transform:scale(.15) rotate(0deg)}
+.people-sparkles i:nth-child(1){left:-2%;top:12%;--dx:-8px;--dy:-18px;animation-delay:0s}
+.people-sparkles i:nth-child(2){left:18%;top:-3%;--dx:-5px;--dy:-20px;animation-delay:.08s}
+.people-sparkles i:nth-child(3){left:48%;top:-4%;--dx:4px;--dy:-23px;animation-delay:.16s}
+.people-sparkles i:nth-child(4){right:12%;top:2%;--dx:9px;--dy:-19px;animation-delay:.04s}
+.people-sparkles i:nth-child(5){right:-2%;top:34%;--dx:13px;--dy:-8px;animation-delay:.2s}
+.people-sparkles i:nth-child(6){right:5%;bottom:8%;--dx:12px;--dy:10px;animation-delay:.12s}
+.people-sparkles i:nth-child(7){left:28%;bottom:-3%;--dx:2px;--dy:17px;animation-delay:.24s}
+.people-sparkles i:nth-child(8){left:2%;bottom:15%;--dx:-12px;--dy:9px;animation-delay:.1s}
+.people-sparkles i:nth-child(9){left:39%;top:28%;--dx:-2px;--dy:-14px;animation-delay:.18s}
+.people-sparkles i:nth-child(10){right:29%;bottom:23%;--dx:8px;--dy:13px;animation-delay:.26s}
+.people-sparkles.active{opacity:1}.people-sparkles.active i{animation:sparkleBurst 1.25s ease-out both}
+@keyframes sparkleBurst{0%{opacity:0;transform:translate(0,0) scale(.15) rotate(0deg)}18%{opacity:1;transform:translate(0,0) scale(1.15) rotate(35deg)}100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(.25) rotate(115deg)}}
+@media(prefers-reduced-motion:reduce){.people-sparkles.active i{animation-duration:.01ms}}
+
 </style></head><body>
 <div id="app">
 <section id="home" class="scene active">
@@ -652,6 +671,7 @@ body{overflow:hidden}button{font:inherit;cursor:pointer}
   <button class="people-back" id="cardsBack" type="button" aria-label="Вернуться к карте">← Карта</button>
   <div class="people-progress" id="cardProgress">Карточка 1 из 14</div>
   <img class="people-portrait" id="personPortrait" alt="Карточка библейского персонажа" draggable="false">
+  <div class="people-sparkles" id="peopleSparkles" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
   <div class="answer-feedback people-feedback" id="answerFeedback" role="status" aria-live="polite"></div>
   <form class="people-answer-form" id="answerForm" autocomplete="off">
    <label class="sr-only" for="answerInput">Имя библейского персонажа</label>
@@ -809,6 +829,7 @@ function renderPeopleCard(){
  $("answerForm").classList.remove("answered");
  $("answerInput").value=""; $("answerInput").disabled=false;
  $("answerFeedback").textContent=""; $("answerFeedback").className="answer-feedback people-feedback";
+  $("peopleSparkles")?.classList.remove("active");
  $("nextCard").hidden=true; peopleSolved=false;
  $("answerInput").focus({preventScroll:true});
 }
@@ -818,6 +839,7 @@ function checkPeopleAnswer(event){
  const card=peopleCards[peopleIndex];
  if(card.answers.some(answer=>answer.replace(/ё/g,"е")===value)){
   peopleSolved=true; savePeopleIndex(peopleIndex+1); $("answerInput").disabled=true;
+   const sparkles=$("peopleSparkles"); if(sparkles){sparkles.classList.remove("active"); void sparkles.offsetWidth; sparkles.classList.add("active");}
   $("answerForm").classList.add("answered");
   $("answerFeedback").className="answer-feedback people-feedback";
   $("answerFeedback").textContent=rightPhrases[rightIndex%rightPhrases.length]+"! "+card.explain;
