@@ -962,6 +962,12 @@ body{overflow:hidden}button{font:inherit;cursor:pointer}
 }
 .auth-panel:before{content:"";position:absolute;inset:9px;z-index:-1;border:2px solid #dca94d;border-radius:18px;pointer-events:none}
 .auth-panel:after{content:"✦  ✧  ✦";display:block;margin:13px auto 0;color:#a86a25;font-size:15px;letter-spacing:.55em}
+#authGate:before,#authGate:after{position:fixed;z-index:0;pointer-events:none;filter:drop-shadow(0 5px 5px #061a2a66);opacity:.95}
+#authGate:before{content:"☁️";left:clamp(12px,7vw,100px);top:clamp(18px,9vh,90px);font-size:clamp(34px,6vw,66px);transform:rotate(-8deg)}
+#authGate:after{content:"🧭";right:clamp(12px,8vw,110px);bottom:clamp(18px,8vh,85px);font-size:clamp(38px,6vw,68px);transform:rotate(12deg)}
+.auth-sticker{position:absolute;z-index:2;display:grid;place-items:center;pointer-events:none;filter:drop-shadow(0 3px 2px #6b421455);user-select:none}
+.auth-sticker-star{top:18px;right:19px;font-size:27px;transform:rotate(12deg)}
+.auth-sticker-dove{bottom:20px;left:18px;font-size:26px;transform:rotate(-12deg)}
 .auth-decoration{display:flex;align-items:center;justify-content:center;gap:11px;margin:0 auto 10px;color:#9b6428;font-size:14px;font-weight:1000;letter-spacing:.16em;text-transform:uppercase}
 .auth-decoration:before,.auth-decoration:after{content:"";width:48px;height:2px;border-radius:2px;background:linear-gradient(90deg,transparent,#d49a3e)}
 .auth-decoration:after{transform:scaleX(-1)}
@@ -994,6 +1000,10 @@ body{overflow:hidden}button{font:inherit;cursor:pointer}
 @media(max-width:480px){
  #authGate{padding:10px}
  .auth-panel{max-height:calc(100svh - 20px);padding:20px 18px;border-width:4px}
+ #authGate:before{left:5px;top:8px;font-size:30px}
+ #authGate:after{right:5px;bottom:8px;font-size:34px}
+ .auth-sticker-star{top:12px;right:12px;font-size:21px}
+ .auth-sticker-dove{bottom:12px;left:11px;font-size:21px}
  .auth-emblem{width:66px;height:66px;font-size:36px;border-radius:20px}
  .auth-lead{font-size:14px;margin-bottom:15px}
  .auth-note{font-size:12px;padding:10px}
@@ -1004,6 +1014,8 @@ body{overflow:hidden}button{font:inherit;cursor:pointer}
 
 <div id="authGate" role="dialog" aria-modal="true" aria-labelledby="authTitle">
  <div class="auth-panel">
+  <span class="auth-sticker auth-sticker-star" aria-hidden="true">⭐</span>
+  <span class="auth-sticker auth-sticker-dove" aria-hidden="true">🕊️</span>
   <div class="auth-decoration" aria-hidden="true">НАЧИНАЕМ ПУТЕШЕСТВИЕ</div>
   <div class="auth-emblem" aria-hidden="true">📖</div>
   <h1 id="authTitle">По страницам Библии</h1>
