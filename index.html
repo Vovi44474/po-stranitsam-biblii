@@ -940,34 +940,74 @@ body{overflow:hidden}button{font:inherit;cursor:pointer}
 }
 
 
-/* Авторизация игроков: оформление в общей стилистике игры */
-#authGate{position:fixed;inset:0;z-index:50000;display:flex;align-items:center;justify-content:center;padding:18px;background:linear-gradient(145deg,#0b2f4bea,#164b70f2),radial-gradient(ellipse at 50% 15%,#7bc9ee 0%,transparent 55%)}
+/* Авторизация игроков: красочное оформление в стиле библейского путешествия */
+#authGate{
+ position:fixed;inset:0;z-index:50000;display:flex;align-items:center;justify-content:center;
+ padding:18px;overflow:auto;
+ background:
+  radial-gradient(ellipse at 15% 18%,#8cddff66 0 2%,transparent 22%),
+  radial-gradient(ellipse at 88% 82%,#8cddff55 0 3%,transparent 25%),
+  linear-gradient(145deg,#092d4bea,#14547beF 55%,#0b3458f2);
+}
 #authGate[hidden]{display:none!important}
-.auth-panel{width:min(440px,100%);max-height:calc(100svh - 36px);overflow:auto;padding:clamp(22px,5vw,34px);border:5px solid #ffd66a;border-radius:26px;background:linear-gradient(180deg,#fff8df,#f2d18f);box-shadow:0 12px 0 #633717,0 20px 45px #061a2a88;text-align:center;color:#57300f}
-.auth-emblem{font-size:38px;line-height:1;margin-bottom:8px;filter:drop-shadow(0 2px 2px #8a5a27)}
-.auth-panel h1{font-size:clamp(23px,5vw,30px);line-height:1.12;margin:0 0 9px;color:#693b16}
-.auth-lead{font-size:15px;line-height:1.4;margin:0 0 19px;color:#68451f}
-.auth-tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:18px}
-.auth-tabs button{min-height:44px;border:2px solid #b77a35;border-radius:12px;background:#f8e5b7;color:#71431d;font-weight:900;padding:8px}
-.auth-tabs button.active{border-color:#174d76;background:linear-gradient(180deg,#55b9ff,#1452bd);color:#fff;box-shadow:0 3px 0 #63330f}
+.auth-panel{
+ position:relative;isolation:isolate;width:min(470px,100%);max-height:calc(100svh - 36px);overflow:auto;
+ padding:clamp(22px,5vw,34px);border:5px solid #ffdc72;border-radius:28px;
+ background:
+  radial-gradient(circle at 8% 8%,#fff9d8 0 2px,transparent 3px),
+  radial-gradient(circle at 92% 16%,#fff9d8 0 2px,transparent 3px),
+  linear-gradient(180deg,#fff9e6 0%,#f8e4b5 58%,#edc77e 100%);
+ box-shadow:0 10px 0 #633717,0 18px 48px #061a2acc,inset 0 0 0 3px #fff8;
+ text-align:center;color:#57300f;
+}
+.auth-panel:before{content:"";position:absolute;inset:9px;z-index:-1;border:2px solid #dca94d;border-radius:18px;pointer-events:none}
+.auth-panel:after{content:"✦  ✧  ✦";display:block;margin:13px auto 0;color:#a86a25;font-size:15px;letter-spacing:.55em}
+.auth-decoration{display:flex;align-items:center;justify-content:center;gap:11px;margin:0 auto 10px;color:#9b6428;font-size:14px;font-weight:1000;letter-spacing:.16em;text-transform:uppercase}
+.auth-decoration:before,.auth-decoration:after{content:"";width:48px;height:2px;border-radius:2px;background:linear-gradient(90deg,transparent,#d49a3e)}
+.auth-decoration:after{transform:scaleX(-1)}
+.auth-emblem{
+ width:76px;height:76px;display:grid;place-items:center;margin:0 auto 12px;
+ border:4px solid #ffe28a;border-radius:23px;background:linear-gradient(145deg,#65c8f4,#1760a2);
+ box-shadow:0 5px 0 #633717,inset 0 2px 5px #fff9; font-size:42px;line-height:1;
+ filter:drop-shadow(0 3px 3px #8a5a27aa);
+}
+.auth-panel h1{font-size:clamp(23px,5vw,31px);line-height:1.12;margin:0 0 10px;color:#693b16;text-shadow:0 1px #fff}
+.auth-lead{font-size:15px;line-height:1.45;margin:0 0 19px;color:#68451f}
+.auth-tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:18px;padding:5px;border:2px solid #e0b75f;border-radius:16px;background:#f4d99f}
+.auth-tabs button{min-height:46px;border:2px solid #c18b43;border-radius:12px;background:linear-gradient(180deg,#fff4d4,#f2d59b);color:#71431d;font-weight:900;padding:8px;transition:filter .15s,transform .15s}
+.auth-tabs button.active{border-color:#174d76;background:linear-gradient(180deg,#55b9ff,#1452bd);color:#fff;box-shadow:0 3px 0 #63330f,inset 0 1px 3px #fff8}
 #playerAuthForm{display:grid;gap:8px;text-align:left}
 #playerAuthForm label{font-size:14px;font-weight:900;color:#633b19;margin-top:3px}
-#playerAuthForm input{width:100%;height:48px;border:2px solid #bd8a4c;border-radius:12px;background:#fffdf5;padding:0 14px;color:#42260f;font:700 18px Georgia,serif;outline:none}
-#playerAuthForm input:focus{border-color:#17649a;box-shadow:0 0 0 3px #4ba8df44}
+#playerAuthForm input{width:100%;height:50px;border:2px solid #bd8a4c;border-radius:13px;background:#fffdf7;padding:0 14px;color:#42260f;font:700 18px Georgia,serif;outline:none;box-shadow:inset 0 2px 4px #6b421411}
+#playerAuthForm input:focus{border-color:#17649a;box-shadow:0 0 0 3px #4ba8df44,inset 0 2px 4px #6b421411}
 #playerPin{text-align:center;letter-spacing:.35em;font-variant-numeric:tabular-nums}
-.auth-submit{width:100%;min-height:50px;margin-top:9px;border:3px solid #ffe18a;border-radius:14px;background:linear-gradient(180deg,#a8662d,#653719);box-shadow:0 5px 0 #45220e;color:#fff4d5;font-size:18px;font-weight:1000}
+.auth-submit{width:100%;min-height:53px;margin-top:10px;border:3px solid #ffe18a;border-radius:15px;background:linear-gradient(180deg,#b87937,#653719);box-shadow:0 5px 0 #45220e,inset 0 2px 4px #fff5;color:#fff4d5;font-size:18px;font-weight:1000;text-shadow:0 2px 2px #45220e}
+.auth-submit:active{transform:translateY(2px);box-shadow:0 3px 0 #45220e}
 .auth-submit:disabled{opacity:.65;cursor:wait}
 #authMessage{min-height:22px;margin:12px 0 4px;color:#7a2c19;font-size:14px;font-weight:900;line-height:1.35}
-.auth-note{display:block;color:#765a37;font-size:12px;line-height:1.4}
+.auth-note{
+ display:block;margin-top:12px;padding:12px 13px;border:2px solid #e0b45d;border-radius:14px;
+ background:linear-gradient(180deg,#fff4d1,#f3d89e);color:#65421d;
+ font-size:13px;line-height:1.48;font-weight:800;
+ box-shadow:inset 0 1px 3px #fff9;
+}
+@media(max-width:480px){
+ #authGate{padding:10px}
+ .auth-panel{max-height:calc(100svh - 20px);padding:20px 18px;border-width:4px}
+ .auth-emblem{width:66px;height:66px;font-size:36px;border-radius:20px}
+ .auth-lead{font-size:14px;margin-bottom:15px}
+ .auth-note{font-size:12px;padding:10px}
+}
 
 </style></head><body>
 <div id="app">
 
 <div id="authGate" role="dialog" aria-modal="true" aria-labelledby="authTitle">
  <div class="auth-panel">
+  <div class="auth-decoration" aria-hidden="true">НАЧИНАЕМ ПУТЕШЕСТВИЕ</div>
   <div class="auth-emblem" aria-hidden="true">📖</div>
   <h1 id="authTitle">По страницам Библии</h1>
-  <p class="auth-lead">Создай свой профиль или войди, чтобы продолжить путешествие и сохранять прогресс.</p>
+  <p class="auth-lead">Создай свой профиль или войди, чтобы продолжить путешествие и сохранять свой прогресс.</p>
   <div class="auth-tabs">
    <button type="button" id="authRegisterTab" class="active">Создать профиль</button>
    <button type="button" id="authLoginTab">Войти</button>
@@ -980,7 +1020,7 @@ body{overflow:hidden}button{font:inherit;cursor:pointer}
    <button class="auth-submit" id="authSubmit" type="submit">Создать профиль</button>
   </form>
   <p id="authMessage" role="status" aria-live="polite"></p>
-  <small class="auth-note">Имя должно быть уникальным. Один и тот же PIN можно использовать с разными именами. Не сообщай свой PIN другим игрокам.</small>
+  <small class="auth-note">✦ Обязательно запишите своё имя и PIN-код и сохраните их в надёжном месте. Они понадобятся вам, чтобы в следующий раз войти в игру и продолжить с того места, где вы остановились. ✦</small>
  </div>
 </div>
 
