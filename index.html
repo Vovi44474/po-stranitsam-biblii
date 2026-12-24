@@ -1374,11 +1374,10 @@ async function initializePlayerAuth(){
 }
 async function signOutPlayer(){
  if(!supabaseClient)return;
- const {error}=await supabaseClient.auth.signOut();
+ const {error}=await supabaseClient.auth.signOut({scope:"local"});
  if(error){toast("Не удалось выйти из профиля.");return;}
  currentPlayer=null;playerHints=0;cloudPeopleIndex=0;cloudProgressByCard=Object.create(null);
  $("settingsModal").classList.remove("show");
- $("playerName").value="";
  $("playerName").value="";
  $("playerPin").value="";
  setAuthMode("login");
