@@ -1003,7 +1003,7 @@ body{overflow:hidden}button{font:inherit;cursor:pointer}
   <div class="auth-decoration" aria-hidden="true">НАЧИНАЕМ ПУТЕШЕСТВИЕ</div>
   <div class="auth-emblem" aria-hidden="true">📖</div>
   <h1 id="authTitle">По страницам Библии</h1>
-  <p class="auth-lead">Создай свой профиль или войди, чтобы продолжить путешествие и сохранять свой прогресс.</p>
+  <p class="auth-lead">На этом устройстве каждый игрок входит под своим именем и PIN-кодом. Твой прогресс хранится отдельно в облаке.</p>
   <div class="auth-tabs">
    <button type="button" id="authRegisterTab" class="active">Создать профиль</button>
    <button type="button" id="authLoginTab">Войти</button>
@@ -1016,7 +1016,7 @@ body{overflow:hidden}button{font:inherit;cursor:pointer}
    <button class="auth-submit" id="authSubmit" type="submit">Создать профиль</button>
   </form>
   <p id="authMessage" role="status" aria-live="polite"></p>
-  <small class="auth-note">✦ Обязательно запишите своё имя и PIN-код и сохраните их в надёжном месте. Они понадобятся вам, чтобы в следующий раз войти в игру и продолжить с того места, где вы остановились. ✦</small>
+  <small class="auth-note">✦ Запиши своё имя и PIN-код и храни их в надёжном месте. Закончив игру, нажми «Выйти», чтобы следующий игрок мог войти под своим профилем. Прогресс каждого игрока сохраняется отдельно. ✦</small>
  </div>
 </div>
 
@@ -1080,7 +1080,7 @@ let supabaseClient = null;
 try {
  if (window.supabase && typeof window.supabase.createClient === "function") {
   supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, {
-   auth: { autoRefreshToken: true, persistSession: true, detectSessionInUrl: false }
+   auth: { autoRefreshToken: true, persistSession: false, detectSessionInUrl: false }
   });
  }
 } catch (error) { console.error("Не удалось инициализировать Supabase:", error); }
@@ -1216,7 +1216,7 @@ function getLegacyHintCount(){
  try{const value=Number(localStorage.getItem(PEOPLE_HINTS_KEY)||0);return Number.isInteger(value)&&value>=0?value:0;}catch(error){return 0;}
 }
 async function saveCloudCardProgress(index, completed, attemptsOverride){
- if(!currentPlayer||!supabaseClient)return;
+ if(!currentPlayer||!supabaseClient)throw new Error("Нет активного профиля игрока. Войди в игру ещё раз.");
  const card=peopleCards[index];if(!card)return;
  const attempts=Math.max(0,Number(attemptsOverride)||0);
  const {data:existing,error:lookupError}=await supabaseClient
@@ -1349,28 +1349,27 @@ async function submitPlayerAuth(event){
  }
 }
 async function initializePlayerAuth(){
+ // Общим устройством могут пользоваться разные люди: не восстанавливаем
+ // предыдущую учётную запись после перезагрузки или нового открытия игры.
+ currentPlayer=null;
+ playerHints=0;
+ cloudPeopleIndex=0;
+ cloudProgressByCard=Object.create(null);
+ $("authGate").hidden=false;
+ $("playerName").value="";
+ $("playerPin").value="";
  if(!supabaseClient){
   setAuthMessage("Модуль входа не загрузился. Проверь подключение к интернету и обнови страницу.");
   return;
  }
  try{
-  const {data,error}=await supabaseClient.auth.getSession();
-  if(error)throw error;
-  if(data.session){
-   const {data:profile,error:profileError}=await supabaseClient.from("player_profiles")
-    .select("id,display_name").eq("id",data.session.user.id).single();
-   if(profileError||!profile){
-    await supabaseClient.auth.signOut();
-    return;
-   }
-   currentPlayer=profile;
-   $("currentPlayerLabel").textContent="Игрок: "+currentPlayer.display_name;
-   await loadPlayerCloudData();
-   $("authGate").hidden=true;
-  }
+  // Удаляем сохранённую старой версией игры сессию этого браузера.
+  try{localStorage.removeItem("sb-cmrxnhycsnembgiskyeo-auth-token");}catch(storageError){}
+  await supabaseClient.auth.signOut({scope:"local"});
+  setAuthMode("login");
  }catch(error){
-  console.error("Не удалось восстановить сессию:",error);
-  setAuthMessage("Не удалось восстановить вход. Войди по имени и PIN.");
+  console.error("Не удалось очистить прежнюю сессию:",error);
+  setAuthMessage("Не удалось завершить предыдущий вход. Обнови страницу и попробуй снова.");
  }
 }
 async function signOutPlayer(){
@@ -1379,6 +1378,8 @@ async function signOutPlayer(){
  if(error){toast("Не удалось выйти из профиля.");return;}
  currentPlayer=null;playerHints=0;cloudPeopleIndex=0;cloudProgressByCard=Object.create(null);
  $("settingsModal").classList.remove("show");
+ $("playerName").value="";
+ $("playerName").value="";
  $("playerPin").value="";
  setAuthMode("login");
  $("authGate").hidden=false;
@@ -1464,14 +1465,25 @@ function fitPeopleFeedback(){
   el.style.setProperty("font-size",size+"px","important");
  }
 }
-function checkPeopleAnswer(event){
+async function checkPeopleAnswer(event){
  event.preventDefault(); if(peopleSolved)return;
  const value=$("answerInput").value.trim().toLocaleLowerCase("ru").replace(/ё/g,"е").replace(/[.!?,]/g,"").replace(/\s+/g," ");
  const card=peopleCards[peopleIndex];
  peopleAttempts++;
  if(card.answers.some(answer=>answer.replace(/ё/g,"е")===value)){
-  void saveCloudCardProgress(peopleIndex,true,peopleAttempts).catch(error=>{console.error("Не удалось сохранить ответ:",error);toast("Ответ принят, но не удалось сохранить прогресс в облаке.");});
-  peopleSolved=true; savePeopleIndex(peopleIndex+1); updatePeopleProgress(peopleIndex+1); $("answerInput").disabled=true;
+  const answerButton=$("answerForm").querySelector("button[type=submit]");
+  $("answerInput").disabled=true;
+  if(answerButton)answerButton.disabled=true;
+  try{
+   await saveCloudCardProgress(peopleIndex,true,peopleAttempts);
+  }catch(error){
+   console.error("Не удалось сохранить ответ:",error);
+   $("answerInput").disabled=false;
+   if(answerButton)answerButton.disabled=false;
+   toast("Ответ верный, но облако не подтвердило сохранение. Проверь интернет и нажми «Ответить» ещё раз.");
+   return;
+  }
+  peopleSolved=true; savePeopleIndex(peopleIndex+1); updatePeopleProgress(peopleIndex+1);
    const sparkles=$("peopleSparkles"); if(sparkles){sparkles.classList.remove("active"); void sparkles.offsetWidth; sparkles.classList.add("active");}
    playPeopleCorrectChime();
   $("answerForm").classList.add("answered");
@@ -1481,7 +1493,8 @@ function checkPeopleAnswer(event){
   rightIndex++; $("nextCard").hidden=false;
   $("nextCard").textContent=peopleIndex===peopleCards.length-1?"Завершить раздел ✓":"Следующая карточка →";
  }else{
-  void saveCloudCardProgress(peopleIndex,false,peopleAttempts).catch(error=>{console.error("Не удалось сохранить попытку:",error);});
+  try{await saveCloudCardProgress(peopleIndex,false,peopleAttempts);}
+  catch(error){console.error("Не удалось сохранить попытку:",error);toast("Не удалось сохранить попытку в облаке. Проверь интернет.");}
   $("answerFeedback").className="answer-feedback people-feedback wrong";
   $("answerFeedback").textContent=wrongPhrases[wrongIndex%wrongPhrases.length];
    requestAnimationFrame(fitPeopleFeedback);
@@ -1523,7 +1536,7 @@ if(player) player.addEventListener("ended", () => { if(musicOn) playNextTrack();
 const settings = $("settingsModal");
 if(settings) settings.addEventListener("click", event => { if(event.target === settings) settings.classList.remove("show"); });
 loadPeopleBackground();
-setAuthMode("register");
+setAuthMode("login");
 void initializePlayerAuth();
 updateVolumeControl();
 setVolumeForScene("home");
