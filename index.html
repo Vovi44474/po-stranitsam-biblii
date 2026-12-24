@@ -1310,8 +1310,10 @@ async function finishPlayerSignIn(result){
  currentPlayer=result.profile;
  $("currentPlayerLabel").textContent="Игрок: "+currentPlayer.display_name;
  await loadPlayerCloudData();
+ // Каждый успешный вход всегда начинает с главной страницы игры.
+ showScene("home");
+ setVolumeForScene("home");
  $("authGate").hidden=true;
- toast("Добро пожаловать, "+currentPlayer.display_name+"!");
 }
 async function submitPlayerAuth(event){
  event.preventDefault();
