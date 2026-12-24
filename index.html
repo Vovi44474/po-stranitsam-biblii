@@ -940,36 +940,65 @@ body{overflow:hidden}button{font:inherit;cursor:pointer}
 }
 
 
-/* Окно регистрации: мультяшная карточка в едином стиле игры */
-#authGate{position:fixed;inset:0;z-index:50000;display:flex;align-items:center;justify-content:center;padding:18px;overflow:auto;background:radial-gradient(ellipse at 12% 18%,rgba(255,255,255,.26) 0 3%,transparent 24%),radial-gradient(ellipse at 88% 78%,rgba(255,232,133,.22) 0 4%,transparent 26%),linear-gradient(145deg,#12618f 0%,#238fc5 48%,#15517e 100%)}
+/* Регистрация как продолжение главной сцены с храмом, городом и морем */
+#authGate{
+ position:fixed;inset:0;z-index:50000;display:flex;align-items:center;justify-content:center;
+ padding:18px;overflow:auto;
+ background:
+  linear-gradient(180deg,rgba(10,65,101,.18),rgba(7,48,77,.38)),
+  url("assets/menu-background.png") center center / cover no-repeat,
+  linear-gradient(145deg,#12618f,#238fc5 48%,#15517e);
+}
 #authGate[hidden]{display:none!important}
-.auth-panel{position:relative;isolation:isolate;width:min(470px,100%);max-height:calc(100svh - 36px);overflow:auto;padding:clamp(22px,5vw,34px);border:7px solid #ffd45e;border-radius:30px;background:radial-gradient(ellipse at 8% 0%,rgba(255,255,255,.9),transparent 38%),linear-gradient(180deg,#fff9e7 0%,#fff0c9 52%,#f4d28e 100%);box-shadow:0 9px 0 #75431d,0 17px 38px #061a2acc,inset 0 0 0 3px #fff9;text-align:center;color:#57300f}
-.auth-panel:before{content:"";position:absolute;inset:8px;z-index:-1;border:2px solid #e4b44f;border-radius:19px;pointer-events:none;box-shadow:inset 0 0 0 2px rgba(255,255,255,.5)}
-.auth-decoration{display:flex;align-items:center;justify-content:center;gap:11px;margin:0 auto 10px;color:#98601f;font-size:13px;font-weight:1000;letter-spacing:.13em;text-transform:uppercase}
-.auth-decoration:before,.auth-decoration:after{content:"";width:38px;height:3px;border-radius:3px;background:linear-gradient(90deg,transparent,#e0a83e)}
+.auth-welcome-character{
+ position:absolute;z-index:1;bottom:0;height:clamp(230px,48vh,470px);width:auto;
+ max-width:27vw;object-fit:contain;object-position:center bottom;pointer-events:none;user-select:none;
+ filter:drop-shadow(0 6px 6px rgba(13,42,55,.42));
+ animation:authCharacterWelcome 7s ease-in-out infinite;
+}
+#authBoy{left:clamp(2px,5vw,90px)}
+#authGirl{right:clamp(2px,5vw,90px);animation-delay:1.2s}
+@keyframes authCharacterWelcome{0%,8%,28%,100%{transform:translateY(0) rotate(0)}13%{transform:translateY(-5px) rotate(-1deg)}19%{transform:translateY(0) rotate(1deg)}}
+.auth-panel{
+ position:relative;z-index:2;isolation:isolate;width:min(470px,100%);max-height:calc(100svh - 36px);overflow:auto;
+ padding:clamp(22px,5vw,34px);border:6px solid #f6d16a;border-radius:32px;
+ background:
+  radial-gradient(circle at 12% 8%,rgba(255,255,255,.82) 0 2px,transparent 3px),
+  radial-gradient(circle at 88% 92%,rgba(255,255,255,.55) 0 2px,transparent 3px),
+  linear-gradient(180deg,#f3fcff 0%,#dff4f6 36%,#fff0c9 100%);
+ box-shadow:0 8px 0 #80512a,0 16px 42px rgba(5,35,55,.48),inset 0 0 0 3px rgba(255,255,255,.86);
+ text-align:center;color:#57300f;
+}
+.auth-panel:before{content:"";position:absolute;inset:8px;z-index:-1;border:2px solid rgba(209,160,67,.85);border-radius:22px;pointer-events:none;box-shadow:inset 0 0 0 2px rgba(255,255,255,.5)}
+.auth-decoration{display:flex;align-items:center;justify-content:center;gap:11px;margin:0 auto 10px;color:#367b91;font-size:13px;font-weight:1000;letter-spacing:.13em;text-transform:uppercase}
+.auth-decoration:before,.auth-decoration:after{content:"";width:38px;height:3px;border-radius:3px;background:linear-gradient(90deg,transparent,#e0ad48)}
 .auth-decoration:after{transform:scaleX(-1)}
-.auth-emblem{width:78px;height:72px;display:grid;place-items:center;margin:0 auto 12px;border:4px solid #ffe58d;border-radius:22px;background:linear-gradient(145deg,#67d1ff 0%,#258bd0 55%,#1760a2 100%);box-shadow:0 5px 0 #633717,inset 0 2px 5px #fff9,0 0 0 3px #e9b64d;font-size:40px;line-height:1}
-.auth-panel h1{font-size:clamp(23px,5vw,31px);line-height:1.12;margin:0 0 10px;color:#693b16;text-shadow:0 1px #fff}
-.auth-lead{font-size:15px;line-height:1.45;margin:0 0 19px;color:#68451f;font-weight:700}
-.auth-tabs{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:18px;padding:5px;border:2px solid #e0b75f;border-radius:18px;background:linear-gradient(180deg,#f9e6b8,#efd294);box-shadow:inset 0 2px 4px #9b692522}
+.auth-emblem{width:78px;height:72px;display:grid;place-items:center;margin:0 auto 12px;border:4px solid #ffe58d;border-radius:22px;background:linear-gradient(145deg,#78dcf4 0%,#3199cb 55%,#176a9c 100%);box-shadow:0 5px 0 #80512a,inset 0 2px 5px #fff9,0 0 0 3px #e9b64d;font-size:40px;line-height:1}
+.auth-panel h1{font-size:clamp(23px,5vw,31px);line-height:1.12;margin:0 0 10px;color:#315d72;text-shadow:0 1px #fff}
+.auth-lead{font-size:15px;line-height:1.45;margin:0 0 19px;color:#526b69;font-weight:700}
+.auth-tabs{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:18px;padding:5px;border:2px solid #d6b96e;border-radius:18px;background:linear-gradient(180deg,#fff1c9,#f2dca6);box-shadow:inset 0 2px 4px #9b692522}
 .auth-tabs button{min-height:47px;border:3px solid #e4b95d;border-radius:14px;background:linear-gradient(180deg,#fff8df,#f3d89e);color:#71431d;font-weight:1000;padding:8px;box-shadow:0 3px 0 #b27b32;transition:filter .15s,transform .15s}
-.auth-tabs button.active{border-color:#ffe28a;background:linear-gradient(180deg,#61c7ff,#1671bd);color:#fff;box-shadow:0 4px 0 #124a78,inset 0 2px 4px #fff9;text-shadow:0 1px 2px #16446a}
+.auth-tabs button.active{border-color:#ffe28a;background:linear-gradient(180deg,#65d0f4,#167bb7);color:#fff;box-shadow:0 4px 0 #15516f,inset 0 2px 4px #fff9;text-shadow:0 1px 2px #16446a}
 #playerAuthForm{display:grid;gap:8px;text-align:left}
-#playerAuthForm label{font-size:14px;font-weight:1000;color:#633b19;margin-top:3px}
-#playerAuthForm input{width:100%;height:51px;border:3px solid #d5a34d;border-radius:15px;background:linear-gradient(180deg,#fff 0%,#fffaf0 100%);padding:0 14px;color:#42260f;font:700 18px Georgia,serif;outline:none;box-shadow:inset 0 2px 4px #6b421411,0 2px 0 #fff}
+#playerAuthForm label{font-size:14px;font-weight:1000;color:#526b69;margin-top:3px}
+#playerAuthForm input{width:100%;height:51px;border:3px solid #d5b66b;border-radius:15px;background:linear-gradient(180deg,#fff 0%,#f4fcfb 100%);padding:0 14px;color:#422f1c;font:700 18px Georgia,serif;outline:none;box-shadow:inset 0 2px 4px #6b421411,0 2px 0 #fff}
 #playerAuthForm input:focus{border-color:#2589c2;box-shadow:0 0 0 4px #4ba8df38,inset 0 2px 4px #6b421411}
 #playerPin{text-align:center;letter-spacing:.35em;font-variant-numeric:tabular-nums}
-.auth-submit{width:100%;min-height:55px;margin-top:10px;border:3px solid #ffdf79;border-radius:16px;background:linear-gradient(180deg,#72e54a 0%,#32c52c 58%,#169b20 100%);box-shadow:0 5px 0 #24651b,inset 0 2px 5px #ffffffaa;color:#fff;font-size:18px;font-weight:1000;text-shadow:0 2px 2px #23651a}
+.auth-submit{width:100%;min-height:55px;margin-top:10px;border:3px solid #ffdf79;border-radius:16px;background:linear-gradient(180deg,#78e84e 0%,#36c934 58%,#159c29 100%);box-shadow:0 5px 0 #24651b,inset 0 2px 5px #ffffffaa;color:#fff;font-size:18px;font-weight:1000;text-shadow:0 2px 2px #23651a}
 .auth-submit:active{transform:translateY(2px);box-shadow:0 3px 0 #24651b}
 .auth-submit:disabled{opacity:.65;cursor:wait}
 #authMessage{min-height:22px;margin:12px 0 4px;color:#7a2c19;font-size:14px;font-weight:900;line-height:1.35}
-.auth-note{display:block;margin-top:12px;padding:12px 13px;border:2px solid #e0b45d;border-radius:15px;background:linear-gradient(180deg,#fff7dc,#f4dba7);color:#65421d;font-size:13px;line-height:1.48;font-weight:800;box-shadow:inset 0 1px 3px #fff9,0 3px 0 #d3a85e}
-@media(max-width:480px){#authGate{padding:10px}.auth-panel{max-height:calc(100svh - 20px);padding:20px 18px;border-width:5px;border-radius:25px}.auth-emblem{width:66px;height:62px;font-size:35px;border-radius:19px}.auth-lead{font-size:14px;margin-bottom:15px}.auth-note{font-size:12px;padding:10px}}
+.auth-note{display:block;margin-top:12px;padding:12px 13px;border:2px solid #dfbd70;border-radius:15px;background:linear-gradient(180deg,#fff8dc,#f4dfa9);color:#654b2c;font-size:13px;line-height:1.48;font-weight:800;box-shadow:inset 0 1px 3px #fff9,0 3px 0 #d3a85e}
+@media(max-width:700px){.auth-welcome-character{height:25vh;max-width:28vw;opacity:.88}#authBoy{left:0}#authGirl{right:0}.auth-panel{width:min(470px,96%)}}
+@media(max-width:480px){#authGate{padding:10px}.auth-panel{max-height:calc(100svh - 20px);padding:20px 18px;border-width:5px;border-radius:25px}.auth-emblem{width:66px;height:62px;font-size:35px;border-radius:19px}.auth-lead{font-size:14px;margin-bottom:15px}.auth-note{font-size:12px;padding:10px}.auth-welcome-character{height:17vh;opacity:.7}}
+@media(prefers-reduced-motion:reduce){.auth-welcome-character{animation:none}}
 
 </style></head><body>
 <div id="app">
 
 <div id="authGate" role="dialog" aria-modal="true" aria-labelledby="authTitle">
+ <img class="auth-welcome-character" id="authBoy" src="assets/boy.png" alt="" aria-hidden="true">
+ <img class="auth-welcome-character" id="authGirl" src="assets/girl.png" alt="" aria-hidden="true">
  <div class="auth-panel">
   <div class="auth-decoration" aria-hidden="true">НАЧИНАЕМ ПУТЕШЕСТВИЕ</div>
   <div class="auth-emblem" aria-hidden="true">📖</div>
