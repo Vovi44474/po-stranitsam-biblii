@@ -939,8 +939,51 @@ body{overflow:hidden}button{font:inherit;cursor:pointer}
  }
 }
 
+
+/* Авторизация игроков: оформление в общей стилистике игры */
+#authGate{position:fixed;inset:0;z-index:50000;display:flex;align-items:center;justify-content:center;padding:18px;background:linear-gradient(145deg,#0b2f4bea,#164b70f2),radial-gradient(ellipse at 50% 15%,#7bc9ee 0%,transparent 55%)}
+#authGate[hidden]{display:none!important}
+.auth-panel{width:min(440px,100%);max-height:calc(100svh - 36px);overflow:auto;padding:clamp(22px,5vw,34px);border:5px solid #ffd66a;border-radius:26px;background:linear-gradient(180deg,#fff8df,#f2d18f);box-shadow:0 12px 0 #633717,0 20px 45px #061a2a88;text-align:center;color:#57300f}
+.auth-emblem{font-size:38px;line-height:1;margin-bottom:8px;filter:drop-shadow(0 2px 2px #8a5a27)}
+.auth-panel h1{font-size:clamp(23px,5vw,30px);line-height:1.12;margin:0 0 9px;color:#693b16}
+.auth-lead{font-size:15px;line-height:1.4;margin:0 0 19px;color:#68451f}
+.auth-tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:18px}
+.auth-tabs button{min-height:44px;border:2px solid #b77a35;border-radius:12px;background:#f8e5b7;color:#71431d;font-weight:900;padding:8px}
+.auth-tabs button.active{border-color:#174d76;background:linear-gradient(180deg,#55b9ff,#1452bd);color:#fff;box-shadow:0 3px 0 #63330f}
+#playerAuthForm{display:grid;gap:8px;text-align:left}
+#playerAuthForm label{font-size:14px;font-weight:900;color:#633b19;margin-top:3px}
+#playerAuthForm input{width:100%;height:48px;border:2px solid #bd8a4c;border-radius:12px;background:#fffdf5;padding:0 14px;color:#42260f;font:700 18px Georgia,serif;outline:none}
+#playerAuthForm input:focus{border-color:#17649a;box-shadow:0 0 0 3px #4ba8df44}
+#playerPin{text-align:center;letter-spacing:.35em;font-variant-numeric:tabular-nums}
+.auth-submit{width:100%;min-height:50px;margin-top:9px;border:3px solid #ffe18a;border-radius:14px;background:linear-gradient(180deg,#a8662d,#653719);box-shadow:0 5px 0 #45220e;color:#fff4d5;font-size:18px;font-weight:1000}
+.auth-submit:disabled{opacity:.65;cursor:wait}
+#authMessage{min-height:22px;margin:12px 0 4px;color:#7a2c19;font-size:14px;font-weight:900;line-height:1.35}
+.auth-note{display:block;color:#765a37;font-size:12px;line-height:1.4}
+
 </style></head><body>
 <div id="app">
+
+<div id="authGate" role="dialog" aria-modal="true" aria-labelledby="authTitle">
+ <div class="auth-panel">
+  <div class="auth-emblem" aria-hidden="true">📖</div>
+  <h1 id="authTitle">По страницам Библии</h1>
+  <p class="auth-lead">Создай свой профиль или войди, чтобы продолжить путешествие и сохранять прогресс.</p>
+  <div class="auth-tabs">
+   <button type="button" id="authRegisterTab" class="active">Создать профиль</button>
+   <button type="button" id="authLoginTab">Войти</button>
+  </div>
+  <form id="playerAuthForm" autocomplete="off">
+   <label for="playerName">Имя игрока</label>
+   <input id="playerName" name="playerName" type="text" maxlength="32" autocomplete="off" placeholder="Например, Алексей" required>
+   <label for="playerPin">Шестизначный PIN</label>
+   <input id="playerPin" name="playerPin" type="password" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" autocomplete="new-password" placeholder="••••••" required>
+   <button class="auth-submit" id="authSubmit" type="submit">Создать профиль</button>
+  </form>
+  <p id="authMessage" role="status" aria-live="polite"></p>
+  <small class="auth-note">Имя должно быть уникальным. Один и тот же PIN можно использовать с разными именами. Не сообщай свой PIN другим игрокам.</small>
+ </div>
+</div>
+
 <section id="home" class="scene active">
  <img id="menuBackground" src="assets/menu-background.png" alt="Фон библейского путешествия">
  <img id="boyCharacter" class="character boy" src="assets/boy.png" alt="">
@@ -984,16 +1027,29 @@ body{overflow:hidden}button{font:inherit;cursor:pointer}
   <button class="people-next" id="nextCard" hidden>Следующая карточка →</button>
  </div>
 </section>
-<div class="modalbg" id="settingsModal"><div class="modal"><h2>⚙ Настройки</h2><p>Настрой игру так, как тебе удобно.</p><div class="setting-row"><span>Фоновая мелодия</span><button class="toggle" id="modalMusic">Выкл.</button></div><div class="setting-row volume-setting"><label for="musicVolume">Громкость музыки</label><span class="volume-value" id="musicVolumeValue">70%</span><input id="musicVolume" type="range" min="0" max="100" step="1" value="70" aria-label="Громкость музыки"></div><div class="setting-row"><span>Звуковые эффекты</span><button class="toggle" id="effectsToggle">Вкл.</button></div><button class="wood" id="closeSettings">Готово</button></div></div>
+<div class="modalbg" id="settingsModal"><div class="modal"><h2>⚙ Настройки</h2><p>Настрой игру так, как тебе удобно.</p><div class="setting-row"><span id="currentPlayerLabel">Игрок</span><button class="toggle" id="signOutButton" type="button">Выйти</button></div><div class="setting-row"><span>Фоновая мелодия</span><button class="toggle" id="modalMusic">Выкл.</button></div><div class="setting-row volume-setting"><label for="musicVolume">Громкость музыки</label><span class="volume-value" id="musicVolumeValue">70%</span><input id="musicVolume" type="range" min="0" max="100" step="1" value="70" aria-label="Громкость музыки"></div><div class="setting-row"><span>Звуковые эффекты</span><button class="toggle" id="effectsToggle">Вкл.</button></div><button class="wood" id="closeSettings">Готово</button></div></div>
 <div class="modalbg" id="areaModal"><div class="modal"><h2 id="areaTitle">Первая область</h2><p id="areaText">Разгадай три карточки, чтобы открыть следующую область.</p><button class="wood" id="startArea">Начать область</button> <button class="wood" id="closeArea">Позже</button></div></div>
 <div class="toast" id="toast"></div>
 <audio id="player" preload="auto"></audio>
 <audio id="peopleCorrectSound" src="assets/people-sparkle.mp3" preload="auto"></audio>
 </div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0"></script>
 <script>
 (function(){
 "use strict";
 const $ = id => document.getElementById(id);
+const SUPABASE_URL = "https://cmrxnhycsnembgiskyeo.supabase.co";
+const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_z7havGFbbsiFYuByKmKSMw_BmDX795L";
+let supabaseClient = null;
+try {
+ if (window.supabase && typeof window.supabase.createClient === "function") {
+  supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, {
+   auth: { autoRefreshToken: true, persistSession: true, detectSessionInUrl: false }
+  });
+ }
+} catch (error) { console.error("Не удалось инициализировать Supabase:", error); }
+let currentPlayer = null, authMode = "register", authBusy = false;
+let playerHints = 0, cloudPeopleIndex = 0, cloudProgressByCard = Object.create(null), peopleAttempts = 0;
 const playlist = ["assets/melody-1.mp3","assets/melody-2.mp3","assets/melody-3.mp3","assets/melody-4.mp3","assets/melody-5.mp3"];
 let musicOn = false, effectsOn = true, unlocked = 1, activeArea = 1, order = [], trackIndex = -1, musicVolume = 0.7, currentScene = "home";
 const player = $("player");
@@ -1092,28 +1148,210 @@ bind("closeArea", () => $("areaModal").classList.remove("show"));
 bind("startArea", () => { $("areaModal").classList.remove("show"); showScene("cards"); setVolumeForScene("cards"); if(activeArea === "Люди") startPeopleCards(); });
 
 const peopleCards = [
- {file:"Авраам.png",answers:["авраам","абраам"],explain:"Авраам проявил веру и стал прародителем народа Израиль."},
- {file:"Давид.jpg",answers:["давид"],explain:"Давид победил Голиафа и позже стал царём Израиля."},
- {file:"Даниил.jpg",answers:["даниил","даниэл"],explain:"Даниил сохранил верность Богу, даже оказавшись во львином рву."},
- {file:"Енох.png",answers:["енох"],explain:"Енох ходил с истинным Богом и радовал его."},
- {file:"Иисус.jpg",answers:["иисус","иисус христос","христос"],explain:"Иисус — Сын Бога, который учил людей о Царстве Бога."},
- {file:"Илья.png",answers:["илия","илья","пророк илия"],explain:"Пророк Илия смело защищал поклонение истинному Богу."},
- {file:"Иоанн Креститель.jpg",answers:["иоанн креститель","иоанн"],explain:"Иоанн Креститель подготовил людей к приходу Иисуса."},
- {file:"Иодай.png",answers:["иодай","иодай священник"],explain:"Иодай был священником, который помог сохранить жизнь юному Иоасу."},
- {file:"Иона.jpg",answers:["иона"],explain:"Иона получил от Бога поручение проповедовать в Ниневии."},
- {file:"Иосиф.jpg",answers:["иосиф"],explain:"Иосиф простил своих братьев и заботился о своей семье."},
- {file:"Моисей.jpg",answers:["моисей","моше"],explain:"Моисей вывел израильтян из Египта и получил Десять заповедей."},
- {file:"Ной.jpg",answers:["ной","ноя"],explain:"Ной построил ковчег и пережил потоп вместе со своей семьёй."},
- {file:"Раав.jpg",answers:["раав","раавь"],explain:"Раав проявила веру и помогла израильским разведчикам."},
- {file:"Самсон.jpg",answers:["самсон"],explain:"Самсон был судьёй Израиля и получил от Бога необыкновенную силу."}
+ {id:"people_abraham",file:"Авраам.png",answers:["авраам","абраам"],explain:"Авраам проявил веру и стал прародителем народа Израиль."},
+ {id:"people_david",file:"Давид.jpg",answers:["давид"],explain:"Давид победил Голиафа и позже стал царём Израиля."},
+ {id:"people_daniel",file:"Даниил.jpg",answers:["даниил","даниэл"],explain:"Даниил сохранил верность Богу, даже оказавшись во львином рву."},
+ {id:"people_enoch",file:"Енох.png",answers:["енох"],explain:"Енох ходил с истинным Богом и радовал его."},
+ {id:"people_jesus",file:"Иисус.jpg",answers:["иисус","иисус христос","христос"],explain:"Иисус — Сын Бога, который учил людей о Царстве Бога."},
+ {id:"people_elijah",file:"Илья.png",answers:["илия","илья","пророк илия"],explain:"Пророк Илия смело защищал поклонение истинному Богу."},
+ {id:"people_john_baptist",file:"Иоанн Креститель.jpg",answers:["иоанн креститель","иоанн"],explain:"Иоанн Креститель подготовил людей к приходу Иисуса."},
+ {id:"people_jehoiada",file:"Иодай.png",answers:["иодай","иодай священник"],explain:"Иодай был священником, который помог сохранить жизнь юному Иоасу."},
+ {id:"people_jonah",file:"Иона.jpg",answers:["иона"],explain:"Иона получил от Бога поручение проповедовать в Ниневии."},
+ {id:"people_joseph",file:"Иосиф.jpg",answers:["иосиф"],explain:"Иосиф простил своих братьев и заботился о своей семье."},
+ {id:"people_moses",file:"Моисей.jpg",answers:["моисей","моше"],explain:"Моисей вывел израильтян из Египта и получил Десять заповедей."},
+ {id:"people_noah",file:"Ной.jpg",answers:["ной","ноя"],explain:"Ной построил ковчег и пережил потоп вместе со своей семьёй."},
+ {id:"people_rahab",file:"Раав.jpg",answers:["раав","раавь"],explain:"Раав проявила веру и помогла израильским разведчикам."},
+ {id:"people_samson",file:"Самсон.jpg",answers:["самсон"],explain:"Самсон был судьёй Израиля и получил от Бога необыкновенную силу."}
 ];
 const wrongPhrases = ["Попробуй ещё раз","Подумай ещё","Будь внимателен"];
 const rightPhrases = ["Молодец","Отлично","Так держать","Ты настоящий исследователь","Ты хорошо знаешь Библию"];
 let peopleIndex = 0, wrongIndex = 0, rightIndex = 0, peopleSolved = false;
 const PEOPLE_PROGRESS_KEY = "poStranitsamBiblii.people.progress.v1";
 const PEOPLE_HINTS_KEY = "poStranitsamBiblii.hints.people.v1";
-function getPeopleHintCount(){
+
+const LEGACY_MIGRATION_KEY = "poStranitsamBiblii.cloudMigration.v1";
+function getLegacyPeopleIndex(){
+ try{
+  const value=Number(localStorage.getItem(PEOPLE_PROGRESS_KEY)||0);
+  return Number.isInteger(value)&&value>=0&&value<=peopleCards.length?value:0;
+ }catch(error){return 0;}
+}
+function getLegacyHintCount(){
  try{const value=Number(localStorage.getItem(PEOPLE_HINTS_KEY)||0);return Number.isInteger(value)&&value>=0?value:0;}catch(error){return 0;}
+}
+async function saveCloudCardProgress(index, completed, attemptsOverride){
+ if(!currentPlayer||!supabaseClient)return;
+ const card=peopleCards[index];if(!card)return;
+ const attempts=Math.max(0,Number(attemptsOverride)||0);
+ const {data:existing,error:lookupError}=await supabaseClient
+  .from("player_progress").select("id,attempts,correct_answers,completed")
+  .eq("player_id",currentPlayer.id).eq("card_id",card.id).eq("difficulty","easy").maybeSingle();
+ if(lookupError)throw lookupError;
+ const isCompleted=Boolean(completed||(existing&&existing.completed));
+ const payload={
+  attempts:Math.max(attempts,Number(existing&&existing.attempts)||0),
+  correct_answers:isCompleted?Math.max(1,Number(existing&&existing.correct_answers)||0):Number(existing&&existing.correct_answers)||0,
+  completed:isCompleted,updated_at:new Date().toISOString()
+ };
+ let writeResult;
+ if(existing){
+  writeResult=await supabaseClient.from("player_progress").update(payload).eq("id",existing.id);
+ }else{
+  writeResult=await supabaseClient.from("player_progress").insert({
+   player_id:currentPlayer.id,card_id:card.id,difficulty:"easy",...payload
+  });
+ }
+ if(writeResult.error)throw writeResult.error;
+ cloudProgressByCard[card.id]={attempts:payload.attempts,completed:payload.completed};
+}
+async function loadPlayerCloudData(){
+ if(!currentPlayer||!supabaseClient)return false;
+ try{
+  const [progressResult,statsResult]=await Promise.all([
+   supabaseClient.from("player_progress").select("card_id,attempts,correct_answers,completed")
+    .eq("player_id",currentPlayer.id).eq("difficulty","easy"),
+   supabaseClient.from("player_stats").select("hints,current_streak,best_streak")
+    .eq("player_id",currentPlayer.id).maybeSingle()
+  ]);
+  if(progressResult.error)throw progressResult.error;
+  if(statsResult.error)throw statsResult.error;
+  cloudProgressByCard=Object.create(null);
+  (progressResult.data||[]).forEach(row=>{
+   cloudProgressByCard[row.card_id]={attempts:Number(row.attempts)||0,completed:Boolean(row.completed)};
+  });
+  playerHints=Number(statsResult.data&&statsResult.data.hints)||0;
+
+  // Переносим старый локальный прогресс только один раз и только в первый профиль на этом устройстве.
+  if(!localStorage.getItem(LEGACY_MIGRATION_KEY)){
+   if((progressResult.data||[]).length===0){
+    const legacyIndex=getLegacyPeopleIndex();
+    for(let i=0;i<legacyIndex;i++)await saveCloudCardProgress(i,true,0);
+    const legacyHints=getLegacyHintCount();
+    if(legacyHints>playerHints){
+     const {error:updateStatsError}=await supabaseClient.from("player_stats")
+      .update({hints:legacyHints,updated_at:new Date().toISOString()}).eq("player_id",currentPlayer.id);
+     if(updateStatsError)throw updateStatsError;
+     playerHints=legacyHints;
+    }
+   }
+   localStorage.setItem(LEGACY_MIGRATION_KEY,"1");
+  }
+
+  cloudPeopleIndex=0;
+  while(cloudPeopleIndex<peopleCards.length && cloudProgressByCard[peopleCards[cloudPeopleIndex].id]?.completed){
+   cloudPeopleIndex++;
+  }
+  if(cloudPeopleIndex>=peopleCards.length)cloudPeopleIndex=0;
+  updatePeopleHintCount();
+  return true;
+ }catch(error){
+  console.error("Ошибка загрузки облачного прогресса:",error);
+  toast("Не удалось загрузить облачный прогресс. Проверь подключение к интернету.");
+  cloudPeopleIndex=0;
+  updatePeopleHintCount();
+  return false;
+ }
+}
+function setAuthMode(mode){
+ authMode=mode==="login"?"login":"register";
+ const registerTab=$("authRegisterTab"),loginTab=$("authLoginTab"),submit=$("authSubmit");
+ if(registerTab)registerTab.classList.toggle("active",authMode==="register");
+ if(loginTab)loginTab.classList.toggle("active",authMode==="login");
+ if(submit)submit.textContent=authMode==="register"?"Создать профиль":"Войти";
+ const message=$("authMessage");if(message)message.textContent="";
+ const pin=$("playerPin");if(pin)pin.value="";
+}
+function setAuthMessage(message){
+ const el=$("authMessage");if(el)el.textContent=message||"";
+}
+async function finishPlayerSignIn(result){
+ const session=result&&result.session;
+ if(!session||!session.access_token||!session.refresh_token)throw new Error("Сервис не вернул данные сессии. Попробуй ещё раз.");
+ const {error}=await supabaseClient.auth.setSession({
+  access_token:session.access_token,refresh_token:session.refresh_token
+ });
+ if(error)throw error;
+ currentPlayer=result.profile;
+ $("currentPlayerLabel").textContent="Игрок: "+currentPlayer.display_name;
+ await loadPlayerCloudData();
+ $("authGate").hidden=true;
+ toast("Добро пожаловать, "+currentPlayer.display_name+"!");
+}
+async function submitPlayerAuth(event){
+ event.preventDefault();
+ if(authBusy)return;
+ if(!supabaseClient){
+  setAuthMessage("Не удалось загрузить модуль входа. Обнови страницу и попробуй снова.");
+  return;
+ }
+ const name=$("playerName").value.trim();
+ const pin=$("playerPin").value;
+ if(!name){setAuthMessage("Введи имя игрока.");return;}
+ if(!/^\d{6}$/.test(pin)){setAuthMessage("PIN должен состоять ровно из шести цифр.");return;}
+ authBusy=true;
+ const submit=$("authSubmit");submit.disabled=true;
+ submit.textContent=authMode==="register"?"Создаём профиль…":"Входим…";
+ setAuthMessage("Подожди немного…");
+ try{
+  // Новые publishable keys отправляем только в apikey, без Authorization: Bearer.
+  const response=await fetch(SUPABASE_URL+"/functions/v1/player-auth",{
+   method:"POST",
+   headers:{"Content-Type":"application/json","apikey":SUPABASE_PUBLISHABLE_KEY},
+   body:JSON.stringify({action:authMode,name,pin})
+  });
+  const result=await response.json().catch(()=>({}));
+  if(!response.ok||!result.ok)throw new Error(result.error||"Не удалось выполнить вход.");
+  $("playerPin").value="";
+  await finishPlayerSignIn(result);
+ }catch(error){
+  console.error("Ошибка авторизации игрока:",error);
+  setAuthMessage(error&&error.message?error.message:"Не удалось выполнить вход. Попробуй ещё раз.");
+ }finally{
+  authBusy=false;
+  submit.disabled=false;
+  submit.textContent=authMode==="register"?"Создать профиль":"Войти";
+ }
+}
+async function initializePlayerAuth(){
+ if(!supabaseClient){
+  setAuthMessage("Модуль входа не загрузился. Проверь подключение к интернету и обнови страницу.");
+  return;
+ }
+ try{
+  const {data,error}=await supabaseClient.auth.getSession();
+  if(error)throw error;
+  if(data.session){
+   const {data:profile,error:profileError}=await supabaseClient.from("player_profiles")
+    .select("id,display_name").eq("id",data.session.user.id).single();
+   if(profileError||!profile){
+    await supabaseClient.auth.signOut();
+    return;
+   }
+   currentPlayer=profile;
+   $("currentPlayerLabel").textContent="Игрок: "+currentPlayer.display_name;
+   await loadPlayerCloudData();
+   $("authGate").hidden=true;
+  }
+ }catch(error){
+  console.error("Не удалось восстановить сессию:",error);
+  setAuthMessage("Не удалось восстановить вход. Войди по имени и PIN.");
+ }
+}
+async function signOutPlayer(){
+ if(!supabaseClient)return;
+ const {error}=await supabaseClient.auth.signOut();
+ if(error){toast("Не удалось выйти из профиля.");return;}
+ currentPlayer=null;playerHints=0;cloudPeopleIndex=0;cloudProgressByCard=Object.create(null);
+ $("settingsModal").classList.remove("show");
+ $("playerPin").value="";
+ setAuthMode("login");
+ $("authGate").hidden=false;
+ updatePeopleHintCount();
+}
+
+function getPeopleHintCount(){
+ if(currentPlayer)return playerHints;
+ return getLegacyHintCount();
 }
 function updatePeopleHintCount(){
  const el=$("peopleHintCount");if(!el)return;
@@ -1122,13 +1360,12 @@ function updatePeopleHintCount(){
  el.setAttribute("aria-label","Подсказки раздела «Люди»: "+count);
 }
 function getSavedPeopleIndex(){
- try{
-  const value=Number(localStorage.getItem(PEOPLE_PROGRESS_KEY)||0);
-  return Number.isInteger(value)&&value>=0&&value<=peopleCards.length?value:0;
- }catch(error){return 0;}
+ if(currentPlayer)return cloudPeopleIndex;
+ return getLegacyPeopleIndex();
 }
 function savePeopleIndex(value){
  try{localStorage.setItem(PEOPLE_PROGRESS_KEY,String(value));}catch(error){}
+ if(currentPlayer)cloudPeopleIndex=value;
 }
 function updatePeopleProgress(solvedCount){
  const el=$("cardProgress"); if(!el)return;
@@ -1159,6 +1396,7 @@ function startPeopleCards(){
 }
 function renderPeopleCard(){
  const card=peopleCards[peopleIndex]; if(!card)return;
+ peopleAttempts=Number(cloudProgressByCard[card.id]&&cloudProgressByCard[card.id].attempts)||0;
  updatePeopleProgress(peopleIndex);
  const imageUrl="https://raw.githubusercontent.com/Vovi44474/po-stranitsam-biblii/main/assets/"+encodeURIComponent(card.file)+"?v=20261217";
  $("personPortrait").src=imageUrl;
@@ -1194,7 +1432,9 @@ function checkPeopleAnswer(event){
  event.preventDefault(); if(peopleSolved)return;
  const value=$("answerInput").value.trim().toLocaleLowerCase("ru").replace(/ё/g,"е").replace(/[.!?,]/g,"").replace(/\s+/g," ");
  const card=peopleCards[peopleIndex];
+ peopleAttempts++;
  if(card.answers.some(answer=>answer.replace(/ё/g,"е")===value)){
+  void saveCloudCardProgress(peopleIndex,true,peopleAttempts).catch(error=>{console.error("Не удалось сохранить ответ:",error);toast("Ответ принят, но не удалось сохранить прогресс в облаке.");});
   peopleSolved=true; savePeopleIndex(peopleIndex+1); updatePeopleProgress(peopleIndex+1); $("answerInput").disabled=true;
    const sparkles=$("peopleSparkles"); if(sparkles){sparkles.classList.remove("active"); void sparkles.offsetWidth; sparkles.classList.add("active");}
    playPeopleCorrectChime();
@@ -1205,6 +1445,7 @@ function checkPeopleAnswer(event){
   rightIndex++; $("nextCard").hidden=false;
   $("nextCard").textContent=peopleIndex===peopleCards.length-1?"Завершить раздел ✓":"Следующая карточка →";
  }else{
+  void saveCloudCardProgress(peopleIndex,false,peopleAttempts).catch(error=>{console.error("Не удалось сохранить попытку:",error);});
   $("answerFeedback").className="answer-feedback people-feedback wrong";
   $("answerFeedback").textContent=wrongPhrases[wrongIndex%wrongPhrases.length];
    requestAnimationFrame(fitPeopleFeedback);
@@ -1212,6 +1453,11 @@ function checkPeopleAnswer(event){
  }
 }
 const answerForm=$("answerForm"); if(answerForm)answerForm.addEventListener("submit",checkPeopleAnswer);
+const playerAuthForm=$("playerAuthForm");
+if(playerAuthForm)playerAuthForm.addEventListener("submit",submitPlayerAuth);
+bind("authRegisterTab",()=>setAuthMode("register"));
+bind("authLoginTab",()=>setAuthMode("login"));
+bind("signOutButton",signOutPlayer);
 bind("nextCard",()=>{
  if(!peopleSolved)return;
  if(peopleIndex<peopleCards.length-1){peopleIndex++;renderPeopleCard();}
@@ -1241,6 +1487,8 @@ if(player) player.addEventListener("ended", () => { if(musicOn) playNextTrack();
 const settings = $("settingsModal");
 if(settings) settings.addEventListener("click", event => { if(event.target === settings) settings.classList.remove("show"); });
 loadPeopleBackground();
+setAuthMode("register");
+void initializePlayerAuth();
 updateVolumeControl();
 setVolumeForScene("home");
 updateMusicButtons();
