@@ -1442,6 +1442,8 @@ function renderPeopleCard(){
  $("answerForm").style.display="flex";
  $("answerForm").classList.remove("answered");
  $("answerInput").value=""; $("answerInput").disabled=false;
+ const answerButton=$("answerForm").querySelector("button[type=submit]");
+ if(answerButton)answerButton.disabled=false;
  $("answerFeedback").textContent=""; $("answerFeedback").className="answer-feedback people-feedback";
   $("answerFeedback").style.fontSize="";
   $("peopleSparkles")?.classList.remove("active");
