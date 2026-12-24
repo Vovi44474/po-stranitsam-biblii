@@ -1528,7 +1528,7 @@ void initializePlayerAuth();
 updateVolumeControl();
 setVolumeForScene("home");
 updateMusicButtons();
-if(new URLSearchParams(window.location.search).has("map")){showScene("map");setVolumeForScene("map");}
+// При обычном открытии игры всегда показываем главную страницу с мальчиком и девочкой.
 window.addEventListener("error", event => { toast("Ошибка интерфейса: " + (event.message || "неизвестная ошибка")); });
 window.addEventListener("unhandledrejection", event => { toast("Ошибка: " + (event.reason && event.reason.message ? event.reason.message : "не удалось выполнить действие")); });
 })();
